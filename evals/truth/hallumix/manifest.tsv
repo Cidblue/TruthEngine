@@ -1,0 +1,13 @@
+claim_id	kb_path	rel	arg1	arg2	functional	neg	gold
+h001	evals\truth\hallumix\kb\claim_h001.tl	Drinking	E00	-	0	0	0
+h002	evals\truth\hallumix\kb\claim_h002.tl	Mayor	E00	E01	1	0	0
+h003	evals\truth\hallumix\kb\claim_h003.tl	PopularWith	E00	E01	0	0	0
+h004	evals\truth\hallumix\kb\claim_h004.tl	FatherOf	E00	E01	0	0	0
+h005	evals\truth\hallumix\kb\claim_h005.tl	Criticised	E00	E01	0	0	0
+h006	evals\truth\hallumix\kb\claim_h006.tl	Holding	E00	E05	0	0	0
+h007	evals\truth\hallumix\kb\claim_h007.tl	Exhausted	E00	-	0	0	1
+h008	evals\truth\hallumix\kb\claim_h008.tl	WantsFire	E00	-	0	0	1
+h009	evals\truth\hallumix\kb\claim_h009.tl	BestTraveled	E01	E03	0	0	1
+h010	evals\truth\hallumix\kb\claim_h010.tl	TripledCosts	E01	E02	0	0	1
+h011	evals\truth\hallumix\kb\claim_h011.tl	Sleeping	E00	-	0	0	1
+h012	evals\truth\hallumix\kb\claim_h012.tl	RanCampaign	E00	-	0	1	1

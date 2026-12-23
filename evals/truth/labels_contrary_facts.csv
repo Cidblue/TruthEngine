@@ -1,0 +1,4 @@
+outpoint_type,prov_id,detail
+contrary_facts,P0119,!KnowsAt(E09,E25,T10) vs P0041
+contrary_facts,P0120,S4 !KnowsAt(E12,E28) vs S1 P0044
+contrary_facts,P0121,!KnowsAt(E15,E31,T16) vs P0047

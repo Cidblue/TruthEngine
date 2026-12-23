@@ -1,0 +1,4 @@
+outpoint_type,prov_id,detail
+wrong_source,P0119,!KnowsAt(E12,E28,T13) from S5 L5>L3
+wrong_source,P0120,!KnowsAt(E05,E21,T06) from S5 L5>L3
+wrong_source,P0121,!KnowsAt(E07,E23,T08) from S5 L5>L3

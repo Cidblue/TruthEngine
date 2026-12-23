@@ -1,0 +1,7 @@
+outpoint_type,prov_id,detail
+altered_sequence,P0006,time swap P0006 <-> P0007
+altered_sequence,P0007,time swap P0006 <-> P0007
+altered_sequence,P0022,time swap P0022 <-> P0023
+altered_sequence,P0023,time swap P0022 <-> P0023
+altered_sequence,P0018,time swap P0018 <-> P0019
+altered_sequence,P0019,time swap P0018 <-> P0019

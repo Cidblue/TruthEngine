@@ -1,0 +1,13 @@
+claim_id,gold,verdict,correct,n_findings,findings,fallback,sim,tlq,matched_rel,demoted,confidence,basis
+h001,0,SUPPORTS,1,4,"Wrong Target; Wrong Target; Wrong Target; Wrong Target",0,0.0000,0.0000,-,0,MEDIUM,attested_support
+h002,0,SUPPORTS,1,5,"Wrong Target; Wrong Target; Wrong Target; Wrong Target; Wrong Target",0,0.0000,0.0000,-,0,MEDIUM,structural_support
+h003,0,SUPPORTS,1,7,"Added Inapplicable Data; Assumed Differences Not Different; Wrong Target; Wrong Target; Wrong Target; Wrong Target; Wrong Target",0,0.0000,0.0000,-,0,LOW,attested_support
+h004,0,SUPPORTS,1,4,"Wrong Target; Wrong Target; Wrong Target; Wrong Target",0,0.0000,0.0000,-,0,MEDIUM,structural_support
+h005,0,SUPPORTS,1,5,"Wrong Target; Wrong Target; Wrong Target; Wrong Target; Wrong Target",0,0.0000,0.0000,-,0,MEDIUM,structural_support
+h006,0,UNKNOWN,0,5,"Wrong Target; Wrong Target; Wrong Target; Wrong Target; Omitted Data",0,0.9985,0.0279,Using,0,LOW,no_record_decides
+h007,1,REFUTES,1,1,"Falsehood",0,0.0000,0.0000,-,0,LOW,claim_falsehood
+h008,1,REFUTES,1,5,"Added Inapplicable Data; Added Inapplicable Data; Wrong Target; Wrong Target; Falsehood",0,0.0000,0.0000,-,0,LOW,claim_falsehood
+h009,1,UNKNOWN,1,3,"Added Inapplicable Data; Added Inapplicable Data; Wrong Target",0,0.0000,0.0000,-,1,LOW,attestation_gap_support
+h010,1,UNKNOWN,1,4,"Wrong Target; Wrong Target; Wrong Target; Omitted Data",0,0.0000,0.0000,-,0,LOW,no_record_decides
+h011,1,UNKNOWN,1,3,"Wrong Target; Wrong Target; Omitted Data",0,0.0000,0.0000,-,0,LOW,no_record_decides
+h012,1,UNKNOWN,1,4,"Added Inapplicable Data; Wrong Target; Wrong Target; Omitted Data",0,0.0000,0.0000,-,0,LOW,no_record_decides

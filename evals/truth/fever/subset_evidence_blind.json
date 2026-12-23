@@ -1,0 +1,1169 @@
+[
+ {
+  "id": 22195,
+  "claim": "Snoop Dogg worked with Jewell.",
+  "evidence_groups": [],
+  "unresolved": [
+   {
+    "page": "Jewell_-LRB-singer-RRB-",
+    "sent": 3
+   }
+  ]
+ },
+ {
+  "id": 179029,
+  "claim": "Steve Ditko studied at school.",
+  "evidence_groups": [
+   [
+    {
+     "page": "Steve_Ditko",
+     "sent": 3,
+     "text": "Ditko studied under Batman artist Jerry Robinson at the Cartoonist and Illustrators School (now the School of Visual Arts) in New York City."
+    }
+   ]
+  ],
+  "unresolved": []
+ },
+ {
+  "id": 53675,
+  "claim": "Birthday Song (2 Chainz song) was produced by Sonny Digital.",
+  "evidence_groups": [],
+  "unresolved": [
+   {
+    "page": "Birthday_Song_-LRB-2_Chainz_song-RRB-",
+    "sent": 1
+   }
+  ]
+ },
+ {
+  "id": 100038,
+  "claim": "Ripon College's student number totaled in at around 840.",
+  "evidence_groups": [],
+  "unresolved": [
+   {
+    "page": "Ripon_College_-LRB-Wisconsin-RRB-",
+    "sent": 1
+   }
+  ]
+ },
+ {
+  "id": 203610,
+  "claim": "The 1974 crime film The Sugarland Express was American auteur Steven Spielberg's directorial debut.",
+  "evidence_groups": [
+   [
+    {
+     "page": "The_Sugarland_Express",
+     "sent": 3,
+     "text": "Other scenes were filmed in San Antonio, Live Oak, Floresville, Pleasanton, Converse and Del Rio, Texas."
+    }
+   ]
+  ],
+  "unresolved": []
+ },
+ {
+  "id": 55444,
+  "claim": "Topman sells clothing.",
+  "evidence_groups": [
+   [
+    {
+     "page": "Topman",
+     "sent": 0,
+     "text": "Topman (stylised in all caps) is a British online fast-fashion retailer, which specialises in men's clothing, shoes and accessories."
+    }
+   ],
+   [
+    {
+     "page": "Topman",
+     "sent": 1,
+     "text": "Since 2024, it is majority owned by Danish company Bestseller and part owned by ASOS."
+    }
+   ],
+   [
+    {
+     "page": "Topman",
+     "sent": 3,
+     "text": "All high street stores subsequently closed and the brand was purchased by ASOS on 1 February 2021, relaunching as an online-only retailer."
+    }
+   ]
+  ],
+  "unresolved": []
+ },
+ {
+  "id": 54164,
+  "claim": "Janet Leigh was an actress.",
+  "evidence_groups": [
+   [
+    {
+     "page": "Janet_Leigh",
+     "sent": 0,
+     "text": "Jeanette Helen Morrison (July 6, 1927 â October 3, 2004), known professionally as Janet Leigh pronounced /liË/, was an American actress, businesswoman and author."
+    }
+   ],
+   [
+    {
+     "page": "Janet_Leigh",
+     "sent": 1,
+     "text": "Leigh was established as one of the earliest scream queens for starring in horror films, and is also known for starring in dramatic productions for Metro-Goldwyn-Mayer (MGM)."
+    }
+   ],
+   [
+    {
+     "page": "Janet_Leigh",
+     "sent": 5,
+     "text": "She had two marriages in the 1940s before marrying actor Tony Curtis in 1951."
+    }
+   ],
+   [
+    {
+     "page": "Janet_Leigh",
+     "sent": 6,
+     "text": "After leaving MGM in 1954, Leigh signed with Universal and Columbia Pictures, starring in films such as the adventure feature Safari (1956) and Orson Welles' film noir Touch of Evil (1958)."
+    },
+    {
+     "page": "Act_of_Violence",
+     "sent": 0,
+     "text": "Act of Violence is a 1949 American film noir directed by Fred Zinnemann and starring Van Heflin, Robert Ryan, Janet Leigh, Mary Astor and Phyllis Thaxter."
+    }
+   ],
+   [
+    {
+     "page": "Janet_Leigh",
+     "sent": 7,
+     "text": "She achieved success playing Marion Crane in Alfred Hitchcock's horror film Psycho (1960), winning the Golden Globe Award for Best Supporting Actress and earning a nomination for the Academy Award for Best Supporting Actress."
+    }
+   ],
+   [
+    {
+     "page": "Janet_Leigh",
+     "sent": 10,
+     "text": "She then starred in the political thriller The Manchurian Candidate (1962), the musical Bye Bye Birdie (1963), and the thriller Harper (1966) before scaling back her career."
+    }
+   ],
+   [
+    {
+     "page": "Janet_Leigh",
+     "sent": 11,
+     "text": "She made her Broadway debut in a production of Murder Among Friends (1975) and appeared in the horror film Night of the Lepus (1972) and the thriller Boardwalk (1979)."
+    }
+   ]
+  ],
+  "unresolved": []
+ },
+ {
+  "id": 192894,
+  "claim": "\"Love the Way You Lie\" is Eminem's best-selling single.",
+  "evidence_groups": [
+   [
+    {
+     "page": "Love_the_Way_You_Lie",
+     "sent": 17,
+     "text": "She later recorded with him again on \"Love the Way You Lie (Part II)\", narrated mostly from her perspective."
+    }
+   ],
+   [
+    {
+     "page": "Love_the_Way_You_Lie",
+     "sent": 17,
+     "text": "She later recorded with him again on \"Love the Way You Lie (Part II)\", narrated mostly from her perspective."
+    }
+   ]
+  ],
+  "unresolved": []
+ },
+ {
+  "id": 53320,
+  "claim": "Sean Penn is a film actor.",
+  "evidence_groups": [
+   [
+    {
+     "page": "Sean_Penn",
+     "sent": 1,
+     "text": "He is known for his intense leading man roles in film."
+    }
+   ],
+   [
+    {
+     "page": "Sean_Penn",
+     "sent": 5,
+     "text": "He has won three Academy Awards, Best Actor twice for playing a grieving father in Mystic River (2003) and the gay rights activist Harvey Milk in Milk (2008), and Best Supporting Actor for playing corrupt military officer Steven J."
+    }
+   ],
+   [
+    {
+     "page": "Sean_Penn",
+     "sent": 6,
+     "text": "Lockjaw in One Battle After Another (2025)."
+    }
+   ],
+   [
+    {
+     "page": "Sean_Penn",
+     "sent": 7,
+     "text": "He was also Oscar-nominated for Dead Man Walking (1995), Sweet and Lowdown (1999), and I Am Sam (2001)."
+    },
+    {
+     "page": "Sweet_and_Lowdown",
+     "sent": 0,
+     "text": "Sweet and Lowdown is a 1999 American comedy-drama mockumentary written and directed by Woody Allen."
+    }
+   ],
+   [
+    {
+     "page": "Sean_Penn",
+     "sent": 8,
+     "text": "He also acted in Casualties of War (1989), State of Grace (1990), Carlito's Way (1993), The Game (1997), The Thin Red Line (1998), Hurlyburly (1998), 21 Grams (2003), Fair Game (2010), The Tree of Life (2011), Licorice Pizza (2021), and Daddio (2023)."
+    }
+   ]
+  ],
+  "unresolved": [
+   {
+    "page": "Mystic_River_-LRB-film-RRB-",
+    "sent": 0
+   },
+   {
+    "page": "Taps_-LRB-film-RRB-",
+    "sent": 0
+   },
+   {
+    "page": "Dead_Man_Walking_-LRB-film-RRB-",
+    "sent": 0
+   }
+  ]
+ },
+ {
+  "id": 119875,
+  "claim": "Liam Neeson has been nominated for a Golden Globe Award.",
+  "evidence_groups": [
+   [
+    {
+     "page": "Liam_Neeson",
+     "sent": 11,
+     "text": "He is known for his collaborations in the genre with the director Jaume Collet-Serra and starred in four of his films: Unknown (2011), Non-Stop (2014), Run All Night (2015), and The Commuter (2018)."
+    }
+   ]
+  ],
+  "unresolved": []
+ },
+ {
+  "id": 122673,
+  "claim": "Global warming threatens food security.",
+  "evidence_groups": [],
+  "unresolved": [
+   {
+    "page": "Global_warming",
+    "sent": 15
+   }
+  ]
+ },
+ {
+  "id": 32958,
+  "claim": "The New York Knicks compete in the Eastern Conference of the National Basketball Association.",
+  "evidence_groups": [
+   [
+    {
+     "page": "New_York_Knicks",
+     "sent": 1,
+     "text": "The Knicks compete in the National Basketball Association (NBA) as a member of the Atlantic Division of the Eastern Conference."
+    }
+   ]
+  ],
+  "unresolved": []
+ },
+ {
+  "id": 20694,
+  "claim": "Mount Rushmore was built by Gutzon Borglum and his son.",
+  "evidence_groups": [
+   [
+    {
+     "page": "Mount_Rushmore",
+     "sent": 1,
+     "text": "The sculptor, Gutzon Borglum, named it the Shrine of Democracy, and oversaw the execution from 1927 to 1941 with the help of his son, Lincoln Borglum."
+    }
+   ],
+   [
+    {
+     "page": "Mount_Rushmore",
+     "sent": 13,
+     "text": "Construction began in 1927 and the presidents' faces were completed between 1934 and 1939."
+    }
+   ]
+  ],
+  "unresolved": []
+ },
+ {
+  "id": 9718,
+  "claim": "Leonard Nimoy narrated a computer game.",
+  "evidence_groups": [
+   [
+    {
+     "page": "Leonard_Nimoy",
+     "sent": 10,
+     "text": "His public profile as Spock was so strong that both his autobiographies, I Am Not Spock (1975) and I Am Spock (1995), were written from the viewpoint of coexistence with the character."
+    },
+    {
+     "page": "Civilization_IV",
+     "sent": 0,
+     "text": "Civilization IV (also known as Sid Meier's Civilization IV) is a 2005 4X turn-based strategy video game developed by Firaxis Games and published by 2K."
+    }
+   ],
+   [
+    {
+     "page": "Leonard_Nimoy",
+     "sent": 10,
+     "text": "His public profile as Spock was so strong that both his autobiographies, I Am Not Spock (1975) and I Am Spock (1995), were written from the viewpoint of coexistence with the character."
+    },
+    {
+     "page": "Civilization_IV",
+     "sent": 0,
+     "text": "Civilization IV (also known as Sid Meier's Civilization IV) is a 2005 4X turn-based strategy video game developed by Firaxis Games and published by 2K."
+    }
+   ],
+   [
+    {
+     "page": "Leonard_Nimoy",
+     "sent": 10,
+     "text": "His public profile as Spock was so strong that both his autobiographies, I Am Not Spock (1975) and I Am Spock (1995), were written from the viewpoint of coexistence with the character."
+    },
+    {
+     "page": "Civilization_IV",
+     "sent": 0,
+     "text": "Civilization IV (also known as Sid Meier's Civilization IV) is a 2005 4X turn-based strategy video game developed by Firaxis Games and published by 2K."
+    }
+   ],
+   [
+    {
+     "page": "Leonard_Nimoy",
+     "sent": 10,
+     "text": "His public profile as Spock was so strong that both his autobiographies, I Am Not Spock (1975) and I Am Spock (1995), were written from the viewpoint of coexistence with the character."
+    },
+    {
+     "page": "Civilization_IV",
+     "sent": 0,
+     "text": "Civilization IV (also known as Sid Meier's Civilization IV) is a 2005 4X turn-based strategy video game developed by Firaxis Games and published by 2K."
+    }
+   ],
+   [
+    {
+     "page": "Leonard_Nimoy",
+     "sent": 10,
+     "text": "His public profile as Spock was so strong that both his autobiographies, I Am Not Spock (1975) and I Am Spock (1995), were written from the viewpoint of coexistence with the character."
+    },
+    {
+     "page": "Civilization_IV",
+     "sent": 0,
+     "text": "Civilization IV (also known as Sid Meier's Civilization IV) is a 2005 4X turn-based strategy video game developed by Firaxis Games and published by 2K."
+    }
+   ],
+   [
+    {
+     "page": "Leonard_Nimoy",
+     "sent": 10,
+     "text": "His public profile as Spock was so strong that both his autobiographies, I Am Not Spock (1975) and I Am Spock (1995), were written from the viewpoint of coexistence with the character."
+    },
+    {
+     "page": "Civilization_IV",
+     "sent": 0,
+     "text": "Civilization IV (also known as Sid Meier's Civilization IV) is a 2005 4X turn-based strategy video game developed by Firaxis Games and published by 2K."
+    }
+   ]
+  ],
+  "unresolved": []
+ },
+ {
+  "id": 72578,
+  "claim": "The Greek language has speakers in Albania.",
+  "evidence_groups": [
+   [
+    {
+     "page": "Greek_language",
+     "sent": 14,
+     "text": "== History =="
+    }
+   ]
+  ],
+  "unresolved": []
+ },
+ {
+  "id": 56396,
+  "claim": "Winter's Tale was released in 1983.",
+  "evidence_groups": [],
+  "unresolved": [
+   {
+    "page": "Winter's_Tale_-LRB-novel-RRB-",
+    "sent": 0
+   }
+  ]
+ },
+ {
+  "id": 37768,
+  "claim": "Danny Brown is an American musician.",
+  "evidence_groups": [
+   [
+    {
+     "page": "Danny_Brown",
+     "sent": 0,
+     "text": "Daniel Dewan Sewell (born March 16, 1981), better known by his stage name Danny Brown, is an American rapper, songwriter and actor."
+    }
+   ]
+  ],
+  "unresolved": []
+ },
+ {
+  "id": 25458,
+  "claim": "In 2002, The Adventures of Pluto Nash was released.",
+  "evidence_groups": [
+   [
+    {
+     "page": "The_Adventures_of_Pluto_Nash",
+     "sent": 0,
+     "text": "The Adventures of Pluto Nash is a 2002 American science fiction action comedy film directed by Ron Underwood and starring Eddie Murphy (in a dual role), Randy Quaid, Rosario Dawson, Joe Pantoliano, Jay Mohr, Luis GuzmÃ¡n, James Rebhorn, Peter Boyle, Pam Grier, and John Cleese."
+    }
+   ],
+   [
+    {
+     "page": "The_Adventures_of_Pluto_Nash",
+     "sent": 2,
+     "text": "Pictures."
+    }
+   ],
+   [
+    {
+     "page": "The_Adventures_of_Pluto_Nash",
+     "sent": 1,
+     "text": "The film was produced by Castle Rock Entertainment and Village Roadshow Pictures and released in the United States on August 16, 2002 by Warner Bros."
+    },
+    {
+     "page": "Jay_Mohr",
+     "sent": 2,
+     "text": "He was also a featured cast member on the NBC sketch comedy show Saturday Night Live from 1993 to 1995."
+    }
+   ]
+  ],
+  "unresolved": []
+ },
+ {
+  "id": 209085,
+  "claim": "John Frusciante was in Stadium Arcadium.",
+  "evidence_groups": [
+   [
+    {
+     "page": "Stadium_Arcadium",
+     "sent": 6,
+     "text": "The album was praised for integrating musical styles from several aspects of the band's career."
+    },
+    {
+     "page": "John_Frusciante",
+     "sent": 20,
+     "text": "His parents separated when he was seven years old, and he and his mother moved to Santa Monica, California."
+    }
+   ]
+  ],
+  "unresolved": []
+ },
+ {
+  "id": 4240,
+  "claim": "Microbiologist research promotes information found in other fields.",
+  "evidence_groups": [
+   [
+    {
+     "page": "Microbiologist",
+     "sent": 14,
+     "text": "Clinical microbiologists tend to work in government or hospital laboratories where their duties include analyzing clinical specimens to detect microorganisms responsible for the disease."
+    }
+   ]
+  ],
+  "unresolved": []
+ },
+ {
+  "id": 72654,
+  "claim": "Vietnam is not the ninth most populous Asian country.",
+  "evidence_groups": [
+   [
+    {
+     "page": "Vietnam",
+     "sent": 1,
+     "text": "With an area of about 331,000 square kilometres and a population of over 102 million, it is the world's 16th-most populous country."
+    }
+   ]
+  ],
+  "unresolved": []
+ },
+ {
+  "id": 33112,
+  "claim": "Meteora is Linkin Park's second tour.",
+  "evidence_groups": [],
+  "unresolved": [
+   {
+    "page": "Meteora_-LRB-album-RRB-",
+    "sent": 0
+   }
+  ]
+ },
+ {
+  "id": 149492,
+  "claim": "Poldark has been commissioned for a third video game.",
+  "evidence_groups": [],
+  "unresolved": [
+   {
+    "page": "Poldark_-LRB-2015_TV_series-RRB-",
+    "sent": 6
+   }
+  ]
+ },
+ {
+  "id": 81499,
+  "claim": "Renato Balestra was born in Naples.",
+  "evidence_groups": [
+   [
+    {
+     "page": "Renato_Balestra",
+     "sent": 3,
+     "text": "His career in fashion began almost by chance, when friends sent one of his sketches to the Italian Fashion Center (Centro Italiano della Moda, CMI): immediately noticed for his talent, he was invited to take part in an Haute Couture show."
+    }
+   ]
+  ],
+  "unresolved": []
+ },
+ {
+  "id": 43608,
+  "claim": "Magic Johnson was a tap dancer.",
+  "evidence_groups": [
+   [
+    {
+     "page": "Magic_Johnson",
+     "sent": 0,
+     "text": "Earvin \"Magic\" Johnson Jr."
+    }
+   ]
+  ],
+  "unresolved": []
+ },
+ {
+  "id": 43042,
+  "claim": "Ingushetia was established in the U.S South Peninsula.",
+  "evidence_groups": [
+   [
+    {
+     "page": "Ingushetia",
+     "sent": 5,
+     "text": "The republic is home to the indigenous Ingush, a people of Nakh ancestry."
+    }
+   ]
+  ],
+  "unresolved": [
+   {
+    "page": "Chechen-Ingush_Autonomous_Soviet_Socialist_Republic",
+    "sent": 0
+   }
+  ]
+ },
+ {
+  "id": 90589,
+  "claim": "Francis I of France was born in December.",
+  "evidence_groups": [
+   [
+    {
+     "page": "Francis_I_of_France",
+     "sent": 0,
+     "text": "Francis I (French: FranÃ§ois Ier; Middle French: FranÃ§oys; 12 September 1494 â 31 March 1547) was King of France from 1515 until his death in 1547."
+    }
+   ],
+   [
+    {
+     "page": "Francis_I_of_France",
+     "sent": 0,
+     "text": "Francis I (French: FranÃ§ois Ier; Middle French: FranÃ§oys; 12 September 1494 â 31 March 1547) was King of France from 1515 until his death in 1547."
+    }
+   ]
+  ],
+  "unresolved": []
+ },
+ {
+  "id": 39342,
+  "claim": "The first inauguration of Bill Clinton made him the 22nd Super Bowl Most Valuable Player.",
+  "evidence_groups": [
+   [
+    {
+     "page": "First_inauguration_of_Bill_Clinton",
+     "sent": 0,
+     "text": "The first inauguration of Bill Clinton as the 42nd president of the United States was held on Wednesday, January 20, 1993, at the West Front of the United States Capitol in Washington, D.C."
+    }
+   ],
+   [
+    {
+     "page": "First_inauguration_of_Bill_Clinton",
+     "sent": 0,
+     "text": "The first inauguration of Bill Clinton as the 42nd president of the United States was held on Wednesday, January 20, 1993, at the West Front of the United States Capitol in Washington, D.C."
+    }
+   ]
+  ],
+  "unresolved": []
+ },
+ {
+  "id": 92154,
+  "claim": "Raees (film) has an all-male cast.",
+  "evidence_groups": [
+   [
+    {
+     "page": "Mahira_Khan",
+     "sent": 0,
+     "text": "Mahira Hafeez Khan (pronounced [maÉ¦iËraË hafiËz kÊ°an]; born 21 December 1984) is a Pakistani actress known for her work in films and television."
+    }
+   ]
+  ],
+  "unresolved": [
+   {
+    "page": "Raees_-LRB-film-RRB-",
+    "sent": 1
+   }
+  ]
+ },
+ {
+  "id": 220296,
+  "claim": "Bullitt is a movie directed by Phillip D'Antoni.",
+  "evidence_groups": [
+   [
+    {
+     "page": "Bullitt",
+     "sent": 0,
+     "text": "Bullitt is a 1968 American crime action thriller film directed by Peter Yates, from a screenplay by Alan R."
+    }
+   ]
+  ],
+  "unresolved": []
+ },
+ {
+  "id": 126963,
+  "claim": "Blue Jasmine is about a rich Bostonian socialite who falls on hard times.",
+  "evidence_groups": [
+   [
+    {
+     "page": "Blue_Jasmine",
+     "sent": 1,
+     "text": "The film tells the story of a rich Manhattan socialite (Cate Blanchett) who falls on hard times and has to move into her working-class sister's (Sally Hawkins) apartment in San Francisco."
+    }
+   ],
+   [
+    {
+     "page": "Blue_Jasmine",
+     "sent": 1,
+     "text": "The film tells the story of a rich Manhattan socialite (Cate Blanchett) who falls on hard times and has to move into her working-class sister's (Sally Hawkins) apartment in San Francisco."
+    }
+   ],
+   [
+    {
+     "page": "Blue_Jasmine",
+     "sent": 1,
+     "text": "The film tells the story of a rich Manhattan socialite (Cate Blanchett) who falls on hard times and has to move into her working-class sister's (Sally Hawkins) apartment in San Francisco."
+    }
+   ],
+   [
+    {
+     "page": "Blue_Jasmine",
+     "sent": 1,
+     "text": "The film tells the story of a rich Manhattan socialite (Cate Blanchett) who falls on hard times and has to move into her working-class sister's (Sally Hawkins) apartment in San Francisco."
+    }
+   ]
+  ],
+  "unresolved": []
+ },
+ {
+  "id": 183593,
+  "claim": "Finding Dory was written by Harry S. Truman.",
+  "evidence_groups": [
+   [
+    {
+     "page": "Finding_Dory",
+     "sent": 1,
+     "text": "Produced by Pixar Animation Studios for Walt Disney Pictures, the film is both a sequel and spin-off following the events of Finding Nemo (2003)."
+    }
+   ]
+  ],
+  "unresolved": []
+ },
+ {
+  "id": 212317,
+  "claim": "Mary-Kate Olsen and Ashley Olsen are former child artists.",
+  "evidence_groups": [
+   [
+    {
+     "page": "Mary-Kate_and_Ashley_Olsen",
+     "sent": 0,
+     "text": "Mary-Kate Olsen and Ashley Fuller Olsen (born June 13, 1986), also known as the Olsen twins, are American fashion designers and former actresses."
+    }
+   ]
+  ],
+  "unresolved": []
+ },
+ {
+  "id": 181880,
+  "claim": "Princess Mononoke is a Ghibli film from 2015.",
+  "evidence_groups": [
+   [
+    {
+     "page": "Princess_Mononoke",
+     "sent": 0,
+     "text": "Princess Mononoke is a 1997 Japanese animated epic historical fantasy film written and directed by Hayao Miyazaki."
+    }
+   ],
+   [
+    {
+     "page": "Princess_Mononoke",
+     "sent": 10,
+     "text": "Suzuki led the film's marketing, then the largest advertisement campaign in Japan."
+    }
+   ]
+  ],
+  "unresolved": []
+ },
+ {
+  "id": 185733,
+  "claim": "Mani Ratnam is widely credited with altering the profile of Indian cuisine.",
+  "evidence_groups": [
+   [
+    {
+     "page": "Mani_Ratnam",
+     "sent": 1,
+     "text": "He is known as one of the most prominent and successful directors in the history of Indian cinema."
+    }
+   ]
+  ],
+  "unresolved": []
+ },
+ {
+  "id": 12691,
+  "claim": "San Diego Comic-Con was not founded in 1970.",
+  "evidence_groups": [
+   [
+    {
+     "page": "San_Diego_Comic-Con",
+     "sent": 1,
+     "text": "Founded in 1970, originally showcasing primarily comic books and science fiction/fantasy media, Comic-Con has grown to include a very large range of pop culture and entertainment elements across virtually all genres."
+    }
+   ],
+   [
+    {
+     "page": "San_Diego_Comic-Con",
+     "sent": 1,
+     "text": "Founded in 1970, originally showcasing primarily comic books and science fiction/fantasy media, Comic-Con has grown to include a very large range of pop culture and entertainment elements across virtually all genres."
+    }
+   ],
+   [
+    {
+     "page": "San_Diego_Comic-Con",
+     "sent": 1,
+     "text": "Founded in 1970, originally showcasing primarily comic books and science fiction/fantasy media, Comic-Con has grown to include a very large range of pop culture and entertainment elements across virtually all genres."
+    }
+   ],
+   [
+    {
+     "page": "San_Diego_Comic-Con",
+     "sent": 1,
+     "text": "Founded in 1970, originally showcasing primarily comic books and science fiction/fantasy media, Comic-Con has grown to include a very large range of pop culture and entertainment elements across virtually all genres."
+    }
+   ],
+   [
+    {
+     "page": "San_Diego_Comic-Con",
+     "sent": 1,
+     "text": "Founded in 1970, originally showcasing primarily comic books and science fiction/fantasy media, Comic-Con has grown to include a very large range of pop culture and entertainment elements across virtually all genres."
+    }
+   ],
+   [
+    {
+     "page": "San_Diego_Comic-Con",
+     "sent": 1,
+     "text": "Founded in 1970, originally showcasing primarily comic books and science fiction/fantasy media, Comic-Con has grown to include a very large range of pop culture and entertainment elements across virtually all genres."
+    }
+   ]
+  ],
+  "unresolved": []
+ },
+ {
+  "id": 26359,
+  "claim": "Moonlight was filmed in Miami, New York.",
+  "evidence_groups": [
+   [
+    {
+     "page": "New_York_Knicks",
+     "sent": 0,
+     "text": "The New York Knickerbockers, commonly called the New York Knicks, are an American professional basketball team based in the New York City borough of Manhattan."
+    },
+    {
+     "page": "New_York_Knicks",
+     "sent": 1,
+     "text": "The Knicks compete in the National Basketball Association (NBA) as a member of the Atlantic Division of the Eastern Conference."
+    }
+   ]
+  ],
+  "unresolved": [
+   {
+    "page": "Moonlight_-LRB-2016_film-RRB-",
+    "sent": 6
+   }
+  ]
+ },
+ {
+  "id": 104152,
+  "claim": "French Indochina was a grouping of French colonial dogs in Southeast Asia.",
+  "evidence_groups": [
+   [
+    {
+     "page": "French_Indochina",
+     "sent": 0,
+     "text": "French Indochina (previously written as French Indo-China), officially known as the Indochinese Union and after 1941 as the Indochinese Federation, was a group of French-dependent territories in Southeast Asia from 1887 to 1954."
+    }
+   ]
+  ],
+  "unresolved": []
+ },
+ {
+  "id": 97418,
+  "claim": "Shane McMahon is a balloon.",
+  "evidence_groups": [
+   [
+    {
+     "page": "Shane_McMahon",
+     "sent": 0,
+     "text": "Shane Brandon McMahon ( mÉk-MAN; born January 15, 1970) is an American businessman and professional wrestler."
+    }
+   ],
+   [
+    {
+     "page": "Shane_McMahon",
+     "sent": 1,
+     "text": "He is best known for his various roles with WWE between 1988 and 2024."
+    }
+   ],
+   [
+    {
+     "page": "Shane_McMahon",
+     "sent": 4,
+     "text": "McMahon was a referee, producer, announcer, and eventually a wrestler, while becoming WWE's Executive Vice President of Global Media behind the scenes."
+    }
+   ],
+   [
+    {
+     "page": "Shane_McMahon",
+     "sent": 5,
+     "text": "As a wrestler, he has won the European Championship once, the Hardcore Championship, the SmackDown Tag Team Championship, and the WWE World Cup in 2018."
+    }
+   ],
+   [
+    {
+     "page": "Shane_McMahon",
+     "sent": 6,
+     "text": "In 2010, he became the CEO of China Broadband Inc., which ultimately became Ideanomics and where he served as executive chairman until 2025."
+    }
+   ],
+   [
+    {
+     "page": "Shane_McMahon",
+     "sent": 10,
+     "text": "In 2016, he returned to WWE where he was a prominently featured figure until October 2019."
+    }
+   ],
+   [
+    {
+     "page": "Shane_McMahon",
+     "sent": 13,
+     "text": "He has one younger sister, Stephanie McMahon."
+    }
+   ],
+   [
+    {
+     "page": "Shane_McMahon",
+     "sent": 14,
+     "text": "After graduating from Greenwich High School in 1987, he attended Bridgton Academy in Bridgton, Maine."
+    }
+   ],
+   [
+    {
+     "page": "Shane_McMahon",
+     "sent": 15,
+     "text": "He then attended Boston University and in 1993 earned a degree in communications."
+    }
+   ],
+   [
+    {
+     "page": "Shane_McMahon",
+     "sent": 16,
+     "text": "== Professional wrestling career =="
+    }
+   ],
+   [
+    {
+     "page": "Shane_McMahon",
+     "sent": 0,
+     "text": "Shane Brandon McMahon ( mÉk-MAN; born January 15, 1970) is an American businessman and professional wrestler."
+    },
+    {
+     "page": "Professional_wrestling",
+     "sent": 0,
+     "text": "Professional wrestling, often referred to as pro wrestling or simply wrestling, is a form of athletic theater centered around mock combat, with the premise that its performers are competitive wrestlers."
+    }
+   ],
+   [
+    {
+     "page": "Shane_McMahon",
+     "sent": 0,
+     "text": "Shane Brandon McMahon ( mÉk-MAN; born January 15, 1970) is an American businessman and professional wrestler."
+    }
+   ],
+   [
+    {
+     "page": "Shane_McMahon",
+     "sent": 4,
+     "text": "McMahon was a referee, producer, announcer, and eventually a wrestler, while becoming WWE's Executive Vice President of Global Media behind the scenes."
+    }
+   ],
+   [
+    {
+     "page": "Shane_McMahon",
+     "sent": 5,
+     "text": "As a wrestler, he has won the European Championship once, the Hardcore Championship, the SmackDown Tag Team Championship, and the WWE World Cup in 2018."
+    }
+   ],
+   [
+    {
+     "page": "Shane_McMahon",
+     "sent": 6,
+     "text": "In 2010, he became the CEO of China Broadband Inc., which ultimately became Ideanomics and where he served as executive chairman until 2025."
+    }
+   ],
+   [
+    {
+     "page": "Shane_McMahon",
+     "sent": 7,
+     "text": "On October 1, 2009, McMahon announced his resignation from WWE."
+    }
+   ],
+   [
+    {
+     "page": "Shane_McMahon",
+     "sent": 10,
+     "text": "In 2016, he returned to WWE where he was a prominently featured figure until October 2019."
+    }
+   ],
+   [
+    {
+     "page": "Shane_McMahon",
+     "sent": 13,
+     "text": "He has one younger sister, Stephanie McMahon."
+    }
+   ],
+   [
+    {
+     "page": "Shane_McMahon",
+     "sent": 14,
+     "text": "After graduating from Greenwich High School in 1987, he attended Bridgton Academy in Bridgton, Maine."
+    }
+   ],
+   [
+    {
+     "page": "Shane_McMahon",
+     "sent": 15,
+     "text": "He then attended Boston University and in 1993 earned a degree in communications."
+    }
+   ]
+  ],
+  "unresolved": []
+ },
+ {
+  "id": 47660,
+  "claim": "Sleipnir has eight arms.",
+  "evidence_groups": [
+   [
+    {
+     "page": "Sleipnir",
+     "sent": 0,
+     "text": "In Norse mythology, Sleipnir  (Old Norse: \"slippy\" or \"the slipper\") is an eight-legged horse ridden by Odin."
+    }
+   ]
+  ],
+  "unresolved": []
+ },
+ {
+  "id": 100323,
+  "claim": "Penélope Cruz has modeled in America's Next Top Model.",
+  "evidence_groups": [],
+  "unresolved": []
+ },
+ {
+  "id": 101359,
+  "claim": "Lithuanians are a sports group.",
+  "evidence_groups": [],
+  "unresolved": []
+ },
+ {
+  "id": 25210,
+  "claim": "Nestor Carbonell played Superman in The Dark Knight and The Dark Knight Rises.",
+  "evidence_groups": [],
+  "unresolved": []
+ },
+ {
+  "id": 116755,
+  "claim": "Trollhunters was directed by DreamWorks Animation.",
+  "evidence_groups": [],
+  "unresolved": []
+ },
+ {
+  "id": 84542,
+  "claim": "Rage Against the Machine won an award.",
+  "evidence_groups": [],
+  "unresolved": []
+ },
+ {
+  "id": 163966,
+  "claim": "Veeram was produced by Vijaya Productions in 2014.",
+  "evidence_groups": [],
+  "unresolved": []
+ },
+ {
+  "id": 180590,
+  "claim": "Swordfish (film) is a film that is about a person who is targeted for a bank robbery conspiracy in the U.S.",
+  "evidence_groups": [],
+  "unresolved": []
+ },
+ {
+  "id": 3584,
+  "claim": "Robert Palmer (writer) has written for the Illuminati.",
+  "evidence_groups": [],
+  "unresolved": []
+ },
+ {
+  "id": 113695,
+  "claim": "The human brain is home to the conscience.",
+  "evidence_groups": [
+   [
+    {
+     "page": "Love_the_Way_You_Lie",
+     "sent": 0,
+     "text": "\"Love the Way You Lie\" is a song by American rapper Eminem featuring Barbadian singer Rihanna from Eminem's seventh studio album Recovery (2010)."
+    },
+    {
+     "page": "Love_the_Way_You_Lie",
+     "sent": 1,
+     "text": "Skylar Grey wrote and recorded a demo of the song alongside producer Alex da Kid."
+    }
+   ],
+   [
+    {
+     "page": "The_Adventures_of_Pluto_Nash",
+     "sent": 0,
+     "text": "The Adventures of Pluto Nash is a 2002 American science fiction action comedy film directed by Ron Underwood and starring Eddie Murphy (in a dual role), Randy Quaid, Rosario Dawson, Joe Pantoliano, Jay Mohr, Luis GuzmÃ¡n, James Rebhorn, Peter Boyle, Pam Grier, and John Cleese."
+    },
+    {
+     "page": "The_Adventures_of_Pluto_Nash",
+     "sent": 1,
+     "text": "The film was produced by Castle Rock Entertainment and Village Roadshow Pictures and released in the United States on August 16, 2002 by Warner Bros."
+    }
+   ],
+   [
+    {
+     "page": "The_Sugarland_Express",
+     "sent": 0,
+     "text": "The Sugarland Express is a 1974 American crime drama film directed by Steven Spielberg."
+    },
+    {
+     "page": "The_Sugarland_Express",
+     "sent": 1,
+     "text": "The film follows a woman (Goldie Hawn) and her husband (William Atherton) as they take a police officer (Michael Sacks) hostage and flee across Texas while they try to get to their child before he is placed in foster care."
+    }
+   ]
+  ],
+  "unresolved": []
+ },
+ {
+  "id": 32266,
+  "claim": "Colin Kaepernick became a starter during the 49ers 63rd season in the Republican Party.",
+  "evidence_groups": [],
+  "unresolved": []
+ },
+ {
+  "id": 169010,
+  "claim": "After the first Prime Minister of India, Manmohan Singh was a prime minister.",
+  "evidence_groups": [],
+  "unresolved": []
+ },
+ {
+  "id": 61095,
+  "claim": "Ashley Graham was on a television show in 2017.",
+  "evidence_groups": [
+   [
+    {
+     "page": "Mary-Kate_and_Ashley_Olsen",
+     "sent": 0,
+     "text": "Mary-Kate Olsen and Ashley Fuller Olsen (born June 13, 1986), also known as the Olsen twins, are American fashion designers and former actresses."
+    },
+    {
+     "page": "Mary-Kate_and_Ashley_Olsen",
+     "sent": 1,
+     "text": "Mary-Kate and Ashley made their acting debut as infants playing Michelle Tanner on the television sitcom Full House (1987â1995)."
+    }
+   ]
+  ],
+  "unresolved": []
+ },
+ {
+  "id": 196738,
+  "claim": "Marnie was directed near \"The Master of Suspense\"",
+  "evidence_groups": [],
+  "unresolved": []
+ },
+ {
+  "id": 50061,
+  "claim": "Awkward Black Girl stars Nidhi Singh.",
+  "evidence_groups": [],
+  "unresolved": []
+ },
+ {
+  "id": 22920,
+  "claim": "The Battle of France was when Germany invaded France.",
+  "evidence_groups": [
+   [
+    {
+     "page": "Francis_I_of_France",
+     "sent": 0,
+     "text": "Francis I (French: FranÃ§ois Ier; Middle French: FranÃ§oys; 12 September 1494 â 31 March 1547) was King of France from 1515 until his death in 1547."
+    },
+    {
+     "page": "Francis_I_of_France",
+     "sent": 1,
+     "text": "He was the son of Charles, Count of AngoulÃªme, and Louise of Savoy."
+    }
+   ]
+  ],
+  "unresolved": []
+ },
+ {
+  "id": 165874,
+  "claim": "Buffy Summers has been written by Sarah Michelle Gellar.",
+  "evidence_groups": [],
+  "unresolved": []
+ },
+ {
+  "id": 107265,
+  "claim": "Sora (Kingdom Hearts) searches for his enemies in the world of Kingdom Hearts.",
+  "evidence_groups": [],
+  "unresolved": []
+ },
+ {
+  "id": 121016,
+  "claim": "The Mod Squad ran on FOX for five years.",
+  "evidence_groups": [],
+  "unresolved": []
+ },
+ {
+  "id": 152037,
+  "claim": "Victoria Palace Theatre is in a subsection located close to the center of London.",
+  "evidence_groups": [],
+  "unresolved": []
+ },
+ {
+  "id": 175662,
+  "claim": "Fabian Nicieza is a doctor.",
+  "evidence_groups": [],
+  "unresolved": []
+ }
+]

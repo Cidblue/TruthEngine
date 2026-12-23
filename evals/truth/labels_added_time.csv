@@ -1,0 +1,4 @@
+outpoint_type,prov_id,detail
+added_time,P0011,span T10..T15 = 5 steps vs ExpectedWindow(ParentAt: W1=1, W2=2)
+added_time,P0012,span T11..T16 = 5 steps vs ExpectedWindow(ParentAt: W1=1, W2=2)
+added_time,P0013,span T12..T17 = 5 steps vs ExpectedWindow(ParentAt: W1=1, W2=2)

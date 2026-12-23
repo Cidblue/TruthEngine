@@ -1,0 +1,382 @@
+TruthEngine Phase B3 — per-outpoint unit tests
+==============================================
+Test: clean KB — no false positives
+  PASS  audit ok
+  PASS  clean: 0 findings
+Test: Omitted Data detection
+  PASS  audit ok
+  PASS  omitted data: >=1 finding
+Test: Dropped Time detection
+  PASS  audit ok
+  PASS  dropped time: >=1 finding
+Test: Added Time — declared window, median band, structural
+  PASS  audit ok (declared, in-window)
+  PASS  declared window, span 1: 0 Added Time
+  PASS  audit ok (declared, out-of-window)
+  PASS  declared window, span 3: exactly 1 Added Time
+  PASS  finding is on the span-3 record (P2)
+  PASS  audit ok (boundary)
+  PASS  declared window, span 2 (= hi): 0 Added Time
+  PASS  audit ok (no ProvEnd)
+  PASS  no ProvEnd: declines (0 Added Time)
+  PASS  audit ok (2 spans, undeclared)
+  PASS  undeclared, <3 spans: declines (0 Added Time)
+  PASS  audit ok (median band)
+  PASS  median band: exactly 1 Added Time (span 5 vs median 1)
+  PASS  median-band finding is on P5 (span 5)
+  PASS  audit ok (negative span)
+  PASS  end before start: exactly 1 Added Time
+  PASS  negative-span finding says 'ends before it starts'
+  PASS  audit ok (unorderable)
+  PASS  unorderable time ids: declines (0 Added Time)
+Test: Altered Sequence detection
+  PASS  audit ok
+  PASS  altered sequence: >=1 finding
+Test: Contrary Facts detection
+  PASS  audit ok
+  PASS  contrary facts: >=1 finding
+  PASS  derived negation: audit ok
+  PASS  derived negation: 0 Contrary Facts (decline)
+  PASS  derived negation: >=1 Falsehood (the sourced positive)
+Test: Wrong Source detection
+  PASS  audit ok
+  PASS  wrong source: >=1 finding (S5 has no standing for KnowsAt)
+  PASS  audit ok (qualified-pair)
+  PASS  qualified negation: 0 Wrong Source (Contrary Facts only)
+  PASS  qualified negation: still Contrary Facts
+Test: named-tier Wrong Source (TierAbove order)
+  PASS  tier above: audit ok
+  PASS  tier above (transitive): 0 Wrong Source
+  PASS  tier below: audit ok
+  PASS  tier below (named): >=1 Wrong Source
+  PASS  tier below: finding uses the named-tier message
+  PASS  incomparable: audit ok
+  PASS  incomparable tiers: 0 Wrong Source (decline)
+  PASS  stack-on-top: audit ok
+  PASS  stack-on-top (Sovereign over L3): 0 Wrong Source
+  PASS  mixed scalar-below-named: audit ok
+  PASS  mixed scalar-below-named: >=1 Wrong Source
+Test: Incorrectly Included Datum detection
+  PASS  declared object mismatch: audit ok
+  PASS  declared object mismatch: >=1 Incorrectly Included Datum
+  PASS  declared object mismatch: finding names object slot + classes
+  PASS  declared object mismatch: #14 judged, violated
+  PASS  declared match: audit ok
+  PASS  declared match: 0 Incorrectly Included Datum
+  PASS  declared match: judged and satisfied
+  PASS  undeclared: audit ok
+  PASS  undeclared: 0 Incorrectly Included Datum (decline)
+  PASS  undeclared: #14 not judged (no mark)
+  PASS  untyped object: audit ok
+  PASS  untyped object: 0 Incorrectly Included Datum (decline)
+  PASS  untyped object: #14 not judged (no mark)
+  PASS  time-slot mismatch: audit ok
+  PASS  time-slot mismatch: >=1 Incorrectly Included Datum
+  PASS  arg0 defect: audit ok
+  PASS  arg0 defect: 0 Incorrectly Included Datum (#14 does not judge arg0)
+  PASS  arg0 defect: #7 fires (subject time vs required Person)
+Test: Falsehood detection
+  PASS  audit ok
+  PASS  falsehood: >=1 finding
+Test: claim content populated in findings
+  PASS  audit ok
+  PASS    content: relation
+  PASS    content: n_args == 3
+  PASS    content: arg0
+  PASS    content: arg1
+  PASS    content: arg2/time
+  PASS    content: time
+  PASS    content: source
+  PASS    content: negated
+  PASS  wrong source finding present
+Test: declared SchemaTime drives Dropped Time
+  PASS  audit ok (declared)
+  PASS  declared SchemaTime: >=1 Dropped Time
+  PASS  audit ok (undeclared)
+  PASS  no SchemaTime: declines (0 Dropped Time)
+Test: declared SchemaArg2 drives Omitted Data
+  PASS  audit ok (declared)
+  PASS  declared SchemaArg2: >=1 Omitted Data
+  PASS  audit ok (undeclared)
+  PASS  no SchemaArg2: declines (0 Omitted Data)
+Test: ingested ordering rule vs provenance dating
+  PASS  audit ok (contradicted)
+  PASS  contradicted ordering: >=1 Altered Sequence
+  PASS  audit ok (consistent)
+  PASS  consistent dating: 0 Altered Sequence
+  PASS  audit ok (untimed)
+  PASS  no dating: declines (0 Altered Sequence)
+  PASS  classed rule: audit ok (contradicted)
+  PASS  classed rule (Document/Place): fires Altered Sequence
+  PASS  classed rule: audit ok (consistent)
+  PASS  classed rule: 0 Altered Sequence
+  PASS  classed rule: satisfied mark judged on Before(E00,E01)
+Test: claim-side Contrary Facts (functional value-mismatch)
+  PASS  claim-side Contrary Facts: audit ok
+  PASS  claim-side Contrary Facts: >=1 Contrary Facts
+  PASS  claim-side Contrary Facts: source is the claim
+  PASS  claim-side Contrary Facts: multi-valued relation fires nothing
+Test: claim-side Falsehood (explicit negation witness)
+  PASS  claim-side Falsehood: audit ok
+  PASS  claim-side Falsehood: >=1 Falsehood
+  PASS  claim-side Falsehood: no witness -> declines (0 Falsehood)
+Test: claim-side Omitted Data (NEI missing-datum characterization)
+  PASS  claim-side Omitted Data: audit ok
+  PASS  no bearing: >=1 Omitted Data
+  PASS  no bearing: source is the claim
+  PASS  no bearing: finding carries the claim tuple
+  PASS  exact positive: declines (0 Omitted Data)
+  PASS  exact negation: declines (0 Omitted Data)
+  PASS  exact negation: Falsehood fired instead
+  PASS  partial coverage: >=1 Omitted Data
+  PASS  functional mismatch: Contrary Facts not Omitted Data
+  PASS  1-arg claim: >=1 Omitted Data
+Test: Added Inapplicable Data (corpus-text grounding)
+  PASS  grounded: audit ok
+  PASS  grounded: 0 Added Inapplicable Data
+  PASS  ungrounded: audit ok
+  PASS  ungrounded: >=1 Added Inapplicable Data
+  PASS  ungrounded: finding names the offending assertion (Meditates)
+  PASS  no DocText: declines (0 Added Inapplicable Data)
+  PASS  Mention bookkeeping: audit ok
+  PASS  Mention bookkeeping: 0 Added Inapplicable Data
+  PASS  synonym: surface-only fires
+  PASS  synonym: count attests via hook
+  PASS  overflow bag: audit ok
+  PASS  overflow bag: declines (0 Added Inapplicable Data)
+Test: Assumed Difference Not Different (mention-surface pairs)
+  PASS  duplicate surfaces: audit ok
+  PASS  duplicate surfaces: >= 1 Assumed Differences Not Different
+  PASS  duplicate surfaces: finding names the pair (E00, E01)
+  PASS  near-duplicate surfaces: audit ok
+  PASS  near-duplicate surfaces: >= 1 Assumed Differences Not Different
+  PASS  distinct surfaces: audit ok
+  PASS  distinct surfaces: 0 Assumed Differences Not Different
+  PASS  same-id multi-surface: audit ok
+  PASS  same-id multi-surface: 0 Assumed Differences Not Different
+  PASS  no MentionText: declines (0 Assumed Differences Not Different)
+Test: Assumed Identities Not Identical (#6)
+  PASS  no SameAs: audit ok
+  PASS  no SameAs: 0 Assumed Identities Not Different
+  PASS  collapse: audit ok
+  PASS  collapse: >= 1 Assumed Identities Not Identical
+Test: Namespace declaration registration (13)
+  PASS  namespace: declaration-only audit ok
+  PASS  namespace: Namespace fact is not a domain use (0 findings)
+  PASS  namespace: domain-use audit ok
+  PASS  namespace: domain use of the id still fires #6
+  PASS  namespace: prefixed-id audit ok
+  PASS  namespace: prefixed ids fire #6 like bare ids
+Test: Assumed Similarities Not Similar (#7)
+  PASS  no classes: audit ok
+  PASS  no classes: 0 Assumed Similarities Not Similar
+  PASS  no classes: not judged (no mark)
+  PASS  mismatch: audit ok
+  PASS  mismatch: >= 1 Assumed Similarities Not Similar
+  PASS  mismatch: judged, violated, not satisfied
+  PASS  mismatch: fire => pluspoint absent on the datum
+  PASS  match: audit ok
+  PASS  match: 0 Assumed Similarities Not Similar
+  PASS  match: judged and satisfied (class matches constraint)
+  PASS  undeclared class: audit ok
+  PASS  undeclared class: not judged (no mark)
+  PASS  time subject: audit ok
+  PASS  time subject: >= 1 Assumed Similarities Not Similar (guard relaxed)
+  PASS  SlotClass Arg1: audit ok
+  PASS  SlotClass Arg1: >= 1 Assumed Similarities Not Similar
+Test: Wrong Target (#9)
+  PASS  no Target: audit ok
+  PASS  no Target: 0 Wrong Target
+  PASS  malformed Target: audit ok
+  PASS  malformed Target: declines (0 Wrong Target)
+  PASS  malformed Target: nothing judged (no mark)
+  PASS  declared objective: audit ok
+  PASS  declared objective: exactly 1 Wrong Target
+  PASS  declared objective: finding names record, subject, objective
+  PASS  declared objective: finding carries the record content
+  PASS  declared objective: both records judged
+  PASS  declared objective: 1 satisfied + 1 violated
+  PASS  gate invariant: the misdirected datum is NOT satisfied
+  PASS  gate invariant: the on-objective datum IS satisfied
+  PASS  undeclared relation: audit ok
+  PASS  undeclared relation: only the declared relation judged
+  PASS  undeclared relation: 0 Wrong Target
+  PASS  non-entity subject: audit ok
+  PASS  non-entity subject: not judged (no mark)
+  PASS  declared non-entity objective: judged and satisfied
+  PASS  objective set: audit ok
+  PASS  objective set: the second declared objective holds
+  PASS  objective set: Correct Target is now producible
+Test: Altered Importance (#5)
+  PASS  altered importance: audit ok
+  PASS  altered importance: up-shift fires exactly 1
+  PASS  altered importance: finding carries claim content
+  PASS  altered importance: proportionate repetition stays silent
+  PASS  altered importance: declared-major burial fires exactly 1
+  PASS  altered importance: sibling-variance burial fires exactly 1
+  PASS  altered importance: no DocText declines
+  PASS  altered importance: no covered siblings declines
+  PASS  altered importance: flattening fires exactly 1
+  PASS  altered importance: narrow level span declines
+  PASS  altered importance: no repetition declines
+Test: Altered Importance (#5) named-tier order
+  PASS  tier importance: audit ok
+  PASS  tier importance: named flattening fires exactly 1
+  PASS  tier importance: finding names the tiers
+  PASS  tier importance: incomparable audit ok
+  PASS  tier importance: incomparable tiers decline
+  PASS  tier importance: equal audit ok
+  PASS  tier importance: equal tiers decline
+  PASS  tier importance: stack-on-top audit ok
+  PASS  tier importance: stack-on-top fires exactly 1
+  PASS  tier importance: declared-major burial audit ok
+  PASS  tier importance: named declared-major burial fires exactly 1
+  PASS  tier importance: below-L1 audit ok
+  PASS  tier importance: below-L1 is not major (declines attribution)
+Test: findings->verdict rule 1 (attested support)
+  PASS  demote: audit ok
+  PASS  demote: verdict UNKNOWN
+  PASS  attested: audit ok
+  PASS  attested: stays SUPPORTS
+  PASS  derived support: audit ok
+  PASS  derived support: stays SUPPORTS (declines)
+  PASS  refutes: audit ok
+  PASS  refutes: stays REFUTES
+  PASS  negated support: audit ok
+  PASS  negated support: stays SUPPORTS
+Test: findings->verdict v2 bases (findings-first derivation)
+  PASS  v2 falsehood: audit ok
+  PASS  v2 falsehood: REFUTES
+  PASS  v2 falsehood: basis claim_falsehood
+  PASS  v2 falsehood: decided by findings
+  PASS  v2 falsehood: proposal unchanged
+  PASS  v2 contrary: audit ok
+  PASS  v2 contrary: REFUTES
+  PASS  v2 contrary: basis claim_contrary_facts
+  PASS  v2 absent: audit ok
+  PASS  v2 absent: UNKNOWN
+  PASS  v2 absent: basis no_record_decides
+  PASS  v2 absent: decided by findings
+  PASS  v2 gap: audit ok
+  PASS  v2 gap: UNKNOWN (demoted)
+  PASS  v2 gap: basis attestation_gap_support
+  PASS  v2 gap: changed
+  PASS  v2 attested: audit ok
+  PASS  v2 attested: SUPPORTS
+  PASS  v2 attested: basis attested_support
+  PASS  v2 attested: decided by findings
+  PASS  v2 attested: unchanged
+  PASS  v2 notext: audit ok
+  PASS  v2 notext: SUPPORTS
+  PASS  v2 notext: basis structural_support
+  PASS  v2 notext: detectors declined (judged=0)
+  PASS  v2 derived: audit ok
+  PASS  v2 derived: SUPPORTS
+  PASS  v2 derived: basis rule_derived_support
+  PASS  v2 structural refutes: audit ok
+  PASS  v2 structural refutes: REFUTES
+  PASS  v2 structural refutes: basis structural_refutes
+  PASS  v2 structural refutes: detectors declined
+  PASS  v2 polarity-agree: audit ok
+  PASS  v2 polarity-agree: no claim Falsehood
+  PASS  v2 polarity-agree: SUPPORTS
+  PASS  v2 polarity-agree: unchanged
+  PASS  v2 polarity-contra: audit ok
+  PASS  v2 polarity-contra: claim Falsehood fired
+  PASS  v2 polarity-contra: REFUTES
+  PASS  v2 polarity-contra: basis claim_falsehood
+  PASS  sem: create
+  PASS  sem: train
+  PASS  sem: vocab > 100
+  PASS  sem: person~man > 0.5
+  PASS  sem: Holding~Using > 0.5
+  PASS  sem: automobile~car > 0.5
+  PASS  sem: person~tool < 0.4
+  PASS  sem: Holding~BornIn < 0.4
+  PASS  sem: identical = 1.0
+  PASS  sem: unknown = 0.0
+  PASS  sem: save
+  PASS  sem: load
+  PASS  sem: loaded sim matches
+Test: bridge decline — no MentionText
+  PASS  bridge decline: no MentionText → 0 matches
+Test: bridge decline — bare minted ids
+  PASS  bridge decline: bare minted ids → 0 matches
+Test: bridge resolve — exact surface match
+  PASS  bridge resolve: both surfaces matched
+  PASS  bridge resolve: arg0 → time_E02
+  PASS  bridge resolve: arg1 → time_E45
+  PASS  bridge resolve: sim >= 0.85
+Test: bridge decline — ambiguous tie
+  PASS  bridge decline: ambiguous tie → 0 matches
+Test: bridge decline — low similarity
+  PASS  bridge decline: low sim → 0 matches
+Test: P5 pluspoint scope-log machinery
+  PASS  pluspoints: 14 named and distinct
+  PASS  empty log: judged 0
+  PASS  empty log: density 0.0
+  PASS  empty log: 0 pluspoints present
+  PASS  empty log: an unjudged datum is not satisfied
+  PASS  satisfied marks: judged 2
+  PASS  satisfied marks: density 1.0
+  PASS  satisfied marks: pluspoint present
+  PASS  satisfied datum query
+  PASS  violation: pluspoint no longer present
+  PASS  violation decisive on its datum
+  PASS  totals: Time Noted 3 judged = 2 satisfied + 1 violated
+  PASS  totals: an unjudged pluspoint stays at zero
+  PASS  over-cap: dropped marks counted
+  PASS  over-cap: log holds exactly the cap
+Test: P5 a declined detector emits no pluspoint mark
+  PASS  decline scene: audit ok
+  PASS  decline scene: nothing judged (0 marks)
+  PASS  decline scene: 0 pluspoints present
+  PASS  decline scene: no pluspoint claimed for the unjudged record
+  PASS  decline scene: no marks were dropped
+Test: P5 violated + satisfied marks on the detecting path
+  PASS  fire scene: audit ok
+  PASS  fire scene: the outpoint still fires exactly once
+  PASS  gate invariant: flagged datum is NOT satisfied
+  PASS  gate invariant: the clean judged datum IS satisfied
+  PASS  fire scene: Related Facts Known judged both records
+  PASS  fire scene: 1 satisfied + 1 violated
+  PASS  fire scene: class-check pluspoint holds on the object-carrying record
+Test: P5 Applicable Data + Data Proven Factual on the grounding path
+  PASS  grounding hold: audit ok
+  PASS  grounding hold: 0 Added Inapplicable Data
+  PASS  grounding hold: Applicable Data judged once, satisfied
+  PASS  grounding hold: Data Proven Factual judged once, satisfied
+  PASS  grounding hold: both pluspoints satisfied on P1
+  PASS  grounding fire: audit ok
+  PASS  grounding fire: >= 1 Added Inapplicable Data
+  PASS  gate invariant: the ungrounded datum is NOT satisfied (Applicable Data)
+  PASS  gate invariant: the ungrounded datum is NOT satisfied (Data Proven Factual)
+  PASS  grounding fire: the grounded datum stays satisfied
+  PASS  grounding fire: violation counted (judged >= 1, violated > 0)
+  PASS  grounding decline: audit ok
+  PASS  grounding decline: Applicable Data not judged
+  PASS  grounding decline: Data Proven Factual not judged
+Test: P5 Adequate Data on the claim-side path
+  PASS  claim addressed: audit ok
+  PASS  claim addressed: Adequate Data holds
+  PASS  claim unaddressed: audit ok
+  PASS  claim unaddressed: Omitted Data fires
+  PASS  gate invariant: Adequate Data absent on the flagged claim
+  PASS  claim no bearing: audit ok
+  PASS  claim no bearing: Adequate Data absent
+Test: P5 Differences Are Different on the mention-pair path
+  PASS  pairs decline: audit ok
+  PASS  pairs decline: nothing judged (0 marks)
+  PASS  pairs decline: Differences Are Different not judged
+  PASS  pairs hold: audit ok
+  PASS  pairs hold: no Assumed Differences finding
+  PASS  pairs hold: 3 pairs judged (pairwise cover)
+  PASS  pairs hold: all 3 satisfied, none violated
+  PASS  pairs hold: pluspoint present
+  PASS  pairs violate: audit ok
+  PASS  pairs violate: >= 1 Assumed Differences finding
+  PASS  gate invariant: the duplicate pair is NOT satisfied
+  PASS  pairs violate: the clean pair stays satisfied
+  PASS  pairs violate: pluspoint absent (judged >= 1, violated > 0)
+==============================================
+340 passed, 0 failed

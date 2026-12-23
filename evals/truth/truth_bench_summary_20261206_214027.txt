@@ -1,0 +1,60 @@
+TruthEngine Phase A benchmark (truth_bench.c)
+seed: 20260828
+clean corpus: 118 assertions; sanity OK
+detector: truth-engine-v1 (Phase B2 outpoint rule library)
+scoring: TYPE-MATCHED (Phase E1) — a detection counts
+only if the finding's outpoint type matches the injected
+type; cross-type findings are attributed to their OWN
+type (FP column) and listed in the attribution log.
+results: evals/truth/truth_bench_20261206_214027.csv
+
+Per-type results (E1 type-matched):
+  type                           injected   TP   FP  recall precision
+  falsehood                             3    3    6   1.000     0.333
+  contrary_facts                        3    3    3   1.000     0.500
+  omitted_data                          3    3    0   1.000     1.000
+  dropped_time                          3    3    0   1.000     1.000
+  altered_sequence                      3    3    2   1.000     0.600
+  wrong_source                          3    3    0   1.000     1.000
+  incorrectly_included_datum            3    3    0   1.000     1.000
+  altered_importance                    1    1    0   1.000     1.000
+  added_time                            3    3    0   1.000     1.000
+
+Cross-type attribution (findings whose outpoint type
+differs from the injected type; counted as FP above,
+NOT conflated into the injected type's recall):
+  clean: Provenance Chain x39
+  falsehood: Provenance Chain x39
+  contrary_facts: Provenance Chain x39; Falsehood x3
+  omitted_data: Provenance Chain x39
+  dropped_time: Provenance Chain x42
+  altered_sequence: Provenance Chain x39
+  wrong_source: Contrary Facts x3; Provenance Chain x39; Falsehood x3
+  incorrectly_included_datum: Altered Sequence x2; Provenance Chain x39
+  altered_importance: Provenance Chain x42
+  added_time: Provenance Chain x39
+
+Note (pre-E1 metric): 'detected' in the results CSV
+counts ALL findings regardless of type (raw total);
+'matched' is the type-matched count. Pre-E1 rates
+conflated cross-type firings — corrected in the record.
+
+Pluspoints on the clean corpus (P5 dual-of-decline):
+  judged marks: 1306  satisfied: 1306  violated: 0  density: 1.0000  (dropped: 0)
+  pluspoints present: 11 of 14
+  n  pluspoint                         judged   sat   vio  present
+   1 Related Facts Known                 118   118     0  yes
+   3 Events in Correct Sequence           30    30     0  yes
+   4 Time Noted                           79    79     0  yes
+   5 Data Proven Factual                 118   118     0  yes
+   8 Similarities Are Similar             79    79     0  yes
+   9 Differences Are Different           496   496     0  yes
+  10 Correct Target                       79    79     0  yes
+  11 Correct Source                       79    79     0  yes
+  12 Expected Time Period                 31    31     0  yes
+  13 Applicable Data                     118   118     0  yes
+  14 Data in Same Classification          79    79     0  yes
+  not judged (3) — prerequisite structure absent from this corpus:
+    - Adequate Data
+    - Correct Relative Importance
+    - Identities Are Identical

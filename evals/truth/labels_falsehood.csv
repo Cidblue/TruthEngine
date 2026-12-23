@@ -1,0 +1,4 @@
+outpoint_type,prov_id,detail
+falsehood,P0119,false ParentAt(E00,E02,T00) vs official exclusion rule
+falsehood,P0120,false ParentAt(E01,E03,T01) vs official exclusion rule
+falsehood,P0121,false ParentAt(E02,E04,T02) vs official exclusion rule

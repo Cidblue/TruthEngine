@@ -1,0 +1,110 @@
+TruthEngine claim verification (Target D)
+manifest: evals/truth/fever/manifest.tsv
+
+claims: 60  correct: 23  accuracy: 0.3833
+
+Per gold label (n, correct, accuracy, verdict distribution):
+  SUPPORTS        n= 20 correct=  1 acc=0.0500  [SUPPORTS=1 REFUTES=0 UNKNOWN=19]
+  REFUTES         n= 20 correct=  2 acc=0.1000  [SUPPORTS=1 REFUTES=2 UNKNOWN=17]
+  NOT ENOUGH INFO n= 20 correct= 20 acc=1.0000  [SUPPORTS=0 REFUTES=0 UNKNOWN=20]
+
+Outpoint findings across claim KBs:
+  Omitted Data                 findings=57 claims_with=57
+  Provenance Chain             findings=16 claims_with=6
+  Added Inapplicable Data      findings=3 claims_with=3
+  Falsehood                    findings=2 claims_with=2
+
+Findings -> verdict derivation (design doc 4.7):
+  verdicts decided by the findings layer: 60 of 60
+  verdicts resting on evidence geometry (claim-side detectors declined): 0
+  basis distribution:
+    claim_falsehood          2
+    no_record_decides        56
+    attested_support         1
+    semantic_fallback        1
+  rule 1 (attested support) demotions: 0
+
+E2 semantic fallback (v2):
+  tsyn=0.3000 objw=0.8000 kernel=bigram-Dice+SemSynonymy TlDB3 D=128 seed=20260901
+  semantic-synonymy: 202 terms
+  UNKNOWN claims scored: 55  fallback flips: 1
+  Flips (every flip logged with its similarity):
+    FLIP 212317 (gold REFUTES): verdict=SUPPORTS matched_rel=AreFormerActresses sim=0.4706 tlq=1.0000 score=0.4706 mass=0.0844
+  Best candidates on non-firing UNKNOWN claims (threshold analysis, KU3):
+    22195 (gold SUPPORTS): matched_rel= sim=0.0000 tlq=0.0000 score=0.0000 mass=0.0000
+    53675 (gold SUPPORTS): matched_rel= sim=0.0000 tlq=0.0000 score=0.0000 mass=0.0000
+    100038 (gold SUPPORTS): matched_rel= sim=0.0000 tlq=0.0000 score=0.0000 mass=0.0000
+    55444 (gold SUPPORTS): matched_rel=SpecialisesIn sim=0.1250 tlq=0.1365 score=0.1000 mass=0.0279
+    122673 (gold SUPPORTS): matched_rel= sim=0.0000 tlq=0.0000 score=0.0000 mass=0.0000
+    56396 (gold SUPPORTS): matched_rel= sim=0.0000 tlq=0.0000 score=0.0000 mass=0.0000
+    37768 (gold SUPPORTS): matched_rel=IsRapper sim=0.1818 tlq=1.0000 score=0.1818 mass=0.2761
+    33112 (gold REFUTES): matched_rel= sim=0.0000 tlq=0.0000 score=0.0000 mass=0.0000
+    149492 (gold REFUTES): matched_rel= sim=0.0000 tlq=0.0000 score=0.0000 mass=0.0000
+    43608 (gold REFUTES): matched_rel= sim=0.0000 tlq=0.0000 score=0.0000 mass=0.0000
+    183593 (gold REFUTES): matched_rel=ProducedBy sim=0.1176 tlq=0.1737 score=0.0941 mass=0.0436
+    185733 (gold REFUTES): matched_rel=IsDirector sim=0.1600 tlq=-0.1047 score=0.1280 mass=0.0440
+    97418 (gold REFUTES): matched_rel=IsProfessionalWrestler sim=0.2143 tlq=1.0000 score=0.2143 mass=0.3946
+    100323 (gold NOT ENOUGH INFO): matched_rel= sim=0.0000 tlq=0.0000 score=0.0000 mass=0.0000
+    101359 (gold NOT ENOUGH INFO): matched_rel= sim=0.0000 tlq=0.0000 score=0.0000 mass=0.0000
+    25210 (gold NOT ENOUGH INFO): matched_rel= sim=0.0000 tlq=0.0000 score=0.0000 mass=0.0000
+    116755 (gold NOT ENOUGH INFO): matched_rel= sim=0.0000 tlq=0.0000 score=0.0000 mass=0.0000
+    84542 (gold NOT ENOUGH INFO): matched_rel= sim=0.0000 tlq=0.0000 score=0.0000 mass=0.0000
+    163966 (gold NOT ENOUGH INFO): matched_rel= sim=0.0000 tlq=0.0000 score=0.0000 mass=0.0000
+    180590 (gold NOT ENOUGH INFO): matched_rel= sim=0.0000 tlq=0.0000 score=0.0000 mass=0.0000
+    3584 (gold NOT ENOUGH INFO): matched_rel= sim=0.0000 tlq=0.0000 score=0.0000 mass=0.0000
+    32266 (gold NOT ENOUGH INFO): matched_rel= sim=0.0000 tlq=0.0000 score=0.0000 mass=0.0000
+    169010 (gold NOT ENOUGH INFO): matched_rel= sim=0.0000 tlq=0.0000 score=0.0000 mass=0.0000
+    196738 (gold NOT ENOUGH INFO): matched_rel= sim=0.0000 tlq=0.0000 score=0.0000 mass=0.0000
+    50061 (gold NOT ENOUGH INFO): matched_rel= sim=0.0000 tlq=0.0000 score=0.0000 mass=0.0000
+    165874 (gold NOT ENOUGH INFO): matched_rel= sim=0.0000 tlq=0.0000 score=0.0000 mass=0.0000
+    107265 (gold NOT ENOUGH INFO): matched_rel= sim=0.0000 tlq=0.0000 score=0.0000 mass=0.0000
+    121016 (gold NOT ENOUGH INFO): matched_rel= sim=0.0000 tlq=0.0000 score=0.0000 mass=0.0000
+    152037 (gold NOT ENOUGH INFO): matched_rel= sim=0.0000 tlq=0.0000 score=0.0000 mass=0.0000
+    175662 (gold NOT ENOUGH INFO): matched_rel= sim=0.0000 tlq=0.0000 score=0.0000 mass=0.0000
+
+E5 source track records (per claim KB, label-free):
+  sources: 42  attributed assertions: 60  flagged: 3 (5.0%)
+  sources with >=1 flagged assertion: 3
+  flagged (claim, source, flagged/assessed, types) [cap 16]:
+    20694 S1  1/2  Added Inapplicable Data
+    72578 S1  1/1  Added Inapplicable Data
+    72654 S1  1/1  Added Inapplicable Data
+
+Calibrated confidence (Skill 12):
+  rubric: LOW = UNKNOWN verdict, a rule-1 demotion, or an evidence-integrity outpoint (Falsehood, Contrary Facts,
+          Omitted Data, Added Inapplicable Data, Wrong Source, Incorrectly Included Datum, Altered Sequence, Added Time);
+          MEDIUM = minor findings (mention/importance/time-gap families) or a semantic-fallback flip, or clean
+          structural verdict with a metadata gap (untimed or single-source corroboration);
+          HIGH = clean structural verdict, zero findings, >=2 distinct sources, provenance dating present
+  tier      n    correct  acc
+  HIGH       0        0  0.0000
+  MEDIUM    60       23  0.3833
+  LOW        0        0  0.0000
+  tier x gold (counts):
+    HIGH   SUPPORTS=0 REFUTES=0 NOT ENOUGH INFO=0
+    MEDIUM SUPPORTS=20 REFUTES=20 NOT ENOUGH INFO=20
+    LOW    SUPPORTS=0 REFUTES=0 NOT ENOUGH INFO=0
+
+Pluspoints (P5 dual-of-decline):
+  judged marks: 580 over 60 claim(s)  satisfied: 515  violated: 65  mean per-claim density: 0.6932  (dropped: 0)
+  pluspoints present: 6 of 14   (judged >= 1 datum, 0 violations, corpus-level)
+  n  pluspoint                         judged   sat   vio  present
+   1 Related Facts Known                  53    53     0  yes
+   2 Adequate Data                        60     3    57  no
+   4 Time Noted                           32    32     0  yes
+   5 Data Proven Factual                  59    54     5  no
+   8 Similarities Are Similar             51    51     0  yes
+   9 Differences Are Different           160   160     0  yes
+  11 Correct Source                       60    60     0  yes
+  13 Applicable Data                      57    54     3  no
+  14 Data in Same Classification          48    48     0  yes
+  not judged (5) — prerequisite structure absent from this corpus, so NO pluspoint is claimed:
+    - Events in Correct Sequence
+    - Correct Relative Importance
+    - Identities Are Identical
+    - Correct Target
+    - Expected Time Period
+  pluspoint density by confidence tier (calibration context; the tiers above are UNCHANGED by P5):
+    HIGH   claims=0  mean density=0.0000
+    MEDIUM claims=60  mean density=0.6932
+    LOW    claims=0  mean density=0.0000

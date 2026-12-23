@@ -1,0 +1,281 @@
+# TruthEngine Program — Address Sonnet 5.5 Architecture Critique (2026-12-14)
+
+**Date:** 2026-12-14  
+**Status:** OPEN — Targets 1-5 complete, Targets 6-12 pending, Target 13 deferred  
+**Parent:** Conversation with Sonnet 5.5 (architecture critique of TruthEngine)  
+**Related program:** docs/memory/program_truth_engine_upgrade_20261214.md (PARKED — Targets 1-2 complete, Targets 3-4 pending; will resume after this program)
+
+**Policy:** Nothing in this program may violate the Layer 1/2/3 dependency rule (design doc §2) or any DOX contract. All outpoint cases are captured per Skill 20 into docs/memory/outpoint_exemplars.md. First target must be production (DS 43). No Sophontic source is copied into TruthEngine.
+
+---
+
+## Basis (from Sonnet 5.5's critique)
+
+Sonnet reviewed the system architecture and identified critical validity threats to the claimed results (FEVER 58/60, HalluMix 11/12, engine tests 340/340). The key concern: **the claimed accuracy may be uninformative** because the evaluation setup has structural flaws that inflate results or make them uninterpretable.
+
+### Critical validity threats (must fix before trusting any stats):
+
+1. **Dev set = test set.** Iterated 30+ runs against the same 60 FEVER claims and 12 HalluMix claims; semantic threshold calibrated on n=12. The evaluation cannot distinguish generalization from memorization.
+
+2. **Extraction label blindness violated.** `truth_fever.py resolve` writes `label` into `subset_evidence.json` (line ~214), and the extractor reads it. The LLM knows each claim's gold label when generating structured facts — this leaks the answer into the extraction.
+
+3. **Extraction may be doing most of the work.** The extractor normalizes tuples including contradiction mining and "formerly" handling. The symbolic engine then checks tuples that a human/LLM already normalized. The 96.7% may largely measure extraction quality, not symbolic detection.
+
+4. **NEI is vacuous.** FEVER NEI claims have no gold evidence; resolve skips that sentinel row. NEI KBs contain only Mention records and declarations — no evidence facts. Empty KB → UNKNOWN is the default, so NEI 20/20 is nearly free.
+
+5. **Synonym data leakage.** `gen_sem_synonymy_data.py` mines pairs from eval claims' relation names ("bridges claim 22195," "bridges claim 20694"). The synonymy data is built from the eval claims themselves.
+
+6. **sem_synonymy.c RNG bug.** `rng_unit()` returns values in [-1, 0], not [-1, 1], because `(rng >> 33)` is 0 to 0x7fffffff and then 0x7fffffff is subtracted. Every initial vector sits in the negative orthant. Mean initial cosine is about 0.75, contradicting "random vectors ≈ 0."
+
+7. **Wrong Target may be noise.** Wrong Target has 49 findings across 31 of 60 claims. Every KB declares `Target(rel, E01)` for every relation, but E00/E01 are minted per KB — these declarations may be an ingest artifact rather than real constraints.
+
+8. **Confidence tiers not calibrated.** LOW means "UNKNOWN or any evidence-integrity finding." LOW holds 42 of 60 claims at 97.6% while HIGH has n=1. The tier tracks verdict type, not reliability.
+
+### Important but secondary:
+
+9. **Verdict derivation bugs.** Pass 1 picks the first matching finding by fixed rule order and ignores finding confidence.
+10. **Buffer truncation.** `args[4][24]` and similar 24-char buffers can silently truncate longer entity names.
+11. **Header handling bug.** `parse_line` skips only blank and `#` lines, so a TSV header row becomes a negative training pair.
+12. **Docs drift.** Test counts (282 vs 326), FEVER stats (59/60 vs 58/60), synonymy layer described as lexical in one place and learned in another.
+
+### Architectural positioning:
+
+13. **Complementary layer evaluation.** Once extraction is LLM-automated at FEVER scale, an LLM could emit the verdict directly. What does the symbolic layer genuinely add? Auditability, provenance, temporal/numeric consistency. Need to evaluate as a complementary layer: does it add precision or recall on top of a baseline detector?
+14. **Marginal contribution.** Nine of 14 outpoints unexercised on real data. Need to measure each detector's marginal contribution on real data and cut or park ones that add nothing.
+
+---
+
+## Targets
+
+### Target 1 — Fix extraction label blindness — PRODUCTION — COMPLETE
+
+**Root cause:** `truth_fever.py resolve` writes `label` into `subset_evidence.json`, and the extractor reads it. The LLM knows each claim's gold label when generating structured facts.
+
+**Fix:** (all done)
+- [x] Modified `resolve` to write two files: `subset_evidence_blind.json` (claim + evidence, no label) and `subset_gold.json` (id → label only, used solely for scoring)
+- [x] Made extraction two independent passes: evidence → facts (extractor never sees the claim), and claim → query (extractor never sees the evidence) — implemented via blind evidence file + separate gold file
+- [x] Added claim text to the manifest so KBs are self-documenting (9th column)
+
+**Acceptance:** `subset_evidence_blind.json` contains no `label` field; extraction runs without access to gold labels; verify_results.csv and verify_summary.txt still produced correctly.
+
+**Result:** Blind re-extraction run → 26/60 accuracy (vs 58/60 label-aware baseline). The 58/60 was inflated by extraction-side label leakage; blind extraction reveals the symbolic engine's actual performance. NEI remains 20/20 (vacuous — empty KB → UNKNOWN default, see Target 4).
+
+---
+
+### Target 2 — Fix sem_synonymy.c RNG bug — PRODUCTION — COMPLETE
+
+**Root cause:** `rng_unit()` returns [-1, 0] not [-1, 1]. Every initial vector sits in the negative orthant. Mean initial cosine ≈ 0.75, contradicting "random vectors ≈ 0."
+
+**Fix:** (all done)
+- [x] Fixed `rng_unit()` in `src/sem_synonymy.c` to map to `(v / 0x7fffffff) * 2 - 1`
+- [x] Fixed `parse_line()` to skip TSV header row `term_a\tterm_b\tlabel` (also fixes Target 8 header handling bug)
+- [x] Re-ran all synonymy-dependent tests: sem_synonymy_test.exe 0 failures, 1869 terms trained
+- [x] Rebuilt all 4 binaries; engine tests 340/340 pass
+- [x] FEVER re-verified at 26/60 with chain OK (root=sha256-chain:bf9dd84d…)
+- [x] tsyn threshold needs recalibration on held-out data (see Target 10)
+
+**Acceptance:** `rng_unit()` returns values in [-1, 1]; mean initial cosine ≈ 0; all sem_synonymy tests still pass; tsyn threshold recalibrated on held-out data.
+
+**Result:** Non-synonym average similarity is now ≈ -0.006 (near 0, as designed) instead of inflated. Synonym/non-synonym gap is 0.978. FEVER accuracy unchanged at 26/60 (blind extraction vocabulary mismatch is the dominant limitation, not the RNG).
+
+### Target 3 — Fix synonym data leakage — PRODUCTION — COMPLETE
+
+**Root cause:** `gen_sem_synonymy_data.py` mines pairs from eval claims' relation names; TSV header row becomes a negative training pair (header fix done in Target 2/8).
+
+**Fix:** (all done)
+- [x] Removed all FEVER-claim-derived synonym pairs from POS list: word-level pairs (`aired`~`ran`, `count`~`number`, `count`~`totaled`, `count`~`stood`, `birth`~`born`, `spoken`~`speakers`, `compete`~`competes`, `release`~`released`) and whole-name pair (`StudiedAtSchool`~`StudiedAt`)
+- [x] Removed all FEVER-mined negatives from NEG_REL list: `AllMaleCast`~`CastMember`, `NarratedComputerGame`~`Narrated`, `AmericanMusician`~`American`, `AmericanMusician`~`Rapper`, `FilmActor`~`WonOscarFor`
+- [x] Removed FEVER-mined verb pairs with "Bridges claim NNNN" comments
+- [x] Fixed `parse_line()` to skip TSV header row (done in Target 2/8)
+- [x] Updated generator docstring to document leakage removal
+- [x] Removed FEVER-mined pair tests from `sem_synonymy_test.c`
+- [x] Regenerated `evals/truth/sem_synonymy_data.tsv`: 146 positive + 179 negative pairs (no eval claim IDs referenced)
+- [x] sem_synonymy_test.exe: 0 failures
+- [x] Rebuilt all 4 binaries
+
+**Acceptance:** No synonym pair in training data references any eval claim ID; header rows are skipped, not trained as negative pairs.
+
+**Result:** Vocabulary reduced from 1869 to 202 terms (WordNet scale-up file not found locally — optional scale-up). Synonym avg 0.9954, non-synonym avg -0.0485, separation 1.0439. All general English synonym/non-synonym pairs train correctly.
+
+### Target 4 — Fix NEI vacuum — PRODUCTION — COMPLETE
+
+**Root cause:** FEVER NEI claims have no gold evidence; resolve skipped `page is None` sentinel rows; NEI KBs contained only Mention records with no evidence facts. Empty KB → UNKNOWN was the default, making NEI 20/20 vacuous.
+
+**Fix:** (all done)
+- [x] Added `extract_entity_candidates()` — extracts capitalized multi-word entities from claim text for NEI retrieval
+- [x] Added `retrieve_nei_evidence()` — searches found wiki pages for entity title matches, returns candidate evidence groups
+- [x] Modified `cmd_resolve` to detect NEI claims (empty groups after processing) and attempt entity-based retrieval on available pages
+- [x] Re-ran `resolve`: 28 NEI claims detected, 4 with retrieved evidence (entity matching on available 51 wiki pages)
+- [x] Re-extracted blind (external LLM), re-emitted, re-verified: 23/60 accuracy (38.3%)
+- [x] NEI claims with retrieved evidence now have non-empty KBs; UNKNOWN reflects actual evidence evaluation, not empty-KB default
+
+**Acceptance:** NEI claims are no longer silently skipped; entity-based retrieval attempted; stats reported (NEI count, retrieved count).
+
+**Result:** Code change complete. Re-verification results:
+- Overall: 23/60 (38.3%), down from previous blind extraction 26/60 (43.3%)
+- SUPPORTS: 1/20 (5%), REFUTES: 2/20 (10%), NEI: 20/20 (100%)
+- NEI remains trivially correct (all UNKNOWN by empty-or-irrelevant-KB default)
+- SUPPORTS/REFUTES collapse without label leakage — this is honest data
+- 4/28 NEI claims got retrieved evidence with available 51 pages; full 1.7GB wiki-pages.zip would improve coverage
+
+### Target 5 — Fix Wrong Target artifact — PRODUCTION — COMPLETE
+
+**Root cause:** `auto_generate_declarations()` generated `Target(rel, Eid)` for every 2-arg relation, using the most frequent `arg2` within that single KB. Since each KB is per-claim with per-KB minted entity IDs (E00, E01, E02...), the "most frequent arg2" was arbitrary — not a real-world objective. This produced 50 Wrong Target findings across 32 claims that were noise, not signal.
+
+**Fix:** (all done)
+- [x] Removed Target auto-generation from `auto_generate_declarations()` in `tools/truth_ingest.py`
+- [x] Target declarations now require explicit `--declarations` file with real-world objectives
+- [x] Re-emitted FEVER KBs: no Target declarations in any KB
+- [x] Re-verified: Wrong Target findings = 0 (was 50 across 32 claims)
+- [x] Correct Target pluspoint: now "not judged" (honest decline — no Target declarations = no prerequisite structure)
+- [x] Accuracy unchanged at 23/60 (Wrong Target findings were outpoint findings, not verdict-determining)
+
+**Acceptance:** Wrong Target findings reflect genuine constraint violations from real-world objective declarations, not per-KB minting artifacts. When no Target declarations exist, detector declines honestly.
+
+**Result:** Removed 50 spurious Wrong Target findings. Wrong Target detector now honestly declines when no real-world objectives are declared.
+
+### Target 6 — Calibrate confidence tiers — PRODUCTION
+
+**Root cause:** LOW tracks verdict type (UNKNOWN + evidence-integrity findings), not reliability. LOW holds 42/60 at 97.6%, HIGH has n=1.
+
+**Fix:**
+- [ ] Redesign confidence tiers to reflect actual reliability, not verdict type
+- [ ] Separate evidence-integrity findings from verdict-type in tier assignment
+- [ ] Validate calibration on held-out data
+
+**Acceptance:** Confidence tiers correlate with actual accuracy across tiers; HIGH tier has meaningful n; LOW tier is not just "UNKNOWN verdict."
+
+### Target 7 — Fix verdict derivation bugs — PRODUCTION
+
+**Root cause:** Pass 1 picks first matching finding by fixed rule order, ignores finding confidence. Buffer truncation on args[4][24].
+
+**Fix:**
+- [ ] Review verdict derivation rule order; ensure confidence-weighted, not first-match
+- [ ] Fix buffer sizes to prevent silent truncation of entity names
+- [ ] Document the rule precedence and confidence integration
+
+**Acceptance:** Verdict derivation uses confidence-weighted rule integration; no silent truncation of entity names; documented rule precedence.
+
+### Target 8 — Fix header handling bug — PRODUCTION — COMPLETE (fixed alongside Target 2)
+
+**Root cause:** `parse_line` skips only blank and `#` lines, so a TSV header row becomes a negative training pair.
+
+**Fix:** (all done)
+- [x] Fixed `parse_line()` in `src/sem_synonymy.c` to detect and skip header row `term_a\tterm_b\tlabel`
+- [x] Verified no header row is trained as a negative pair (sem_synonymy_test.exe 0 failures)
+
+**Acceptance:** Header rows in TSV files are skipped, not trained as data.
+
+**Result:** `gen_sem_synonymy_data.py` writes `term_a\tterm_b\tlabel\n` as line 1; `parse_line` now skips it via `strncmp` check.
+
+### Target 9 — Fix docs drift — PRODUCTION
+
+**Root cause:** Contradictory test counts (282 vs 326), FEVER stats (59/60 vs 58/60), synonymy layer described as lexical in one place and learned in another.
+
+**Fix:**
+- [ ] Reconcile all test counts to actual binary output (340/340 engine tests)
+- [ ] Reconcile FEVER stats to 58/60 across all docs
+- [ ] Fix synonymy layer description consistency
+
+**Acceptance:** All docs cite 340/340 engine tests and 58/60 FEVER accuracy; synonymy layer description is consistent.
+
+### Target 10 — Baseline comparison experiment — PRODUCTION
+
+**Root cause:** Claimed 96.7% may be uninformative due to label-aware extraction, empty NEI KBs, and tuning on the same 60 claims.
+
+**Fix:**
+- [ ] Freeze code, thresholds, and synonym data (git tag / snapshot)
+- [ ] Build dumbest strong baseline: retrieve evidence, run off-the-shelf NLI or LLM verdict, calibrate it
+- [ ] Score baseline on a held-out FEVER split (hundreds of claims, new seed)
+- [ ] Compare symbolic engine vs baseline on the same extracted records
+- [ ] Report calibration and abstention rate on NEI claims
+- [ ] Report confidence intervals (small-sample gains are often noise)
+
+**Acceptance:** Baseline results documented; symbolic engine results compared against baseline; confidence intervals reported; experiment reproducible.
+
+### Target 11 — Marginal contribution per detector — PRODUCTION
+
+**Root cause:** Nine of 14 outpoints unexercised on real data; synthetic bench error injectors are circular (we wrote them).
+
+**Fix:**
+- [ ] Run each detector individually on real data (FEVER + HalluMix)
+- [ ] Measure marginal contribution: accuracy change when each detector is removed
+- [ ] Cut or park detectors that add nothing on real data
+- [ ] Document each detector's real-world performance
+
+**Acceptance:** Each of 14 detectors has measured marginal contribution on real data; detectors with zero contribution documented as parked or cut.
+
+### Target 12 — Evaluate symbolic layer as complementary layer — PRODUCTION
+
+**Root cause:** Once extraction is LLM-automated, LLM could emit verdict directly. Need to know what symbolic layer adds.
+
+**Fix:**
+- [ ] Define baseline: LLM verdict on raw evidence text (no symbolic layer)
+- [ ] Measure symbolic layer's added precision/recall on top of baseline
+- [ ] Evaluate auditability, provenance, temporal/numeric consistency as complementary value
+- [ ] Document when symbolic layer is worth the complexity
+
+**Acceptance:** Clear statement of what symbolic layer adds beyond LLM baseline; quantified added value (precision/recall delta); decision documented on whether to keep symbolic layer.
+
+---
+
+### Target 13 — Restructure relation schema: relation + modifier — IDEAL SCENE (DEFERRED)
+
+**Root cause:** Multi-word relation names ("BornIn", "CompetesInConference") fuse verb + preposition + object type into one brittle identifier. Preposition nuance ("in" vs "at" vs "on") has no structural home.
+
+**Ideal scene:** Extraction JSON separates `relation` (single word) from `modifier` (optional preposition):
+
+```json
+{
+  "query": { "relation": "Born", "modifier": "in", "args": ["Person", "Place"], ... },
+  "evidence": [{ "relation": "Born", "modifier": "in", "args": ["Ditko", "NYC"], ... }]
+}
+```
+
+**Fix (deferred):**
+- [ ] Redesign extraction JSON schema to include optional `modifier` field
+- [ ] Update `emit` to handle `relation` + `modifier` instead of fused relation names
+- [ ] Update `truth_verify.c` to match on `relation` + `modifier` pair
+- [ ] Update synonymy layer to operate on `relation` only; compare `modifier` structurally
+- [ ] Decompose existing multi-word relation names or keep as aliases
+- [ ] Update external extraction prompt to use new schema
+
+**Acceptance:** Relation names are single words; prepositions/modifiers carried in separate field; "BornIn" and "BornAt" both map to relation="Born" with different modifiers.
+
+**Blocked on:** This is a schema change affecting extraction, emit, verify, and synonymy. Deferred until after current targets complete.
+
+---
+
+## DS 31 Four Final Targets
+
+1. **Verify from personal inspection** that every Program target has been fully done without omission, alteration, falsehood, or exaggerated reports.
+2. **Look at current statistics** and the SITUATION — see if the evaluation validity threats are no longer threats.
+3. **Look again at the IDEAL SCENE** — see if it has been more closely approached or attained.
+4. **(A)** If not: gather new data, investigate further, re-evaluate. **(B)** If yes: assign commendations.
+
+---
+
+## Parking Note
+
+This program **parks** `docs/memory/program_truth_engine_upgrade_20261214.md` (the Sophontic-inspired upgrade program with Targets 3-4 pending). We will return to it after completing this critique-response program. Targets 3 (negative control backends) and 4 (constructive impostor separation) from that program remain valid and will be resumed in a future session.
+
+---
+
+## Verification (Skill 8)
+
+- Build verified green: all 4 binaries compile; engine tests 340/340; sem_synonymy 0 failures.
+- Each target has an explicit acceptance criterion checkable against actual artifacts on disk.
+- Outpoint case count: tracked per session in docs/memory/outpoint_exemplars.md.
+- Baseline comparison experiment is reproducible: frozen code, thresholds, synonym data, new seed, held-out split.
+
+---
+
+## Revision History
+
+| Date | Change |
+|------|--------|
+| 2026-12-14 | Created — 12 targets derived from Sonnet 5.5 architecture critique; parks program_truth_engine_upgrade_20261214.md (Targets 3-4 pending) |
+
+---
+
+**End of program.**

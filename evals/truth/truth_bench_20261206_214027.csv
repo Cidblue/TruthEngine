@@ -1,0 +1,11 @@
+type_idx,case,injected,detected,matched,rate,parse_ok,kb_ok,forward_passes,cross_type
+-1,clean,0,39,0,0.000,1,1,4,Provenance Chain x39
+0,falsehood,3,42,3,1.000,1,1,4,Provenance Chain x39
+1,contrary_facts,3,45,3,1.000,1,1,4,Provenance Chain x39; Falsehood x3
+2,omitted_data,3,42,3,1.000,1,1,4,Provenance Chain x39
+3,dropped_time,3,45,3,1.000,1,1,4,Provenance Chain x42
+4,altered_sequence,3,42,3,1.000,1,1,4,Provenance Chain x39
+5,wrong_source,3,48,3,1.000,1,1,4,Contrary Facts x3; Provenance Chain x39; Falsehood x3
+6,incorrectly_included_datum,3,44,3,1.000,1,1,4,Altered Sequence x2; Provenance Chain x39
+7,altered_importance,1,43,1,1.000,1,1,4,Provenance Chain x42
+8,added_time,3,42,3,1.000,1,1,4,Provenance Chain x39

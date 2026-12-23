@@ -1,0 +1,61 @@
+claim_id,gold,verdict,correct,n_findings,findings,fallback,sim,tlq,matched_rel,demoted,confidence,basis
+22195,SUPPORTS,SUPPORTS,1,1,"Wrong Target",0,0.0000,0.0000,-,0,MEDIUM,attested_support
+179029,SUPPORTS,SUPPORTS,1,0,"",0,0.0000,0.0000,-,0,MEDIUM,rule_derived_support
+53675,SUPPORTS,SUPPORTS,1,1,"Wrong Target",0,0.0000,0.0000,-,0,MEDIUM,attested_support
+100038,SUPPORTS,SUPPORTS,1,0,"",0,0.0000,0.0000,-,0,MEDIUM,attested_support
+203610,SUPPORTS,SUPPORTS,1,1,"Incorrectly Included Datum",0,0.0000,0.0000,-,0,LOW,attested_support
+55444,SUPPORTS,SUPPORTS,1,1,"Wrong Target",0,0.0000,0.0000,-,0,MEDIUM,attested_support
+54164,SUPPORTS,SUPPORTS,1,1,"Wrong Target",0,0.0000,0.0000,-,0,MEDIUM,attested_support
+192894,SUPPORTS,SUPPORTS,1,1,"Wrong Target",0,0.0000,0.0000,-,0,MEDIUM,attested_support
+53320,SUPPORTS,SUPPORTS,1,0,"",0,0.0000,0.0000,-,0,HIGH,rule_derived_support
+119875,SUPPORTS,SUPPORTS,1,1,"Wrong Target",0,0.0000,0.0000,-,0,MEDIUM,attested_support
+122673,SUPPORTS,SUPPORTS,1,1,"Wrong Target",0,0.0000,0.0000,-,0,MEDIUM,attested_support
+32958,SUPPORTS,SUPPORTS,1,1,"Wrong Target",0,0.0000,0.0000,-,0,MEDIUM,attested_support
+20694,SUPPORTS,SUPPORTS,1,2,"Wrong Target; Wrong Target",0,0.0000,0.0000,-,0,MEDIUM,attested_support
+9718,SUPPORTS,SUPPORTS,1,0,"",0,0.0000,0.0000,-,0,MEDIUM,rule_derived_support
+72578,SUPPORTS,SUPPORTS,1,1,"Wrong Target",0,0.0000,0.0000,-,0,MEDIUM,attested_support
+56396,SUPPORTS,SUPPORTS,1,2,"Incorrectly Included Datum; Wrong Target",0,0.0000,0.0000,-,0,LOW,attested_support
+37768,SUPPORTS,SUPPORTS,1,0,"",0,0.0000,0.0000,-,0,MEDIUM,rule_derived_support
+25458,SUPPORTS,SUPPORTS,1,2,"Incorrectly Included Datum; Wrong Target",0,0.0000,0.0000,-,0,LOW,attested_support
+209085,SUPPORTS,SUPPORTS,1,1,"Wrong Target",0,0.0000,0.0000,-,0,MEDIUM,attested_support
+4240,SUPPORTS,SUPPORTS,1,1,"Wrong Target",0,0.0000,0.0000,-,0,MEDIUM,attested_support
+72654,REFUTES,REFUTES,1,2,"Wrong Target; Falsehood",0,0.0000,0.0000,-,0,LOW,claim_falsehood
+33112,REFUTES,REFUTES,1,4,"Wrong Target; Wrong Target; Contrary Facts; Falsehood",0,0.0000,0.0000,-,0,LOW,claim_falsehood
+149492,REFUTES,REFUTES,1,3,"Wrong Target; Wrong Target; Falsehood",0,0.0000,0.0000,-,0,LOW,claim_falsehood
+81499,REFUTES,REFUTES,1,4,"Wrong Target; Wrong Target; Contrary Facts; Falsehood",0,0.0000,0.0000,-,0,LOW,claim_falsehood
+43608,REFUTES,REFUTES,1,3,"Wrong Target; Wrong Target; Falsehood",0,0.0000,0.0000,-,0,LOW,claim_falsehood
+43042,REFUTES,UNKNOWN,0,2,"Incorrectly Included Datum; Omitted Data",0,0.9969,-0.1047,EstablishedOn,0,LOW,no_record_decides
+90589,REFUTES,REFUTES,1,5,"Incorrectly Included Datum; Wrong Target; Wrong Target; Contrary Facts; Falsehood",0,0.0000,0.0000,-,0,LOW,claim_falsehood
+39342,REFUTES,REFUTES,1,4,"Wrong Target; Wrong Target; Contrary Facts; Falsehood",0,0.0000,0.0000,-,0,LOW,claim_falsehood
+92154,REFUTES,REFUTES,1,3,"Added Inapplicable Data; Added Inapplicable Data; Falsehood",0,0.0000,0.0000,-,0,LOW,claim_falsehood
+220296,REFUTES,REFUTES,1,4,"Wrong Target; Wrong Target; Contrary Facts; Falsehood",0,0.0000,0.0000,-,0,LOW,claim_falsehood
+126963,REFUTES,REFUTES,1,5,"Added Inapplicable Data; Wrong Target; Wrong Target; Contrary Facts; Falsehood",0,0.0000,0.0000,-,0,LOW,claim_falsehood
+183593,REFUTES,REFUTES,1,5,"Wrong Target; Wrong Target; Wrong Target; Wrong Target; Falsehood",0,0.0000,0.0000,-,0,LOW,claim_falsehood
+212317,REFUTES,SUPPORTS,0,0,"",0,0.0000,0.0000,-,0,MEDIUM,attested_support
+181880,REFUTES,REFUTES,1,6,"Incorrectly Included Datum; Added Inapplicable Data; Wrong Target; Wrong Target; Contrary Facts; Falsehood",0,0.0000,0.0000,-,0,LOW,claim_falsehood
+185733,REFUTES,REFUTES,1,4,"Wrong Target; Wrong Target; Contrary Facts; Falsehood",0,0.0000,0.0000,-,0,LOW,claim_falsehood
+12691,REFUTES,REFUTES,1,3,"Incorrectly Included Datum; Wrong Target; Falsehood",0,0.0000,0.0000,-,0,LOW,claim_falsehood
+26359,REFUTES,REFUTES,1,4,"Wrong Target; Wrong Target; Contrary Facts; Falsehood",0,0.0000,0.0000,-,0,LOW,claim_falsehood
+104152,REFUTES,REFUTES,1,4,"Wrong Target; Wrong Target; Contrary Facts; Falsehood",0,0.0000,0.0000,-,0,LOW,claim_falsehood
+97418,REFUTES,REFUTES,1,4,"Wrong Target; Wrong Target; Contrary Facts; Falsehood",0,0.0000,0.0000,-,0,LOW,claim_falsehood
+47660,REFUTES,REFUTES,1,5,"Added Inapplicable Data; Wrong Target; Wrong Target; Contrary Facts; Falsehood",0,0.0000,0.0000,-,0,LOW,claim_falsehood
+100323,NOT ENOUGH INFO,UNKNOWN,1,1,"Omitted Data",0,0.0000,0.0000,-,0,LOW,no_record_decides
+101359,NOT ENOUGH INFO,UNKNOWN,1,1,"Omitted Data",0,0.0000,0.0000,-,0,LOW,no_record_decides
+25210,NOT ENOUGH INFO,UNKNOWN,1,1,"Omitted Data",0,0.0000,0.0000,-,0,LOW,no_record_decides
+116755,NOT ENOUGH INFO,UNKNOWN,1,1,"Omitted Data",0,0.0000,0.0000,-,0,LOW,no_record_decides
+84542,NOT ENOUGH INFO,UNKNOWN,1,1,"Omitted Data",0,0.0000,0.0000,-,0,LOW,no_record_decides
+163966,NOT ENOUGH INFO,UNKNOWN,1,1,"Omitted Data",0,0.0000,0.0000,-,0,LOW,no_record_decides
+180590,NOT ENOUGH INFO,UNKNOWN,1,1,"Omitted Data",0,0.0000,0.0000,-,0,LOW,no_record_decides
+3584,NOT ENOUGH INFO,UNKNOWN,1,1,"Omitted Data",0,0.0000,0.0000,-,0,LOW,no_record_decides
+113695,NOT ENOUGH INFO,UNKNOWN,1,1,"Omitted Data",0,0.0000,0.0000,-,0,LOW,no_record_decides
+32266,NOT ENOUGH INFO,UNKNOWN,1,1,"Omitted Data",0,0.0000,0.0000,-,0,LOW,no_record_decides
+169010,NOT ENOUGH INFO,UNKNOWN,1,1,"Omitted Data",0,0.0000,0.0000,-,0,LOW,no_record_decides
+61095,NOT ENOUGH INFO,UNKNOWN,1,1,"Omitted Data",0,0.0000,0.0000,-,0,LOW,no_record_decides
+196738,NOT ENOUGH INFO,UNKNOWN,1,1,"Omitted Data",0,0.0000,0.0000,-,0,LOW,no_record_decides
+50061,NOT ENOUGH INFO,UNKNOWN,1,1,"Omitted Data",0,0.0000,0.0000,-,0,LOW,no_record_decides
+22920,NOT ENOUGH INFO,UNKNOWN,1,1,"Omitted Data",0,0.0000,0.0000,-,0,LOW,no_record_decides
+165874,NOT ENOUGH INFO,UNKNOWN,1,1,"Omitted Data",0,0.0000,0.0000,-,0,LOW,no_record_decides
+107265,NOT ENOUGH INFO,UNKNOWN,1,1,"Omitted Data",0,0.0000,0.0000,-,0,LOW,no_record_decides
+121016,NOT ENOUGH INFO,UNKNOWN,1,1,"Omitted Data",0,0.0000,0.0000,-,0,LOW,no_record_decides
+152037,NOT ENOUGH INFO,UNKNOWN,1,1,"Omitted Data",0,0.0000,0.0000,-,0,LOW,no_record_decides
+175662,NOT ENOUGH INFO,UNKNOWN,1,1,"Omitted Data",0,0.0000,0.0000,-,0,LOW,no_record_decides

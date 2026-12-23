@@ -1,0 +1,1106 @@
+{
+  "claims": [
+    {
+      "id": 22195,
+      "query": {
+        "relation": "WorkedWith",
+        "args": ["Snoop Dogg", "Jewell"],
+        "functional": false,
+        "neg": false
+      },
+      "evidence": [],
+      "rules": []
+    },
+    {
+      "id": 179029,
+      "query": {
+        "relation": "StudiedAtSchool",
+        "args": ["Steve Ditko"],
+        "functional": false,
+        "neg": false
+      },
+      "evidence": [
+        {
+          "relation": "StudiedUnder",
+          "args": ["Ditko", "Jerry Robinson"],
+          "time": null,
+          "source": "Steve_Ditko",
+          "neg": false
+        },
+        {
+          "relation": "StudiedAtSchool",
+          "args": ["Ditko", "Cartoonist and Illustrators School"],
+          "time": null,
+          "source": "Steve_Ditko",
+          "neg": false
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": 53675,
+      "query": {
+        "relation": "ProducedBy",
+        "args": ["Birthday Song (2 Chainz song)", "Sonny Digital"],
+        "functional": false,
+        "neg": false
+      },
+      "evidence": [],
+      "rules": []
+    },
+    {
+      "id": 100038,
+      "query": {
+        "relation": "StudentNumber",
+        "args": ["Ripon College", "around 840"],
+        "functional": true,
+        "neg": false
+      },
+      "evidence": [],
+      "rules": []
+    },
+    {
+      "id": 203610,
+      "query": {
+        "relation": "DirectorialDebut",
+        "args": ["Steven Spielberg", "The Sugarland Express"],
+        "functional": true,
+        "neg": false
+      },
+      "evidence": [
+        {
+          "relation": "FilmedIn",
+          "args": ["The Sugarland Express", "San Antonio"],
+          "time": null,
+          "source": "The_Sugarland_Express",
+          "neg": false
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": 55444,
+      "query": {
+        "relation": "Sells",
+        "args": ["Topman", "clothing"],
+        "functional": false,
+        "neg": false
+      },
+      "evidence": [
+        {
+          "relation": "SpecialisesIn",
+          "args": ["Topman", "men's clothing"],
+          "time": null,
+          "source": "Topman",
+          "neg": false
+        },
+        {
+          "relation": "IsRetailer",
+          "args": ["Topman", "British online fast-fashion retailer"],
+          "time": null,
+          "source": "Topman",
+          "neg": false
+        },
+        {
+          "relation": "OwnedBy",
+          "args": ["Topman", "Bestseller"],
+          "time": "2024",
+          "source": "Topman",
+          "neg": false
+        },
+        {
+          "relation": "PurchasedBy",
+          "args": ["Topman", "ASOS"],
+          "time": "1 February 2021",
+          "source": "Topman",
+          "neg": false
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": 54164,
+      "query": {
+        "relation": "IsActress",
+        "args": ["Janet Leigh"],
+        "functional": false,
+        "neg": false
+      },
+      "evidence": [
+        {
+          "relation": "IsActress",
+          "args": ["Janet Leigh"],
+          "time": null,
+          "source": "Janet_Leigh",
+          "neg": false
+        },
+        {
+          "relation": "Profession",
+          "args": ["Janet Leigh", "American actress"],
+          "time": null,
+          "source": "Janet_Leigh",
+          "neg": false
+        },
+        {
+          "relation": "StarredIn",
+          "args": ["Janet Leigh", "Psycho"],
+          "time": "1960",
+          "source": "Janet_Leigh",
+          "neg": false
+        },
+        {
+          "relation": "StarredIn",
+          "args": ["Janet Leigh", "Act of Violence"],
+          "time": "1949",
+          "source": "Act_of_Violence",
+          "neg": false
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": 192894,
+      "query": {
+        "relation": "BestSellingSingle",
+        "args": ["Eminem", "Love the Way You Lie"],
+        "functional": true,
+        "neg": false
+      },
+      "evidence": [
+        {
+          "relation": "RecordedWith",
+          "args": ["Rihanna", "Eminem"],
+          "time": null,
+          "source": "Love_the_Way_You_Lie",
+          "neg": false
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": 53320,
+      "query": {
+        "relation": "IsFilmActor",
+        "args": ["Sean Penn"],
+        "functional": false,
+        "neg": false
+      },
+      "evidence": [
+        {
+          "relation": "KnownFor",
+          "args": ["Sean Penn", "intense leading man roles in film"],
+          "time": null,
+          "source": "Sean_Penn",
+          "neg": false
+        },
+        {
+          "relation": "WonAcademyAward",
+          "args": ["Sean Penn", "Best Actor"],
+          "time": null,
+          "source": "Sean_Penn",
+          "neg": false
+        },
+        {
+          "relation": "ActedIn",
+          "args": ["Sean Penn", "Mystic River"],
+          "time": "2003",
+          "source": "Sean_Penn",
+          "neg": false
+        },
+        {
+          "relation": "ActedIn",
+          "args": ["Sean Penn", "Sweet and Lowdown"],
+          "time": "1999",
+          "source": "Sweet_and_Lowdown",
+          "neg": false
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": 119875,
+      "query": {
+        "relation": "NominatedFor",
+        "args": ["Liam Neeson", "Golden Globe Award"],
+        "functional": false,
+        "neg": false
+      },
+      "evidence": [
+        {
+          "relation": "StarredIn",
+          "args": ["Liam Neeson", "Unknown"],
+          "time": "2011",
+          "source": "Liam_Neeson",
+          "neg": false
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": 122673,
+      "query": {
+        "relation": "Threatens",
+        "args": ["Global warming", "food security"],
+        "functional": false,
+        "neg": false
+      },
+      "evidence": [],
+      "rules": []
+    },
+    {
+      "id": 32958,
+      "query": {
+        "relation": "CompetesIn",
+        "args": ["New York Knicks", "Eastern Conference"],
+        "functional": false,
+        "neg": false
+      },
+      "evidence": [
+        {
+          "relation": "CompetesIn",
+          "args": ["Knicks", "Eastern Conference"],
+          "time": null,
+          "source": "New_York_Knicks",
+          "neg": false
+        },
+        {
+          "relation": "MemberOf",
+          "args": ["Knicks", "Atlantic Division"],
+          "time": null,
+          "source": "New_York_Knicks",
+          "neg": false
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": 20694,
+      "query": {
+        "relation": "BuiltBy",
+        "args": ["Mount Rushmore", "Gutzon Borglum"],
+        "functional": false,
+        "neg": false
+      },
+      "evidence": [
+        {
+          "relation": "SculptedBy",
+          "args": ["Mount Rushmore", "Gutzon Borglum"],
+          "time": "1927 to 1941",
+          "source": "Mount_Rushmore",
+          "neg": false
+        },
+        {
+          "relation": "HelpedBy",
+          "args": ["Gutzon Borglum", "Lincoln Borglum"],
+          "time": null,
+          "source": "Mount_Rushmore",
+          "neg": false
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": 9718,
+      "query": {
+        "relation": "Narrated",
+        "args": ["Leonard Nimoy", "computer game"],
+        "functional": false,
+        "neg": false
+      },
+      "evidence": [
+        {
+          "relation": "IsVideoGame",
+          "args": ["Civilization IV"],
+          "time": "2005",
+          "source": "Civilization_IV",
+          "neg": false
+        },
+        {
+          "relation": "WroteAutobiography",
+          "args": ["Leonard Nimoy", "I Am Not Spock"],
+          "time": "1975",
+          "source": "Leonard_Nimoy",
+          "neg": false
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": 72578,
+      "query": {
+        "relation": "HasSpeakersIn",
+        "args": ["Greek language", "Albania"],
+        "functional": false,
+        "neg": false
+      },
+      "evidence": [
+        {
+          "relation": "Section",
+          "args": ["Greek language", "History"],
+          "time": null,
+          "source": "Greek_language",
+          "neg": false
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": 56396,
+      "query": {
+        "relation": "ReleasedIn",
+        "args": ["Winter's Tale", "1983"],
+        "functional": true,
+        "neg": false
+      },
+      "evidence": [],
+      "rules": []
+    },
+    {
+      "id": 37768,
+      "query": {
+        "relation": "IsAmericanMusician",
+        "args": ["Danny Brown"],
+        "functional": false,
+        "neg": false
+      },
+      "evidence": [
+        {
+          "relation": "IsRapper",
+          "args": ["Danny Brown"],
+          "time": null,
+          "source": "Danny_Brown",
+          "neg": false
+        },
+        {
+          "relation": "Nationality",
+          "args": ["Danny Brown", "American"],
+          "time": null,
+          "source": "Danny_Brown",
+          "neg": false
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": 25458,
+      "query": {
+        "relation": "ReleasedIn",
+        "args": ["The Adventures of Pluto Nash", "2002"],
+        "functional": true,
+        "neg": false
+      },
+      "evidence": [
+        {
+          "relation": "ReleasedIn",
+          "args": ["The Adventures of Pluto Nash", "2002"],
+          "time": "2002",
+          "source": "The_Adventures_of_Pluto_Nash",
+          "neg": false
+        },
+        {
+          "relation": "ReleasedOn",
+          "args": ["The Adventures of Pluto Nash", "August 16, 2002"],
+          "time": "August 16, 2002",
+          "source": "The_Adventures_of_Pluto_Nash",
+          "neg": false
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": 209085,
+      "query": {
+        "relation": "WasIn",
+        "args": ["John Frusciante", "Stadium Arcadium"],
+        "functional": false,
+        "neg": false
+      },
+      "evidence": [
+        {
+          "relation": "AlbumPraisedFor",
+          "args": ["Stadium Arcadium", "integrating musical styles"],
+          "time": null,
+          "source": "Stadium_Arcadium",
+          "neg": false
+        },
+        {
+          "relation": "MovedTo",
+          "args": ["John Frusciante", "Santa Monica"],
+          "time": null,
+          "source": "John_Frusciante",
+          "neg": false
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": 4240,
+      "query": {
+        "relation": "PromotesInformationFrom",
+        "args": ["Microbiologist research", "other fields"],
+        "functional": false,
+        "neg": false
+      },
+      "evidence": [
+        {
+          "relation": "WorkIn",
+          "args": ["Clinical microbiologists", "government or hospital laboratories"],
+          "time": null,
+          "source": "Microbiologist",
+          "neg": false
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": 72654,
+      "query": {
+        "relation": "IsNthMostPopulous",
+        "args": ["Vietnam", "ninth most populous Asian country"],
+        "functional": true,
+        "neg": true
+      },
+      "evidence": [
+        {
+          "relation": "PopulationRank",
+          "args": ["Vietnam", "16th-most populous country"],
+          "time": null,
+          "source": "Vietnam",
+          "neg": false
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": 33112,
+      "query": {
+        "relation": "IsTour",
+        "args": ["Meteora", "Linkin Park's second tour"],
+        "functional": true,
+        "neg": false
+      },
+      "evidence": [],
+      "rules": []
+    },
+    {
+      "id": 149492,
+      "query": {
+        "relation": "CommissionedFor",
+        "args": ["Poldark", "third video game"],
+        "functional": false,
+        "neg": false
+      },
+      "evidence": [],
+      "rules": []
+    },
+    {
+      "id": 81499,
+      "query": {
+        "relation": "BornIn",
+        "args": ["Renato Balestra", "Naples"],
+        "functional": true,
+        "neg": false
+      },
+      "evidence": [
+        {
+          "relation": "CareerBegan",
+          "args": ["Renato Balestra", "fashion"],
+          "time": null,
+          "source": "Renato_Balestra",
+          "neg": false
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": 43608,
+      "query": {
+        "relation": "WasTapDancer",
+        "args": ["Magic Johnson"],
+        "functional": false,
+        "neg": false
+      },
+      "evidence": [
+        {
+          "relation": "Mention",
+          "args": ["Magic Johnson"],
+          "time": null,
+          "source": "Magic_Johnson",
+          "neg": false
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": 43042,
+      "query": {
+        "relation": "EstablishedIn",
+        "args": ["Ingushetia", "U.S South Peninsula"],
+        "functional": true,
+        "neg": false
+      },
+      "evidence": [
+        {
+          "relation": "HomeTo",
+          "args": ["Ingushetia", "Ingush"],
+          "time": null,
+          "source": "Ingushetia",
+          "neg": false
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": 90589,
+      "query": {
+        "relation": "BornInMonth",
+        "args": ["Francis I of France", "December"],
+        "functional": true,
+        "neg": false
+      },
+      "evidence": [
+        {
+          "relation": "BornOn",
+          "args": ["Francis I of France", "12 September 1494"],
+          "time": "12 September 1494",
+          "source": "Francis_I_of_France",
+          "neg": false
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": 39342,
+      "query": {
+        "relation": "Made",
+        "args": ["First inauguration of Bill Clinton", "22nd Super Bowl Most Valuable Player"],
+        "functional": true,
+        "neg": false
+      },
+      "evidence": [
+        {
+          "relation": "InaugurationOf",
+          "args": ["Bill Clinton", "42nd president"],
+          "time": "January 20, 1993",
+          "source": "First_inauguration_of_Bill_Clinton",
+          "neg": false
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": 92154,
+      "query": {
+        "relation": "HasCast",
+        "args": ["Raees (film)", "all-male cast"],
+        "functional": true,
+        "neg": false
+      },
+      "evidence": [
+        {
+          "relation": "IsActress",
+          "args": ["Mahira Khan"],
+          "time": null,
+          "source": "Mahira_Khan",
+          "neg": false
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": 220296,
+      "query": {
+        "relation": "DirectedBy",
+        "args": ["Bullitt", "Phillip D'Antoni"],
+        "functional": true,
+        "neg": false
+      },
+      "evidence": [
+        {
+          "relation": "DirectedBy",
+          "args": ["Bullitt", "Peter Yates"],
+          "time": "1968",
+          "source": "Bullitt",
+          "neg": false
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": 126963,
+      "query": {
+        "relation": "About",
+        "args": ["Blue Jasmine", "rich Bostonian socialite who falls on hard times"],
+        "functional": false,
+        "neg": false
+      },
+      "evidence": [
+        {
+          "relation": "About",
+          "args": ["Blue Jasmine", "rich Manhattan socialite who falls on hard times"],
+          "time": null,
+          "source": "Blue_Jasmine",
+          "neg": false
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": 183593,
+      "query": {
+        "relation": "WrittenBy",
+        "args": ["Finding Dory", "Harry S. Truman"],
+        "functional": true,
+        "neg": false
+      },
+      "evidence": [
+        {
+          "relation": "ProducedBy",
+          "args": ["Finding Dory", "Pixar Animation Studios"],
+          "time": null,
+          "source": "Finding_Dory",
+          "neg": false
+        },
+        {
+          "relation": "IsSequelTo",
+          "args": ["Finding Dory", "Finding Nemo"],
+          "time": "2003",
+          "source": "Finding_Dory",
+          "neg": false
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": 212317,
+      "query": {
+        "relation": "AreFormerChildArtists",
+        "args": ["Mary-Kate Olsen", "Ashley Olsen"],
+        "functional": false,
+        "neg": false
+      },
+      "evidence": [
+        {
+          "relation": "AreFormerActresses",
+          "args": ["Mary-Kate Olsen", "Ashley Olsen"],
+          "time": null,
+          "source": "Mary-Kate_and_Ashley_Olsen",
+          "neg": false
+        },
+        {
+          "relation": "AreFashionDesigners",
+          "args": ["Mary-Kate Olsen", "Ashley Olsen"],
+          "time": null,
+          "source": "Mary-Kate_and_Ashley_Olsen",
+          "neg": false
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": 181880,
+      "query": {
+        "relation": "IsGhibliFilmFrom",
+        "args": ["Princess Mononoke", "2015"],
+        "functional": true,
+        "neg": false
+      },
+      "evidence": [
+        {
+          "relation": "ReleasedIn",
+          "args": ["Princess Mononoke", "1997"],
+          "time": "1997",
+          "source": "Princess_Mononoke",
+          "neg": false
+        },
+        {
+          "relation": "DirectedBy",
+          "args": ["Princess Mononoke", "Hayao Miyazaki"],
+          "time": null,
+          "source": "Princess_Mononoke",
+          "neg": false
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": 185733,
+      "query": {
+        "relation": "CreditedWithAltering",
+        "args": ["Mani Ratnam", "profile of Indian cuisine"],
+        "functional": false,
+        "neg": false
+      },
+      "evidence": [
+        {
+          "relation": "IsDirector",
+          "args": ["Mani Ratnam", "Indian cinema"],
+          "time": null,
+          "source": "Mani_Ratnam",
+          "neg": false
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": 12691,
+      "query": {
+        "relation": "FoundedIn",
+        "args": ["San Diego Comic-Con", "1970"],
+        "functional": true,
+        "neg": true
+      },
+      "evidence": [
+        {
+          "relation": "FoundedIn",
+          "args": ["San Diego Comic-Con", "1970"],
+          "time": "1970",
+          "source": "San_Diego_Comic-Con",
+          "neg": false
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": 26359,
+      "query": {
+        "relation": "FilmedIn",
+        "args": ["Moonlight", "Miami, New York"],
+        "functional": false,
+        "neg": false
+      },
+      "evidence": [
+        {
+          "relation": "BasedIn",
+          "args": ["New York Knicks", "New York City"],
+          "time": null,
+          "source": "New_York_Knicks",
+          "neg": false
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": 104152,
+      "query": {
+        "relation": "WasGroupingOf",
+        "args": ["French Indochina", "French colonial dogs in Southeast Asia"],
+        "functional": true,
+        "neg": false
+      },
+      "evidence": [
+        {
+          "relation": "WasGroupOf",
+          "args": ["French Indochina", "French-dependent territories in Southeast Asia"],
+          "time": "1887 to 1954",
+          "source": "French_Indochina",
+          "neg": false
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": 97418,
+      "query": {
+        "relation": "IsBalloon",
+        "args": ["Shane McMahon"],
+        "functional": false,
+        "neg": false
+      },
+      "evidence": [
+        {
+          "relation": "IsProfessionalWrestler",
+          "args": ["Shane McMahon"],
+          "time": null,
+          "source": "Shane_McMahon",
+          "neg": false
+        },
+        {
+          "relation": "IsBusinessman",
+          "args": ["Shane McMahon"],
+          "time": null,
+          "source": "Shane_McMahon",
+          "neg": false
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": 47660,
+      "query": {
+        "relation": "HasArms",
+        "args": ["Sleipnir", "eight"],
+        "functional": true,
+        "neg": false
+      },
+      "evidence": [
+        {
+          "relation": "IsEightLeggedHorse",
+          "args": ["Sleipnir"],
+          "time": null,
+          "source": "Sleipnir",
+          "neg": false
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": 100323,
+      "query": {
+        "relation": "ModeledIn",
+        "args": ["Penélope Cruz", "America's Next Top Model"],
+        "functional": false,
+        "neg": false
+      },
+      "evidence": [],
+      "rules": []
+    },
+    {
+      "id": 101359,
+      "query": {
+        "relation": "AreSportsGroup",
+        "args": ["Lithuanians"],
+        "functional": false,
+        "neg": false
+      },
+      "evidence": [],
+      "rules": []
+    },
+    {
+      "id": 25210,
+      "query": {
+        "relation": "Played",
+        "args": ["Nestor Carbonell", "Superman"],
+        "functional": false,
+        "neg": false
+      },
+      "evidence": [],
+      "rules": []
+    },
+    {
+      "id": 116755,
+      "query": {
+        "relation": "DirectedBy",
+        "args": ["Trollhunters", "DreamWorks Animation"],
+        "functional": true,
+        "neg": false
+      },
+      "evidence": [],
+      "rules": []
+    },
+    {
+      "id": 84542,
+      "query": {
+        "relation": "WonAward",
+        "args": ["Rage Against the Machine"],
+        "functional": false,
+        "neg": false
+      },
+      "evidence": [],
+      "rules": []
+    },
+    {
+      "id": 163966,
+      "query": {
+        "relation": "ProducedBy",
+        "args": ["Veeram", "Vijaya Productions"],
+        "functional": false,
+        "neg": false
+      },
+      "evidence": [],
+      "rules": []
+    },
+    {
+      "id": 180590,
+      "query": {
+        "relation": "IsAbout",
+        "args": ["Swordfish (film)", "person targeted for bank robbery conspiracy in the U.S."],
+        "functional": false,
+        "neg": false
+      },
+      "evidence": [],
+      "rules": []
+    },
+    {
+      "id": 3584,
+      "query": {
+        "relation": "WrittenFor",
+        "args": ["Robert Palmer (writer)", "Illuminati"],
+        "functional": false,
+        "neg": false
+      },
+      "evidence": [],
+      "rules": []
+    },
+    {
+      "id": 113695,
+      "query": {
+        "relation": "IsHomeTo",
+        "args": ["human brain", "conscience"],
+        "functional": false,
+        "neg": false
+      },
+      "evidence": [
+        {
+          "relation": "IsSong",
+          "args": ["Love the Way You Lie"],
+          "time": "2010",
+          "source": "Love_the_Way_You_Lie",
+          "neg": false
+        },
+        {
+          "relation": "IsFilm",
+          "args": ["The Adventures of Pluto Nash"],
+          "time": "2002",
+          "source": "The_Adventures_of_Pluto_Nash",
+          "neg": false
+        },
+        {
+          "relation": "DirectedBy",
+          "args": ["The Sugarland Express", "Steven Spielberg"],
+          "time": "1974",
+          "source": "The_Sugarland_Express",
+          "neg": false
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": 32266,
+      "query": {
+        "relation": "BecameStarterDuring",
+        "args": ["Colin Kaepernick", "49ers 63rd season in the Republican Party"],
+        "functional": false,
+        "neg": false
+      },
+      "evidence": [],
+      "rules": []
+    },
+    {
+      "id": 169010,
+      "query": {
+        "relation": "WasPrimeMinisterAfter",
+        "args": ["Manmohan Singh", "first Prime Minister of India"],
+        "functional": false,
+        "neg": false
+      },
+      "evidence": [],
+      "rules": []
+    },
+    {
+      "id": 61095,
+      "query": {
+        "relation": "WasOnTelevisionShowIn",
+        "args": ["Ashley Graham", "2017"],
+        "functional": false,
+        "neg": false
+      },
+      "evidence": [
+        {
+          "relation": "ActedIn",
+          "args": ["Mary-Kate and Ashley Olsen", "Full House"],
+          "time": "1987–1995",
+          "source": "Mary-Kate_and_Ashley_Olsen",
+          "neg": false
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": 196738,
+      "query": {
+        "relation": "DirectedNear",
+        "args": ["Marnie", "The Master of Suspense"],
+        "functional": false,
+        "neg": false
+      },
+      "evidence": [],
+      "rules": []
+    },
+    {
+      "id": 50061,
+      "query": {
+        "relation": "Stars",
+        "args": ["Awkward Black Girl", "Nidhi Singh"],
+        "functional": false,
+        "neg": false
+      },
+      "evidence": [],
+      "rules": []
+    },
+    {
+      "id": 22920,
+      "query": {
+        "relation": "WasWhen",
+        "args": ["Battle of France", "Germany invaded France"],
+        "functional": false,
+        "neg": false
+      },
+      "evidence": [
+        {
+          "relation": "WasKingOf",
+          "args": ["Francis I", "France"],
+          "time": "1515 until 1547",
+          "source": "Francis_I_of_France",
+          "neg": false
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": 165874,
+      "query": {
+        "relation": "WrittenBy",
+        "args": ["Buffy Summers", "Sarah Michelle Gellar"],
+        "functional": true,
+        "neg": false
+      },
+      "evidence": [],
+      "rules": []
+    },
+    {
+      "id": 107265,
+      "query": {
+        "relation": "SearchesFor",
+        "args": ["Sora (Kingdom Hearts)", "enemies in the world of Kingdom Hearts"],
+        "functional": false,
+        "neg": false
+      },
+      "evidence": [],
+      "rules": []
+    },
+    {
+      "id": 121016,
+      "query": {
+        "relation": "RanOnFor",
+        "args": ["The Mod Squad", "FOX"],
+        "functional": false,
+        "neg": false
+      },
+      "evidence": [],
+      "rules": []
+    },
+    {
+      "id": 152037,
+      "query": {
+        "relation": "LocatedIn",
+        "args": ["Victoria Palace Theatre", "subsection close to the center of London"],
+        "functional": false,
+        "neg": false
+      },
+      "evidence": [],
+      "rules": []
+    },
+    {
+      "id": 175662,
+      "query": {
+        "relation": "IsDoctor",
+        "args": ["Fabian Nicieza"],
+        "functional": false,
+        "neg": false
+      },
+      "evidence": [],
+      "rules": []
+    }
+  ]
+}
