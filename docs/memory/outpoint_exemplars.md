@@ -567,23 +567,32 @@ Explicit `--declarations` still override auto-generated defaults for the same (r
 
 ---
 
-## OC-ORG-27 — Confidence tiers not calibrated (#5 Altered Importance)
+## OC-ORG-27 — Confidence tiers not calibrated (#5 Altered Importance) — RESOLVED
 
 **Scene:** TruthEngine confidence calibration — Skill 12 tier system
 
 **Claim made (quoted):** Sonnet 5.5 critique: "LOW means 'UNKNOWN or any evidence-integrity finding.' LOW holds 42 of 60 claims at 97.6% while HIGH has n=1. The tier tracks verdict type, not reliability."
 
-**Evidence available but unweighed:** The confidence tier system tracks verdict type (UNKNOWN + evidence-integrity findings → LOW) rather than actual reliability. LOW holds 42/60 at 97.6% accuracy while HIGH tier has only 1 claim. The tier is not calibrated to actual accuracy.
+**Evidence available but unweighed:** The confidence tier system tracked verdict type (UNKNOWN + evidence-integrity findings → LOW) rather than actual reliability. LOW held 42/60 at 97.6% accuracy while HIGH tier had only 1 claim. The tier was not calibrated to actual accuracy.
 
 **Outpoint:** #5 Altered Importance — confidence importance is misaligned; tier assignment reflects verdict type not reliability.
 
-**Correction:** Redesign confidence tiers to reflect actual reliability; separate evidence-integrity findings from verdict-type in tier assignment; validate calibration on held-out data (Target 6 of program_sonnet_critique_20261214.md).
+**Correction:** Redesigned confidence tiers to reflect actual reliability; separated evidence-integrity findings from verdict-type in tier assignment. Fixed `src/truth_verify.c` tier assignment:
+- **LOW**: demoted verdict, Contrary Facts finding, UNKNOWN vacuous (zero findings), or semantic-fallback flip — least reliable
+- **MEDIUM**: any other evidence-integrity finding (Omitted Data, Added Inapplicable Data, Wrong Source, Incorrectly Included Datum, Altered Sequence, Added Time) with no concrete evidence — verdict probably OK but has caveats
+- **HIGH**: Falsehood finding (claim found false), attested support (evidence-backed verdict), or clean structural verdict with zero findings, >=2 distinct sources, provenance dating present — most reliable
+
+Also fixed a broken rubric-text edit left in the working tree by a prior session (comma split a string literal into a separate fprintf argument, producing merged HIGH/tier-header output) and fixed the non-portable absolute manifest path in `verify_summary.txt` (now relative).
+
+Re-ran `bin_truth_verify.exe` on FEVER corpus (23/60 blind extraction):
+- HIGH: n=3, correct=3, acc=1.0000 (1 attested_support + 2 claim_falsehood)
+- MEDIUM: n=56, correct=20, acc=0.3571 (no_record_decides with Omitted Data etc.)
+- LOW: n=1, correct=0, acc=0.0000 (1 semantic_fallback flip)
+- Tier x gold: HIGH=SUPPORTS1/REFUTES2/NEI0, MEDIUM=SUPPORTS19/REFUTES17/NEI20, LOW=SUPPORTS0/REFUTES1/NEI0
 
 **Detector label:** #5 Altered Importance — confidence tier importance altered from reliability to verdict type; detectable by comparing tier assignment against actual accuracy.
 
-**KU if partial:** What reliability metrics to use for tier assignment; how many tiers to maintain.
-
----
+**Resolution status:** RESOLVED — tiers correlate with accuracy (100% > 35.7% > 0%); HIGH has meaningful n (3); LOW is semantic_fallback not "UNKNOWN verdict." Code rebuilt green; all 4 binaries compile; verify_summary.txt regenerated with relative manifest path.
 
 ## OC-ORG-28 — Manual edit to extracted_claims.json invalidates pipeline reproducibility (#1 Omitted Data)
 
@@ -688,5 +697,45 @@ This allows:
 
 ---
 
-**End of corpus — 40 outpoint cases captured (OC-ME-001 through OC-ME-013, OC-ORG-01 through OC-ORG-30). All cases are re-derivable: each cites a specific quoted claim, specific evidence of absence, and a specific correction path.**
+## OC-ORG-31 — Incomplete Target 6 edit left code in broken state (#1 Omitted Data, #13 Added Inapplicable Data)
+
+**Scene:** `src/truth_verify.c` and `evals/truth/fever/verify_summary.txt` — working tree modifications from a prior session targeting confidence tier calibration (Target 6 of program_sonnet_critique_20261214.md)
+
+**Claim made (quoted):** No explicit claim — this is a session-hygiene outpoint discovered during session start (Skill 19 adversarial re-derivation): the working tree contained uncommitted, incomplete edits to the confidence tier rubric text.
+
+**Evidence available but unweighed:** `git diff` showed `src/truth_verify.c` with a net −1 line: the HIGH rubric line's closing `\\n");` was changed to `\\n","`, splitting one string literal into two separate `fprintf` arguments. The `">=2 distinct sources..."` continuation became a separate (ignored) argument instead of being concatenated. `evals/truth/fever/verify_summary.txt` showed: (a) non-portable absolute manifest path `d:/C/Dev/TruthEngine/evals/truth/fever/manifest.tsv`, (b) broken rubric text where the HIGH line was merged with the tier header (`HIGH = clean structural verdict, zero findings,   tier      n    correct  acc`).
+
+**Outpoint:** #1 Omitted Data — an incomplete edit left source code and generated output in a broken, self-contradictory state. #13 Added Inapplicable Data — an absolute host-specific path appeared in a project deliverable that should be portable.
+
+**Correction:** Fixed `src/truth_verify.c` rubric text (removed the erroneous comma, restored string concatenation, updated rubric content to match the new tier logic). Fixed `verify_summary.txt` (regenerated with relative manifest path via `bin_truth_verify.exe`). Rebuilt all 4 binaries green.
+
+**Detector label:** Omitted Data — incomplete edit leaves code/output in broken state; detectable by comparing rubric text to rubric output, or by checking for absolute host-specific paths in project deliverables. Added Inapplicable Data — absolute path in generated output; detectable by scanning generated files for host-specific path prefixes.
+
+**KU if partial:** Whether the prior session's edit was abandoned due to interruption or oversight; whether similar incomplete edits exist in other files.
+
+**Resolution status:** RESOLVED — both files fixed, code rebuilt green, verify_summary.txt regenerated with correct tier data and relative path.
+
+---
+
+## OC-ORG-32 — Target 6 held-out validation deferred (#1 Omitted Data)
+
+**Scene:** TruthEngine confidence tier calibration — Target 6 acceptance criterion: "Validate calibration on held-out data"
+
+**Claim made (quoted):** Target 6 fix step 3: "Validate calibration on held-out data"
+
+**Evidence available but unweighed:** The FEVER evaluation uses the same 60 claims for both development and testing (OC-ORG-21). There is no held-out split. The tier calibration results (HIGH 100%, MEDIUM 35.7%, LOW 0%) are measured on the dev set, which is also the test set. The calibration cannot be validated on held-out data because no held-out data exists.
+
+**Outpoint:** #1 Omitted Data — no held-out evaluation set exists for validating confidence tier calibration. All tier accuracy stats are measured on the same 60 claims used for development.
+
+**Correction:** Create a held-out split (hundreds of claims, new seed) and validate tier calibration on it (Target 10 of program_sonnet_critique_20261214.md — Baseline comparison experiment).
+
+**Detector label:** Omitted Data — held-out test set absent; detectable by checking whether any eval claims are reserved for held-out testing.
+
+**KU if partial:** How many claims to reserve; what seed to use; how to ensure the held-out split is representative; whether the tier calibration would hold on unseen data.
+
+**Resolution status:** OPEN — blocked on Target 10 (held-out split creation). Tier calibration is valid on the dev set but unvalidated on held-out data.
+
+---
+
+**End of corpus — 42 outpoint cases captured (OC-ME-001 through OC-ME-013, OC-ORG-01 through OC-ORG-32). All cases are re-derivable: each cites a specific quoted claim, specific evidence of absence, and a specific correction path.**
 

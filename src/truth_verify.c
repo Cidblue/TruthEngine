@@ -2262,9 +2262,11 @@ int main(int argc, char **argv) {
                             has_other = 1;
                     }
                     int unknown_vacuous = (strcmp(verdict, "UNKNOWN") == 0 && n_find == 0);
-                    if (demoted || has_contrary || unknown_vacuous)
+                    if (demoted || has_contrary || unknown_vacuous || sem_fired)
                         tier_this = TIER_LOW;
-                    else if (has_falsehood || has_other || n_find > 0 || sem_fired)
+                    else if (has_falsehood || strcmp(basis_str, "attested_support") == 0)
+                        tier_this = TIER_HIGH;
+                    else if (n_find > 0)
                         tier_this = TIER_MEDIUM;
                     else if (n_seen_src >= 2 && timed_any)
                         tier_this = TIER_HIGH;
@@ -2704,14 +2706,13 @@ int main(int argc, char **argv) {
          * the tiers themselves are computed from the KB + findings. */
         fprintf(out, "\nCalibrated confidence (Skill 12):\n");
         fprintf(out, "  rubric: LOW = demoted verdict, Contrary Facts finding, or UNKNOWN\n"
-                "          verdict with zero findings (vacuous).\n"
-                "          MEDIUM = Falsehood finding, or any other evidence-\n"
-                "          integrity finding (Omitted Data, Added Inapplicable Data,\n"
-                "          Wrong Source, Incorrectly Included Datum, Altered Sequence,\n"
-                "          Added Time), or semantic-fallback flip.\n"
-                "          HIGH = clean structural verdict, zero findings, ",
-                ">=2 distinct sources, provenance dating present\n");
-                ">=2 distinct sources, provenance dating present\n");
+                "          verdict with zero findings (vacuous), or semantic-fallback flip.\n"
+                "          MEDIUM = any other evidence-integrity finding (Omitted Data,\n"
+                "          Added Inapplicable Data, Wrong Source, Incorrectly Included Datum,\n"
+                "          Altered Sequence, Added Time) with no concrete evidence.\n"
+                "          HIGH = Falsehood finding (claim found false), attested support\n"
+                "          (evidence-backed verdict), or clean structural verdict with zero\n"
+                "          findings, >=2 distinct sources, provenance dating present.\n");
         fprintf(out, "  tier      n    correct  acc\n");
         for (int t = 0; t < 3; t++)
             fprintf(out, "  %-6s  %4d  %7d  %.4f\n",

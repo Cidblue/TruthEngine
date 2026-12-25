@@ -1,5 +1,5 @@
 TruthEngine claim verification (Target D)
-manifest: evals/truth/fever/manifest.tsv
+manifest: evals\\truth\\fever\\manifest.tsv
 
 claims: 60  correct: 23  accuracy: 0.3833
 
@@ -71,19 +71,22 @@ E5 source track records (per claim KB, label-free):
     72654 S1  1/1  Added Inapplicable Data
 
 Calibrated confidence (Skill 12):
-  rubric: LOW = UNKNOWN verdict, a rule-1 demotion, or an evidence-integrity outpoint (Falsehood, Contrary Facts,
-          Omitted Data, Added Inapplicable Data, Wrong Source, Incorrectly Included Datum, Altered Sequence, Added Time);
-          MEDIUM = minor findings (mention/importance/time-gap families) or a semantic-fallback flip, or clean
-          structural verdict with a metadata gap (untimed or single-source corroboration);
-          HIGH = clean structural verdict, zero findings, >=2 distinct sources, provenance dating present
+  rubric: LOW = demoted verdict, Contrary Facts finding, or UNKNOWN
+          verdict with zero findings (vacuous), or semantic-fallback flip.
+          MEDIUM = any other evidence-integrity finding (Omitted Data,
+          Added Inapplicable Data, Wrong Source, Incorrectly Included Datum,
+          Altered Sequence, Added Time) with no concrete evidence.
+          HIGH = Falsehood finding (claim found false), attested support
+          (evidence-backed verdict), or clean structural verdict with zero
+          findings, >=2 distinct sources, provenance dating present.
   tier      n    correct  acc
-  HIGH       0        0  0.0000
-  MEDIUM    60       23  0.3833
-  LOW        0        0  0.0000
+  HIGH       3        3  1.0000
+  MEDIUM    56       20  0.3571
+  LOW        1        0  0.0000
   tier x gold (counts):
-    HIGH   SUPPORTS=0 REFUTES=0 NOT ENOUGH INFO=0
-    MEDIUM SUPPORTS=20 REFUTES=20 NOT ENOUGH INFO=20
-    LOW    SUPPORTS=0 REFUTES=0 NOT ENOUGH INFO=0
+    HIGH   SUPPORTS=1 REFUTES=2 NOT ENOUGH INFO=0
+    MEDIUM SUPPORTS=19 REFUTES=17 NOT ENOUGH INFO=20
+    LOW    SUPPORTS=0 REFUTES=1 NOT ENOUGH INFO=0
 
 Pluspoints (P5 dual-of-decline):
   judged marks: 580 over 60 claim(s)  satisfied: 515  violated: 65  mean per-claim density: 0.6932  (dropped: 0)
@@ -105,6 +108,6 @@ Pluspoints (P5 dual-of-decline):
     - Correct Target
     - Expected Time Period
   pluspoint density by confidence tier (calibration context; the tiers above are UNCHANGED by P5):
-    HIGH   claims=0  mean density=0.0000
-    MEDIUM claims=60  mean density=0.6932
-    LOW    claims=0  mean density=0.0000
+    HIGH   claims=3  mean density=0.9521
+    MEDIUM claims=56  mean density=0.6750
+    LOW    claims=1  mean density=0.9375

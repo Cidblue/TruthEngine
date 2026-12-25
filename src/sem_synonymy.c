@@ -67,7 +67,11 @@ static unsigned long long rng_next(SemSynonymy *sm) {
     return z ^ (z >> 31);
 }
 static float rng_unit(SemSynonymy *sm) {
-    return (float)((int)(rng_next(sm) >> 33) - 0x7fffffff) / (float)0x7fffffff;
+    /* Map [0, 0x7fffffff] -> [-1.0, 1.0].  The old code mapped to [-1, 0],
+     * stranding every initial vector in the negative orthant and inflating
+     * mean initial cosine to ~0.75 instead of ~0.0 (see sem_synonymy.h). */
+    unsigned long long v = rng_next(sm) >> 33;  /* 0 to 0x7fffffff */
+    return (float)((double)v / (double)0x7fffffff * 2.0 - 1.0);
 }
 static void vec_normalize(float *v, int d) {
     double ss = 0.0f;
@@ -133,6 +137,8 @@ static void strip(char *s) {
 }
 static int parse_line(char *line, char *ta, char *tb, int *label) {
     if (line[0] == '\0' || line[0] == '#') return -1;
+    /* Skip TSV header row: term_a<TAB>term_b<TAB>label */
+    if (strncmp(line, "term_a\tterm_b\tlabel", 21) == 0) return -1;
     char *p = line; int i = 0;
     while (*p && *p != '\t' && i < MAX_TERM - 1) ta[i++] = *p++; ta[i] = '\0';
     if (*p != '\t') return -1; p++; i = 0;

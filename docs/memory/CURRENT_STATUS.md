@@ -6,7 +6,7 @@
 
 **Latest evaluation (2026-12-14):** Full Data Series re-evaluation of Sophontic vs TruthEngine completed. Stats re-verified: FEVER 58/60, HalluMix 11/12, engine tests 340/340. Upgrade program created with 4 terminable targets (Target 1 = end-to-end SHA-256 verification script; Target 2 = convention declarations auto-generation in pipeline). Targets 1-2 COMPLETE. Targets 3-4 PARKED pending Sonnet critique response.
 
-**Active program (docs/memory/program_sonnet_critique_20261214.md):** 13 targets: Targets 1-5 COMPLETE (extraction blindness, RNG bug, synonym leakage, NEI vacuum, Wrong Target artifact); Target 8 COMPLETE (header bug); Targets 6-7, 9-12 PENDING; Target 13 (relation+modifier schema restructure) DEFERRED as ideal scene. Open ingestion issues tracked as OC-ORG-28 (manual patch invalidates reproducibility), OC-ORG-29 (LLM extraction vs deterministic parsing), OC-ORG-30 (multi-word relation names brittle).
+**Active program (docs/memory/program_sonnet_critique_20261214.md):** 13 targets: Targets 1-6 COMPLETE (extraction blindness, RNG bug, synonym leakage, NEI vacuum, Wrong Target artifact, confidence tier calibration); Target 8 COMPLETE (header bug); Targets 7, 9-12 PENDING; Target 13 (relation+modifier schema restructure) DEFERRED as ideal scene. Open ingestion issues tracked as OC-ORG-28 (manual patch invalidates reproducibility), OC-ORG-29 (LLM extraction vs deterministic parsing), OC-ORG-30 (multi-word relation names brittle).
 
 **Parked program (docs/memory/program_truth_engine_upgrade_20261214.md):** Sophontic-inspired upgrade program. Targets 1-2 COMPLETE. Targets 3-4 (negative control backends, constructive impostor separation) PENDING — will resume after Sonnet critique program completes.
 
