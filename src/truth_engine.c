@@ -1,4 +1,9 @@
-/* truth_engine.c � TruthEngine Layer 2 implementation.
+/*
+ * truth_engine.c — TruthEngine Layer 2 implementation.
+ *
+ * Date: 2026-12-04
+ * Created: 2026-12-04
+ * Revised: 2026-12-04
  *
  * Moved from include/truth_engine.h (the TRUTH_ENGINE_IMPLEMENTATION block).
  * All outpoint detectors, claim-side detectors, provenance-chain detectors,
