@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-05  
 **Created:** 2026-12-05  
-**Revised:** 2026-12-05  
+**Revised:** 2027-01-01  
 
 ## Purpose
 
@@ -11,7 +11,7 @@ Contains the Layer 2 C source files that implement the Truth Engine: outpoint de
 ## Ownership
 
 - `truth_engine.c` — TruthEngine Layer 2 implementation (all outpoint detectors, claim-side detectors, pluspoint layer, verdict derivation)
-- `truth_verify.c` — Claim verification runner (Target D): 3-way verdict, E2 semantic fallback, findings-first derivation
+- `truth_verify.c` — Claim verification runner (Target D): 3-way verdict, E2 semantic fallback, findings-first derivation; `--disable "<outpoint name>"` leave-one-out mask (Target 11)
 - `truth_bench.c` — Outpoint-injection benchmark harness; clean-corpus pluspoint block
 - `truth_engine_test.c` — Truth engine acceptance tests (340 checks)
 - `sem_synonymy.c` — Semantic-synonymy service implementation

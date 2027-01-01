@@ -324,6 +324,7 @@ emission (SourceRank/RelReq, Importance(rel,L), Target, SameAs, EntityClass,
 `SlotClass` (§4.18 — the #7/#14 class conventions), ingested ORDERING,
 `ExpectedWindow(rel, Wmin, Wmax)`) — the emission backlog is
 the binding constraint, not the detector layer (design §4.14, program record).
+Target 11 measured FEVER + HalluMix (2027-01-01) with a leave-one-out mask: 5 of 14 outpoints fire (#1, #4, #8, #9 on HalluMix only, #13) and only #13 changes accuracy (HalluMix 11/12 -> 10/12 when disabled); 9 are parked, none cut — see `docs/memory/eval_target11_detectors_20270101.md`.
 Single-source
 corroboration is NOT a separate outpoint — it is a Wrong Source / Skill 10
 credibility heuristic. Human-judgment aspects (importance, seniority, motive)

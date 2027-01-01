@@ -797,5 +797,25 @@ This allows:
 
 ---
 
-**End of corpus — 45 outpoint cases captured (OC-ME-001 through OC-ME-013, OC-ORG-01 through OC-ORG-35). All cases are re-derivable: each cites a specific quoted claim, specific evidence of absence, and a specific correction path.**
+## OC-ORG-36 — Target 11 acceptance allowed cutting detectors; user directive forbids cutting (#11 Contrary Facts)
+
+**Scene:** `docs/memory/program_sonnet_critique_20261214.md` Target 11 (written 2026-12-14) and the user directive of 2027-01-01.
+
+**Claim made (quoted):** Target 11 Fix: "Cut or park detectors that add nothing on real data"; Acceptance: "detectors with zero contribution documented as parked or cut".
+
+**Evidence available but unweighed:** The user stated on 2027-01-01: all detectors are necessary in the final vision; none may be cut; detectors that do not contribute now are parked, because the "how" of detection can be developed later. Cutting contradicts that directive and the standing rule ("not yet producible", not "impossible").
+
+**Outpoint:** #11 Contrary Facts — the acceptance text contradicted the user's durable directive on detector handling.
+
+**Correction:** Target 11 acceptance amended to "parked, not cut". 9 of 14 outpoints measured as 0 findings on FEVER + HalluMix are documented as parked, each with reason and path to contribute later. All stay compiled and enabled. Report: `docs/memory/eval_target11_detectors_20270101.md`.
+
+**Detector label:** Contrary Facts — a program acceptance rule that disagrees with a later user directive; detectable by comparing acceptance wording against recorded user preferences.
+
+**KU if partial:** none.
+
+**Resolution status:** RESOLVED 2027-01-01 (Target 11).
+
+---
+
+**End of corpus — 46 outpoint cases captured (OC-ME-001 through OC-ME-013, OC-ORG-01 through OC-ORG-36). All cases are re-derivable: each cites a specific quoted claim, specific evidence of absence, and a specific correction path.**
 

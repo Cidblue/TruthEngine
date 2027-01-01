@@ -15,6 +15,7 @@ Holds FEVER (Fact Extraction and VERification) benchmark KB files, manifest, and
 - `verify_results.csv` — Verification results per claim
 - `verify_summary.txt` — Summary of FEVER accuracy
 - `baseline/` — Target 10 baseline comparison receipts: `FREEZE.json`, `split_meta.json`, held-out split (512 claims, seed 20270101), NLI baseline results + summaries for dev60 and held-out; report `docs/memory/eval_target10_baseline_20270101.md`
+- `../detector_marginal/` — Target 11 per-detector marginal receipts (`fever_marginal.csv`, `hallumix_marginal.csv`, `summary.txt`); report `docs/memory/eval_target11_detectors_20270101.md`
 
 ## Local Contracts
 

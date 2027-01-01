@@ -115,6 +115,7 @@
  *              before). A missing/unparseable file is still ROW-SKIPPABLE,
  *              reported per claim as before — only structural refusals moved
  *              to startup. The exit code remains the gate.
+ * Flags: --disable <outpoint name> (repeatable; Target 11 leave-one-out mask).
  * Defaults: evals/truth/fever/{manifest.tsv, verify_results.csv, verify_summary.txt}
  */
 
@@ -1618,6 +1619,8 @@ int main(int argc, char **argv) {
             binary = 1; argi++;
         } else if (strcmp(argv[argi], "--merge-shared-ids") == 0) {
             merge_shared_ids = 1; argi++;
+        } else if (strcmp(argv[argi], "--disable") == 0 && argi + 1 < argc) {
+            truth_engine_disable_detector(argv[argi + 1]); argi += 2;
         } else if (strcmp(argv[argi], "--tsyn") == 0 && argi + 1 < argc) {
             e2_tsyn = (float)atof(argv[argi + 1]); argi += 2;
         } else if (strcmp(argv[argi], "--objw") == 0 && argi + 1 < argc) {

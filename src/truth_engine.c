@@ -3191,6 +3191,31 @@ int audit_nested_provenance(const TlKB *kb, TruthFinding *out,
     return 1;
 }
 
+/* ------------------------------------------------------------------ */
+/* Target 11 — leave-one-out detector mask (evaluation only)             */
+/* Disabling a name turns off every detector call that emits findings    */
+/* with that outpoint name; default state is all detectors enabled.      */
+/* ------------------------------------------------------------------ */
+#define TRUTH_DET_OFF_CAP 32
+static char g_det_off[TRUTH_DET_OFF_CAP][40];
+static int g_det_off_n = 0;
+
+void truth_engine_clear_disabled_detectors(void) { g_det_off_n = 0; }
+
+void truth_engine_disable_detector(const char *name) {
+    if (!name || !name[0] || g_det_off_n >= TRUTH_DET_OFF_CAP) return;
+    for (int i = 0; i < g_det_off_n; i++)
+        if (strcmp(g_det_off[i], name) == 0) return;
+    snprintf(g_det_off[g_det_off_n], sizeof(g_det_off[0]), "%.39s", name);
+    g_det_off_n++;
+}
+
+static int det_on(const char *name) {
+    for (int i = 0; i < g_det_off_n; i++)
+        if (strcmp(g_det_off[i], name) == 0) return 0;
+    return 1;
+}
+
 int truth_engine_audit(const TlKB *kb, TruthFinding *out, int cap, int *n_out) {
     int n = 0;
     if (!kb || !n_out) return 0;
@@ -3198,23 +3223,23 @@ int truth_engine_audit(const TlKB *kb, TruthFinding *out, int cap, int *n_out) {
 
     /* Run each outpoint check. Truncate if we exceed cap (findings beyond
      * cap are silently dropped; n_out reflects what was written). */
-    audit_omitted_data(kb, out, cap, &n);
-    audit_dropped_time(kb, out, cap, &n);
-    audit_added_time(kb, out, cap, &n);
-    audit_altered_sequence(kb, out, cap, &n);
-    audit_contrary_facts(kb, out, cap, &n);
-    audit_wrong_source(kb, out, cap, &n);
-    audit_incorrectly_included_datum(kb, out, cap, &n);
-    audit_ungrounded_assertion(kb, out, cap, &n);
-    audit_assumed_difference(kb, out, cap, &n);
-    audit_assumed_identities(kb, out, cap, &n);
-    audit_assumed_similarities(kb, out, cap, &n);
-    audit_wrong_target(kb, out, cap, &n);
-    audit_altered_importance(kb, out, cap, &n);
-    audit_provenance_chain(kb, out, cap, &n);
-    audit_fact_time(kb, out, cap, &n);
-    audit_nested_provenance(kb, out, cap, &n);
-    audit_falsehood(kb, out, cap, &n);
+    if (det_on("Omitted Data")) audit_omitted_data(kb, out, cap, &n);
+    if (det_on("Dropped Time")) audit_dropped_time(kb, out, cap, &n);
+    if (det_on("Added Time")) audit_added_time(kb, out, cap, &n);
+    if (det_on("Altered Sequence")) audit_altered_sequence(kb, out, cap, &n);
+    if (det_on("Contrary Facts")) audit_contrary_facts(kb, out, cap, &n);
+    if (det_on("Wrong Source")) audit_wrong_source(kb, out, cap, &n);
+    if (det_on("Incorrectly Included Datum")) audit_incorrectly_included_datum(kb, out, cap, &n);
+    if (det_on("Added Inapplicable Data")) audit_ungrounded_assertion(kb, out, cap, &n);
+    if (det_on("Assumed Differences Not Different")) audit_assumed_difference(kb, out, cap, &n);
+    if (det_on("Assumed \"Identities\" Not Identical")) audit_assumed_identities(kb, out, cap, &n);
+    if (det_on("Assumed \"Similarities\" Not Similar")) audit_assumed_similarities(kb, out, cap, &n);
+    if (det_on("Wrong Target")) audit_wrong_target(kb, out, cap, &n);
+    if (det_on("Altered Importance")) audit_altered_importance(kb, out, cap, &n);
+    if (det_on("Provenance Chain")) audit_provenance_chain(kb, out, cap, &n);
+    if (det_on("Fact Time")) audit_fact_time(kb, out, cap, &n);
+    if (det_on("Nested Provenance")) audit_nested_provenance(kb, out, cap, &n);
+    if (det_on("Falsehood")) audit_falsehood(kb, out, cap, &n);
 
     *n_out = (n < cap) ? n : cap;
     return 1;
@@ -3233,21 +3258,21 @@ int truth_engine_audit_claim(const TlKB *kb, const TruthClaim *claim,
     *n_out = 0;
 
     /* Evidence-side pass (identical to truth_engine_audit). */
-    audit_omitted_data(kb, out, cap, &n);
-    audit_dropped_time(kb, out, cap, &n);
-    audit_added_time(kb, out, cap, &n);
-    audit_altered_sequence(kb, out, cap, &n);
-    audit_wrong_source(kb, out, cap, &n);
-    audit_incorrectly_included_datum(kb, out, cap, &n);
-    audit_ungrounded_assertion(kb, out, cap, &n);
-    audit_assumed_difference(kb, out, cap, &n);
-    audit_assumed_identities(kb, out, cap, &n);
-    audit_assumed_similarities(kb, out, cap, &n);
-    audit_wrong_target(kb, out, cap, &n);
-    audit_altered_importance(kb, out, cap, &n);
-    audit_provenance_chain(kb, out, cap, &n);
-    audit_fact_time(kb, out, cap, &n);
-    audit_nested_provenance(kb, out, cap, &n);
+    if (det_on("Omitted Data")) audit_omitted_data(kb, out, cap, &n);
+    if (det_on("Dropped Time")) audit_dropped_time(kb, out, cap, &n);
+    if (det_on("Added Time")) audit_added_time(kb, out, cap, &n);
+    if (det_on("Altered Sequence")) audit_altered_sequence(kb, out, cap, &n);
+    if (det_on("Wrong Source")) audit_wrong_source(kb, out, cap, &n);
+    if (det_on("Incorrectly Included Datum")) audit_incorrectly_included_datum(kb, out, cap, &n);
+    if (det_on("Added Inapplicable Data")) audit_ungrounded_assertion(kb, out, cap, &n);
+    if (det_on("Assumed Differences Not Different")) audit_assumed_difference(kb, out, cap, &n);
+    if (det_on("Assumed \"Identities\" Not Identical")) audit_assumed_identities(kb, out, cap, &n);
+    if (det_on("Assumed \"Similarities\" Not Similar")) audit_assumed_similarities(kb, out, cap, &n);
+    if (det_on("Wrong Target")) audit_wrong_target(kb, out, cap, &n);
+    if (det_on("Altered Importance")) audit_altered_importance(kb, out, cap, &n);
+    if (det_on("Provenance Chain")) audit_provenance_chain(kb, out, cap, &n);
+    if (det_on("Fact Time")) audit_fact_time(kb, out, cap, &n);
+    if (det_on("Nested Provenance")) audit_nested_provenance(kb, out, cap, &n);
 
     /* Claim-side pass: the claim enters the audit view as a distinct
      * participant (source "the claim"). Contrary Facts (unresolved
@@ -3256,12 +3281,12 @@ int truth_engine_audit_claim(const TlKB *kb, const TruthClaim *claim,
      * (scope e) fires constructively when the evidence DOES NOT — it
      * characterizes the missing datum, changes no verdicts, and must run
      * AFTER the other two (it declines when they fired). */
-    audit_claim_contrary_facts(kb, claim, out, cap, &n);
-    audit_value_exclusive(kb, claim, out, cap, &n);
-    audit_claim_falsehood(kb, claim, out, cap, &n);
-    audit_claim_omitted_data(kb, claim, out, cap, &n);
-    audit_contrary_facts(kb, out, cap, &n);
-    audit_falsehood(kb, out, cap, &n);
+    if (det_on("Contrary Facts")) audit_claim_contrary_facts(kb, claim, out, cap, &n);
+    if (det_on("Contrary Facts")) audit_value_exclusive(kb, claim, out, cap, &n);
+    if (det_on("Falsehood")) audit_claim_falsehood(kb, claim, out, cap, &n);
+    if (det_on("Omitted Data")) audit_claim_omitted_data(kb, claim, out, cap, &n);
+    if (det_on("Contrary Facts")) audit_contrary_facts(kb, out, cap, &n);
+    if (det_on("Falsehood")) audit_falsehood(kb, out, cap, &n);
 
     *n_out = (n < cap) ? n : cap;
     return 1;

@@ -47,6 +47,12 @@ typedef struct {
 
 int truth_engine_audit(const TlKB *kb, TruthFinding *out, int cap, int *n_out);
 
+/* Target 11 — leave-one-out detector mask (evaluation only).
+ * truth_engine_disable_detector(name) disables every detector that emits a
+ * finding named `name`; truth_engine_clear_disabled_detectors() restores all. */
+void truth_engine_disable_detector(const char *outpoint_name);
+void truth_engine_clear_disabled_detectors(void);
+
 int truth_engine_audit_claim(const TlKB *kb, const TruthClaim *claim,
                              TruthFinding *out, int cap, int *n_out);
 

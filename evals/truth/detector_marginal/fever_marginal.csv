@@ -1,0 +1,18 @@
+benchmark,kind,num,detector,findings,claims_with,accuracy_base,accuracy_disabled,delta_pp,net_correct,fixed,broken,verdict_changed,status
+FEVER,outpoint,1,Omitted Data,57,57,0.383333,0.383333,0.0,0,0,0,0,ACTIVE
+FEVER,outpoint,2,Altered Sequence,0,0,0.383333,0.383333,0.0,0,0,0,0,PARKED
+FEVER,outpoint,3,Dropped Time,0,0,0.383333,0.383333,0.0,0,0,0,0,PARKED
+FEVER,outpoint,4,Falsehood,2,2,0.383333,0.383333,0.0,0,0,0,0,ACTIVE
+FEVER,outpoint,5,Altered Importance,0,0,0.383333,0.383333,0.0,0,0,0,0,PARKED
+FEVER,outpoint,6,"Assumed ""Identities"" Not Identical",0,0,0.383333,0.383333,0.0,0,0,0,0,PARKED
+FEVER,outpoint,7,"Assumed ""Similarities"" Not Similar",0,0,0.383333,0.383333,0.0,0,0,0,0,PARKED
+FEVER,outpoint,8,Assumed Differences Not Different,1,1,0.383333,0.383333,0.0,0,0,0,0,ACTIVE
+FEVER,outpoint,9,Wrong Target,0,0,0.383333,0.383333,0.0,0,0,0,0,PARKED
+FEVER,outpoint,10,Wrong Source,0,0,0.383333,0.383333,0.0,0,0,0,0,PARKED
+FEVER,outpoint,11,Contrary Facts,0,0,0.383333,0.383333,0.0,0,0,0,0,PARKED
+FEVER,outpoint,12,Added Time,0,0,0.383333,0.383333,0.0,0,0,0,0,PARKED
+FEVER,outpoint,13,Added Inapplicable Data,3,3,0.383333,0.383333,0.0,0,0,0,0,ACTIVE
+FEVER,outpoint,14,Incorrectly Included Datum,0,0,0.383333,0.383333,0.0,0,0,0,0,PARKED
+FEVER,aux,,Provenance Chain,16,6,0.383333,0.383333,0.0,0,0,0,0,ACTIVE
+FEVER,aux,,Fact Time,0,0,0.383333,0.383333,0.0,0,0,0,0,PARKED
+FEVER,aux,,Nested Provenance,0,0,0.383333,0.383333,0.0,0,0,0,0,PARKED

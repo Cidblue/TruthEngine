@@ -1,7 +1,7 @@
 # TruthEngine Program — Address Sonnet 5.5 Architecture Critique (2026-12-14)
 
 **Date:** 2026-12-14  
-**Status:** OPEN — Targets 1-10 complete (Target 10: baseline comparison, done 2027-01-01), Targets 11-12 pending, Target 13 deferred  
+**Status:** OPEN — Targets 1-11 complete (Target 11: detector marginal contribution, done 2027-01-01), Target 12 pending, Target 13 deferred  
 **Parent:** Conversation with Sonnet 5.5 (architecture critique of TruthEngine)  
 **Related program:** docs/memory/program_truth_engine_upgrade_20261214.md (PARKED — Targets 1-2 complete, Targets 3-4 pending; will resume after this program)
 
@@ -221,17 +221,23 @@ Sonnet reviewed the system architecture and identified critical validity threats
 
 **Limit:** The symbolic engine has no held-out score: extracted facts exist only for the 60 dev claims (manual/LLM extraction), so the engine-vs-baseline comparison on held-out records is not yet producible (OC-ORG-29, OC-ORG-35). Local wiki dump is a 51-page excerpt, so the held-out split is a filtered census; NEI evidence there is retrieved, not gold. Baseline uses a FEVER-ANLI-trained model (strong but standard off-the-shelf).
 
-### Target 11 — Marginal contribution per detector — PRODUCTION
+### Target 11 — Marginal contribution per detector — PRODUCTION — COMPLETE
 
 **Root cause:** Nine of 14 outpoints unexercised on real data; synthetic bench error injectors are circular (we wrote them).
 
-**Fix:**
-- [ ] Run each detector individually on real data (FEVER + HalluMix)
-- [ ] Measure marginal contribution: accuracy change when each detector is removed
-- [ ] Cut or park detectors that add nothing on real data
-- [ ] Document each detector's real-world performance
+**Rule (user directive, 2027-01-01):** No detector is cut. Detectors with no measured real-data contribution are parked with their reason and a path to make them contribute later.
 
-**Acceptance:** Each of 14 detectors has measured marginal contribution on real data; detectors with zero contribution documented as parked or cut.
+**Fix (all done):**
+- [x] Added evaluation-only leave-one-out mask: `--disable "<outpoint name>"` on `bin_truth_verify.exe` (C API `truth_engine_disable_detector` / `truth_engine_clear_disabled_detectors`); default state all detectors enabled
+- [x] Ran each detector individually on real data (FEVER + HalluMix) via `tools/detector_marginal.py`; per-detector findings, claims, accuracy delta, fixed/broken/verdict-changed recorded in `evals/truth/detector_marginal/`
+- [x] Measured marginal contribution (accuracy change when each detector is disabled): baselines reproduced deterministically (FEVER 23/60, HalluMix 11/12); only #13 Added Inapplicable Data changes accuracy (HalluMix 11/12 → 10/12, -8.33 pp when disabled); all other deltas 0.00 pp
+- [x] Parked (not cut) detectors with zero real-data findings, each with reason and path: 9 of 14 outpoints (#2, #3, #5, #6, #7, #10, #11, #12, #14) plus aux Fact Time / Nested Provenance; all stay compiled and enabled
+- [x] Documented each detector's real-world performance: report `docs/memory/eval_target11_detectors_20270101.md` (14 outpoints + 3 aux)
+- [x] Rebuilt all 4 binaries; engine tests 340/340
+
+**Acceptance (amended 2027-01-01 per user rule):** Each of 14 detectors has measured marginal contribution on real data (FEVER + HalluMix); detectors with zero contribution documented as parked (not cut), with reason and path.
+
+**Result (2027-01-01):** Active outpoints on FEVER + HalluMix: 5 of 14 — #1 Omitted Data (57/57 FEVER, 4/4 HalluMix), #4 Falsehood (2/2, 2/2), #8 Assumed Differences (1/1, 1/1), #9 Wrong Target (0 FEVER — honest decline after Target 5; 37/11 HalluMix), #13 Added Inapplicable Data (3/3 FEVER, 6/4 HalluMix). Aux Provenance Chain active on FEVER (16/6). Only #13 changes accuracy (HalluMix +8.33 pp: disabling changes h009 UNKNOWN → SUPPORTS, wrong). 9 outpoints parked with reason and path; no detector cut. Receipts: `evals/truth/detector_marginal/`.
 
 ### Target 12 — Evaluate symbolic layer as complementary layer — PRODUCTION
 
@@ -306,6 +312,7 @@ This program **parks** `docs/memory/program_truth_engine_upgrade_20261214.md` (t
 | 2026-12-31 | Target 7 complete — confidence-weighted Pass 1, entity-name buffers widened 24→64; FEVER 23/60 unchanged; OC-ORG-33 captured; committed faa9a5f |
 | 2027-01-01 | Target 9 complete — docs drift reconciled to current receipts (340/340 engine tests, 202 terms, FEVER 23/60 blind); synonymy layer description unified; OC-ORG-34 captured |
 | 2027-01-01 | Target 10 complete — baseline comparison experiment: off-the-shelf NLI baseline (DeBERTa-v3-mnli-fever-anli) vs symbolic on dev60 (39/60 vs 23/60); held-out 512-claim split baseline 291/512 (56.84%, CI [52.5, 61.1]); CIs, calibration (ECE 0.37), abstention reported; receipts `evals/truth/fever/baseline/`; report `docs/memory/eval_target10_baseline_20270101.md`; tool `tools/fever_baseline.py`; OC-ORG-35 captured |
+| 2027-01-01 | Target 11 complete — detector marginal contribution on FEVER + HalluMix via `--disable` leave-one-out mask; 5 of 14 outpoints active; 9 parked (not cut) with reason and path; only #13 Added Inapplicable Data changes accuracy (HalluMix +8.33 pp); acceptance amended (parked, not cut); report `docs/memory/eval_target11_detectors_20270101.md`; tool `tools/detector_marginal.py`; OC-ORG-36 captured |
 
 ---
 

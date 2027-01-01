@@ -25,6 +25,7 @@ Contains Layer 3 Python tools that communicate with Layer 2 ONLY via `.tl` / CSV
 - `_scale_up.py` — WordNet/PPDB scale-up for gen_sem_synonymy_data.py
 - `doc_check.py` — Doc-stat drift checker: reads the real sources (engine test binary, sem_synonymy TSV/test, FEVER + HalluMix receipts) and prints only current-state doc lines whose numbers disagree; exit 0 = clean
 - `fever_baseline.py` — Target 10 baseline comparison experiment: builds the held-out FEVER split from `paper_dev.jsonl` + local `wiki-pages.zip`, writes the freeze snapshot, and scores an off-the-shelf NLI model on dev60 + held-out with Wilson CIs, calibration, and abstention stats. `run` imports torch + transformers (installed locally); other tools stay stdlib-only. Receipts in `evals/truth/fever/baseline/`
+- `detector_marginal.py` — Target 11 leave-one-out detector measurement: runs `bin_truth_verify.exe` on FEVER and HalluMix with each detector disabled via `--disable "<outpoint name>"`, writes marginal CSVs + summary to `evals/truth/detector_marginal/`
 
 ## Local Contracts
 
@@ -44,6 +45,7 @@ Contains Layer 3 Python tools that communicate with Layer 2 ONLY via `.tl` / CSV
 - `bin_truth_engine_test.exe` must pass 340/340 after tool changes that affect emitted corpora
 - `python tools/doc_check.py` exits 0 after doc-stat changes (use `--no-engine` for a fast check)
 - `python tools/fever_baseline.py split` then `run` regenerates the Target 10 receipts in `evals/truth/fever/baseline/`
+- `python tools/detector_marginal.py` regenerates the Target 11 receipts in `evals/truth/detector_marginal/`
 
 ## Child DOX Index
 
