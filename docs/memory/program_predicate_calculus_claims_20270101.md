@@ -176,6 +176,30 @@ LexHypernym(ACTRESS, PERSON).         % noun -> hypernym
 - **Refused by the validator**: fused CamelCase predicate names (`IsActress`, `BornIn`), multi-word slot values, slot count ≠ arity, a `time`-slot frame with no time.
 - **Lexicon file location**: proposed `resources/data/lexicon.tl`; owned by Target 2; loaded in Layer 2 by the existing TL parser (no new dependency).
 
+### Mapping to `tl_lang.h` and `tensor_logic.h`
+
+- `tensor_logic.h` is the math engine (tensors, embeddings, dense cores, bilinear joins, sparse relations, denoising). It is included by `tl_lang.h` and has no parser. `TlDB3` / `tl_db_query` (float scores) is the later tensor-logic path for graded truth; it is not used for the hard verdict path now.
+- `tl_lang.h` is the language layer: lexer, `tl_parse` → `TlProgram`, AST, the fact KB (`TlKB`, `TlRelation`, `TlFact` with `n_args`), `tl_kb_load`, forward chaining, backward query (`tl_kb_match`, `tl_kb_query`, `tl_kb_query_bool`), contradiction scan. The truth engine includes `tl_lang.h` and reads a `TlKB` through `tl_kb_match`.
+
+| Model part | Where it lives |
+|---|---|
+| Domain `D` (entities) | TL constant symbols and IDs in KB facts (`E00`, `T01`, ...) |
+| `phi` (word → entity; predicate word → symbol + arity) | Manifest and extraction layer (Layer 3); synonyms and co-reference via `sem_synonymy` and `SameAs` |
+| Predicate symbol `P` | TL relation name; facts `P(a1, ..., an).` |
+| Named slots | Frame mapping: slot label → argument position (TL facts are positional) |
+| `pi(P)` (relation on `D^n`) | Set of facts of relation `P` in `TlKB`; membership test `tl_kb_match(kb, "P", tuple, n, &cnt)` |
+| Missing tuple | Not in KB → UNKNOWN (open world). Do not use `tl_kb_query_bool` to conclude false (it returns 0 for no answer and for error) |
+| Arity | `TlFact.n_args`; a match compares the pattern length with `n_args`; `tl_lang.h` does not declare one arity per relation name, so the frame declares it and the validator and verifier decline `arity mismatch` |
+| `time` slot | Claim `time` field compared with the fact `ProvTime(pid, Txx)` via `Before` / `BeforeC`; a frame may put time in the tuple as an extra argument `Txx` |
+| Modifiers | Each is its own predicate: its own TL relation and facts (`Noisy(E00).`), conjoined in the claim, not stored in the KB |
+| Copula and tense | No TL relation; the lexicon classifies the word; the content word gives the relation; tense fills `time` |
+| Lexicon data | Plain TL facts (`LexFrame(ACTRESS, 1, person, time).`); the existing `tl_parse` handles any `name(args).` fact with any number of arguments; load into its own `TlKB` (prefix `Lex*`), separate from the world KB, so detectors do not scan lexicon relations |
+| Derived facts | TL rules and forward chaining (as the KB already does for `BeforeC`) |
+
+- `tl_lang.h` has no word class, word sense, arity declaration, three-valued open-world logic, or time slot. Those live in Layer 3 (lexicon and manifest) and in the Layer 2 verifier on top of `TlKB`.
+- Parser limit for Target 2: TL identifiers are `[A-Za-z_][A-Za-z0-9_]*`. A multi-word value such as `tap dancer` must be written with an underscore in TL data. Target 1 shows which words need this and whether it counts as one symbol.
+- In facts, argument names are stored as given; in rules, names that start with an uppercase letter are constants and the rest are variables (per `tl_lang.h`).
+
 ### Known unknowns to carry forward
 
 - KU-1: best frame inventory for English verbs in this project. Target 1 (hand sample) is the probe.
@@ -205,3 +229,4 @@ LexHypernym(ACTRESS, PERSON).         % noun -> hypernym
 | 2027-01-01 | Basis and Targets 1, 3, 5 corrected per user review against the predicate-calculus lecture — `pi` as relation on `D^n` with arity check and entity-only evaluation; `phi` also fixes predicate symbol and arity; multi-word relation and modifier examples added (OC-ORG-42) |
 | 2027-01-01 | Copula and tense rule added — copula adds no predicate; tense fills a named `time` slot on time-varying predicates; `ProvTime` join with `Before`/`ExpectedWindow`; named declines `time absent`/`time conflict`; `former` as a time condition; Targets 1, 3, 5 updated (OC-ORG-43) |
 | 2027-01-01 | APPROVED by the user 2027-01-01; targets marked PENDING; added the reference section for a new session (interpretation triple, lecture running example, ground atom evaluation, extension path, lexical data plan, proposed TL lexicon shape, claim record fields, KUs) |
+| 2027-01-01 | Added the mapping to `tl_lang.h` and `tensor_logic.h` under the reference section (domain, `phi`, predicate symbol, slots, `pi` facts, arity, `time`, modifiers, copula/tense, lexicon KB, parser limit) |
