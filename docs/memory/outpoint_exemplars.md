@@ -737,5 +737,25 @@ This allows:
 
 ---
 
-**End of corpus — 42 outpoint cases captured (OC-ME-001 through OC-ME-013, OC-ORG-01 through OC-ORG-32). All cases are re-derivable: each cites a specific quoted claim, specific evidence of absence, and a specific correction path.**
+## OC-ORG-33 — Buffer widening fixed the struct but left silent 23-char cuts in the callers (#1 Omitted Data)
+
+**Scene:** `src/truth_verify.c` claim participant and `src/truth_engine.c` locals — state of the working tree before the 2026-12-31 Target 7 session.
+
+**Claim made (quoted):** OC-045 comment in `src/truth_verify.c`: "never truncate silently. The old \"%.23s\" against char[24] cut the 24-char relation CalledForNonInterference to 23..." — written as if the truncation class was handled.
+
+**Evidence available but unweighed:** `TruthClaim`/`TruthFinding` fields were widened to `char[4][64]`, but `snprintf(claim.args[0], sizeof(claim.args[0]), "%.23s", arg1)` and the matching `arg2` line still cut every claim entity name to 23 chars. `src/truth_engine.c` still had 64 locals sized `[24]` (fact/prov entity copies, timeline ids, mention lists) and hard-coded `snprintf(..., 24, ...)` calls. `audit_assumed_difference` / `audit_assumed_identities` kept `args[4*24]` offsets after `add_finding` moved to 64-byte strides.
+
+**Outpoint:** #1 Omitted Data — the fix covered the declaration but omitted the data path (caller formats and locals). Re-derivable by comparing `"%.23s"` with `sizeof(claim.args[0])` = 64.
+
+**Correction:** Removed the `%.23s` cuts (full copy, plus a WARN above 63 chars); widened all entity-name buffers and `snprintf` sizes to 64 (word-token arrays stay 24). Receipt: FEVER claim 126963 gains a genuine "Assumed Differences Not Different" finding (long mention surfaces), verdicts unchanged, engine tests 340/340.
+
+**Detector label:** Omitted Data — a fixed-width truncation in a data path whose declared storage was widened; detectable by finding `%.Ns` formats or literal sizes that disagree with `sizeof(dest)`.
+
+**KU if partial:** none.
+
+**Resolution status:** RESOLVED 2026-12-31 (Target 7, working tree uncommitted pending user review).
+
+---
+
+**End of corpus — 43 outpoint cases captured (OC-ME-001 through OC-ME-013, OC-ORG-01 through OC-ORG-33). All cases are re-derivable: each cites a specific quoted claim, specific evidence of absence, and a specific correction path.**
 

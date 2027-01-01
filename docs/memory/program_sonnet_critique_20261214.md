@@ -1,7 +1,7 @@
 # TruthEngine Program — Address Sonnet 5.5 Architecture Critique (2026-12-14)
 
 **Date:** 2026-12-14  
-**Status:** OPEN — Targets 1-6 complete (Target 6: confidence tier calibration, done 2026-12-25), Targets 7, 9-12 pending, Target 8 complete, Target 13 deferred  
+**Status:** OPEN — Targets 1-8 complete (Target 7: verdict derivation + buffers, done 2026-12-31), Targets 9-12 pending, Target 13 deferred  
 **Parent:** Conversation with Sonnet 5.5 (architecture critique of TruthEngine)  
 **Related program:** docs/memory/program_truth_engine_upgrade_20261214.md (PARKED — Targets 1-2 complete, Targets 3-4 pending; will resume after this program)
 
@@ -158,16 +158,22 @@ Sonnet reviewed the system architecture and identified critical validity threats
 - Pluspoint density by tier: HIGH=0.9521, MEDIUM=0.6750, LOW=0.9375
 - Tiers correlate with accuracy (100% > 35.7% > 0%); HIGH has meaningful n (3); LOW is semantic_fallback not "UNKNOWN verdict"
 
-### Target 7 — Fix verdict derivation bugs — PRODUCTION
+### Target 7 — Fix verdict derivation bugs — PRODUCTION — COMPLETE
 
 **Root cause:** Pass 1 picks first matching finding by fixed rule order, ignores finding confidence. Buffer truncation on args[4][24].
 
-**Fix:**
-- [ ] Review verdict derivation rule order; ensure confidence-weighted, not first-match
-- [ ] Fix buffer sizes to prevent silent truncation of entity names
-- [ ] Document the rule precedence and confidence integration
+**Fix (all done):**
+- [x] Pass 1 in `truth_engine_derive_verdict_ex()` is confidence-weighted: it checks every claim-side finding matching any rule and picks the highest `confidence`; rule precedence Falsehood > Contrary Facts > Omitted Data breaks ties only (was first-match by rule order)
+- [x] Entity-name buffers widened 24 → 64: `TruthFinding`/`TruthClaim` fields in `include/truth_engine.h`; flat arg offsets and locals in `src/truth_engine.c`; `TruthEntityMatch.surface`/`entity_id`; claim-participant args and entity-id buffers in `src/truth_verify.c` (claim args now copied in full with a WARN above 63 chars)
+- [x] Rule precedence and confidence integration documented in `docs/TruthEngine_Design.md` §4.9a
 
 **Acceptance:** Verdict derivation uses confidence-weighted rule integration; no silent truncation of entity names; documented rule precedence.
+
+**Result (2026-12-31):**
+- Engine tests 340/340; sem_synonymy 0 failures; bench all 9 injection types hit, exit 0
+- FEVER: 23/60 unchanged; per-claim verdicts identical to the Target 6 run
+- New finding after the buffer fix: claim 126963 gets "Assumed Differences Not Different" (E01 `rich_manhattan_socialite_who_falls_on_hard_times` vs E02 `rich_bostonian_socialite_who_falls_on_hard_times` — surfaces were cut at 23 chars before, now both full); verdict unchanged (REFUTES via claim_falsehood); pluspoint #9 now shows 1 violation
+- `evals/truth/fever/verify_summary.txt` regenerated; manifest path is now relative
 
 ### Target 8 — Fix header handling bug — PRODUCTION — COMPLETE (fixed alongside Target 2)
 

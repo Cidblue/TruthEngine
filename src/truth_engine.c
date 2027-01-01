@@ -197,9 +197,9 @@ static int add_finding(TruthFinding *out, int n, int cap,
         if (args && n_args > 0) {
             int i;
             int max_args = (n_args < 4) ? n_args : 4;
-            /* args is a flat buffer of up to 4 strings of 24 chars each */
+            /* args is a flat buffer of up to 4 strings of 64 chars each */
             for (i = 0; i < max_args; i++) {
-                const char *a = args + i * 24;
+                const char *a = args + i * 64;
                 snprintf(out[n].args[i], sizeof(out[n].args[i]), "%s", a);
             }
             out[n].n_args = max_args;
@@ -235,7 +235,7 @@ static int claim_content_from_prov(const TlKB *kb, const char *pid,
                                    char *time, size_t time_cap,
                                    char *source, size_t src_cap,
                                    int *negated) {
-    char a1[24] = "", a2[24] = "", at[24] = "";
+    char a1[64] = "", a2[64] = "", at[64] = "";
     int has_a1, has_a2, has_t;
 
     if (!kb || !pid || !relation || !args || !n_args || !time || !source ||
@@ -254,13 +254,13 @@ static int claim_content_from_prov(const TlKB *kb, const char *pid,
     has_a2 = prov_val(kb, "ProvArg2", pid, a2, sizeof(a2));
     has_t  = prov_val(kb, "ProvTime", pid, at, sizeof(at));
 
-    /* Pack args flat: arg0 at offset 0, arg1 at 24, arg2 at 48, arg3 at 72. */
-    if (has_a1 && args_cap >= 24)
-        snprintf(args, 24, "%s", a1);
-    if (has_a2 && args_cap >= 48)
-        snprintf(args + 24, 24, "%s", a2);
-    if (has_t && args_cap >= 72)
-        snprintf(args + 48, 24, "%s", at);
+    /* Pack args flat: arg0 at offset 0, arg1 at 64, arg2 at 128, arg3 at 192. */
+    if (has_a1 && args_cap >= 64)
+        snprintf(args, 64, "%s", a1);
+    if (has_a2 && args_cap >= 128)
+        snprintf(args + 64, 64, "%s", a2);
+    if (has_t && args_cap >= 192)
+        snprintf(args + 128, 64, "%s", at);
 
     *n_args = (has_a1 ? 1 : 0) + (has_a2 ? 1 : 0) + (has_t ? 1 : 0);
 
@@ -419,13 +419,13 @@ int audit_omitted_data(const TlKB *kb, TruthFinding *out, int cap, int *n) {
     if (!prov) return 0;
 
     /* Build per-relation schema: does this relation typically have arg2? */
-    typedef struct { char rel[24]; int total; int has_arg2; } RS;
+    typedef struct { char rel[64]; int total; int has_arg2; } RS;
     RS schemas[32];
     int nschema = 0;
     int i;
 
     for (i = 0; i < (int)nprov; i++) {
-        char pid[24] = "", rel[24] = "";
+        char pid[64] = "", rel[64] = "";
         if (prov[i]->n_args < 1) continue;
         snprintf(pid, sizeof(pid), "%s", prov[i]->args[0]);
         if (!prov_val(kb, "ProvRel", pid, rel, sizeof(rel))) continue;
@@ -446,7 +446,7 @@ int audit_omitted_data(const TlKB *kb, TruthFinding *out, int cap, int *n) {
 
     /* Flag records where schema expects arg2 but record lacks it. */
     for (i = 0; i < (int)nprov; i++) {
-        char pid[24] = "", rel[24] = "";
+        char pid[64] = "", rel[64] = "";
         if (prov[i]->n_args < 1) continue;
         snprintf(pid, sizeof(pid), "%s", prov[i]->args[0]);
         if (!prov_val(kb, "ProvRel", pid, rel, sizeof(rel))) continue;
@@ -466,7 +466,7 @@ int audit_omitted_data(const TlKB *kb, TruthFinding *out, int cap, int *n) {
         if (!expects_arg2) continue;
         if (!has) {
             char loc[128];
-            char c_rel[24] = "", c_args[4*24] = "", c_time[24] = "", c_src[24] = "";
+            char c_rel[64] = "", c_args[4*64] = "", c_time[64] = "", c_src[64] = "";
             int c_nargs = 0, c_neg = 0;
             claim_content_from_prov(kb, pid, c_rel, sizeof(c_rel),
                                    c_args, sizeof(c_args), &c_nargs,
@@ -502,13 +502,13 @@ int audit_dropped_time(const TlKB *kb, TruthFinding *out, int cap, int *n) {
     prov = tl_kb_match(kb, "Prov", NULL, 0, &nprov);
     if (!prov) return 0;
 
-    typedef struct { char rel[24]; int total; int has_time; } RS;
+    typedef struct { char rel[64]; int total; int has_time; } RS;
     RS schemas[32];
     int nschema = 0;
     int i;
 
     for (i = 0; i < (int)nprov; i++) {
-        char pid[24] = "", rel[24] = "";
+        char pid[64] = "", rel[64] = "";
         if (prov[i]->n_args < 1) continue;
         snprintf(pid, sizeof(pid), "%s", prov[i]->args[0]);
         if (!prov_val(kb, "ProvRel", pid, rel, sizeof(rel))) continue;
@@ -528,7 +528,7 @@ int audit_dropped_time(const TlKB *kb, TruthFinding *out, int cap, int *n) {
     }
 
     for (i = 0; i < (int)nprov; i++) {
-        char pid[24] = "", rel[24] = "";
+        char pid[64] = "", rel[64] = "";
         if (prov[i]->n_args < 1) continue;
         snprintf(pid, sizeof(pid), "%s", prov[i]->args[0]);
         if (!prov_val(kb, "ProvRel", pid, rel, sizeof(rel))) continue;
@@ -546,7 +546,7 @@ int audit_dropped_time(const TlKB *kb, TruthFinding *out, int cap, int *n) {
         if (!expects_time) continue;
         if (!has) {
             char loc[128];
-            char c_rel[24] = "", c_args[4*24] = "", c_time[24] = "", c_src[24] = "";
+            char c_rel[64] = "", c_args[4*64] = "", c_time[64] = "", c_src[64] = "";
             int c_nargs = 0, c_neg = 0;
             claim_content_from_prov(kb, pid, c_rel, sizeof(c_rel),
                                    c_args, sizeof(c_args), &c_nargs,
@@ -605,7 +605,7 @@ int audit_dropped_time(const TlKB *kb, TruthFinding *out, int cap, int *n) {
 #define TL_TL_CAP 256   /* timeline nodes / spans cap */
 
 typedef struct {
-    char id[TL_TL_CAP][24];
+    char id[TL_TL_CAP][64];
     long depth[TL_TL_CAP];
     int  n;
     int  ok;   /* 1 = longest-path converged over the Before edges */
@@ -696,8 +696,8 @@ static long tok_window_int(const char *tok, int *ok) {
 }
 
 int audit_added_time(const TlKB *kb, TruthFinding *out, int cap, int *n) {
-    typedef struct { char rel[24]; long span; char pid[24]; } Span;
-    typedef struct { char rel[24]; int lo, hi; } Window;
+    typedef struct { char rel[64]; long span; char pid[64]; } Span;
+    typedef struct { char rel[64]; int lo, hi; } Window;
     Span spans[TL_TL_CAP];
     Window wins[TL_TL_CAP];
     int nspans = 0, nwins = 0;
@@ -716,7 +716,7 @@ int audit_added_time(const TlKB *kb, TruthFinding *out, int cap, int *n) {
 
     /* Pass 1: collect spans (only records carrying BOTH start and end). */
     for (i = 0; i < (int)nprov; i++) {
-        char pid[24] = "", rel[24] = "", t0[24] = "", t1[24] = "";
+        char pid[64] = "", rel[64] = "", t0[64] = "", t1[64] = "";
         long s0, s1;
         if (prov[i]->n_args < 1) continue;
         snprintf(pid, sizeof(pid), "%s", prov[i]->args[0]);
@@ -735,7 +735,7 @@ int audit_added_time(const TlKB *kb, TruthFinding *out, int cap, int *n) {
 
     /* Pass 2: one window per relation — declared first, else corpus median. */
     for (i = 0; i < nspans; i++) {
-        char mn[24] = "", mx[24] = "";
+        char mn[64] = "", mx[64] = "";
         int lo = 0, hi = 0, declared = 0, have = 0;
         for (j = 0; j < nwins; j++)
             if (strcmp(wins[j].rel, spans[i].rel) == 0) break;
@@ -801,7 +801,7 @@ int audit_added_time(const TlKB *kb, TruthFinding *out, int cap, int *n) {
     for (i = 0; i < nspans; i++) {
         const Window *w = NULL;
         char loc[160];
-        char c_rel[24] = "", c_args[4 * 24] = "", c_time[24] = "", c_src[24] = "";
+        char c_rel[64] = "", c_args[4 * 64] = "", c_time[64] = "", c_src[64] = "";
         int c_nargs = 0, c_neg = 0;
         for (j = 0; j < nwins; j++)
             if (strcmp(wins[j].rel, spans[i].rel) == 0) { w = &wins[j]; break; }
@@ -873,13 +873,13 @@ int audit_altered_sequence(const TlKB *kb, TruthFinding *out, int cap, int *n) {
                 const TlFact **prov = tl_kb_match(kb, "Prov", NULL, 0, &nprov);
                 for (size_t k = 0; prov && k < nprov; k++) {
                     if (!prov[k] || prov[k]->n_args < 1) continue;
-                    char spid[24];
+                    char spid[64];
                     snprintf(spid, sizeof(spid), "%s", prov[k]->args[0]);
                     if (prov_is_neg(kb, spid)) continue;
-                    char a1[24];
+                    char a1[64];
                     if (!prov_val(kb, "ProvRel", spid, a1, sizeof(a1))) continue;
                     if (strcmp(a1, "ParentAt") != 0) continue;
-                    char pa1[24], pa2[24], pt[24];
+                    char pa1[64], pa2[64], pt[64];
                     prov_val(kb, "ProvArg1", spid, pa1, sizeof(pa1));
                     prov_val(kb, "ProvArg2", spid, pa2, sizeof(pa2));
                     prov_val(kb, "ProvTime", spid, pt, sizeof(pt));
@@ -887,7 +887,7 @@ int audit_altered_sequence(const TlKB *kb, TruthFinding *out, int cap, int *n) {
                         strcmp(pa2, pa[j]->args[1]) == 0 &&
                         strcmp(pt, t2) == 0) {
                         char loc[128];
-                        char c_rel[24] = "", c_args[4*24] = "", c_time[24] = "", c_src[24] = "";
+                        char c_rel[64] = "", c_args[4*64] = "", c_time[64] = "", c_src[64] = "";
                         int c_nargs = 0, c_neg = 0;
                         claim_content_from_prov(kb, spid, c_rel, sizeof(c_rel),
                                                c_args, sizeof(c_args), &c_nargs,
@@ -937,9 +937,9 @@ int audit_altered_sequence(const TlKB *kb, TruthFinding *out, int cap, int *n) {
         const TlFact **prov = tl_kb_match(kb, "Prov", NULL, 0, &nprov);
         size_t bi;
         for (bi = 0; bf && bi < nbf; bi++) {
-            char ca[24], cb[24];
+            char ca[64], cb[64];
             const char *ea, *eb;
-            char pa_id[32][24], pa_t[32][24], pb_id[32][24], pb_t[32][24];
+            char pa_id[32][64], pa_t[32][64], pb_id[32][64], pb_t[32][64];
             int na = 0, nb = 0;
             int agree = 0, contra = 0;
             int cia = -1, cib = -1;
@@ -961,7 +961,7 @@ int audit_altered_sequence(const TlKB *kb, TruthFinding *out, int cap, int *n) {
             if (strcmp(cb, "time") == 0 || strcmp(cb, "source") == 0) continue;
             if (!prov) break;
             for (k = 0; k < (int)nprov; k++) {
-                char pid[24], t[24], a1[24], a2[24];
+                char pid[64], t[64], a1[64], a2[64];
                 if (!prov[k] || prov[k]->n_args < 1) continue;
                 snprintf(pid, sizeof(pid), "%s", prov[k]->args[0]);
                 if (!prov_val(kb, "ProvTime", pid, t, sizeof(t))) continue;
@@ -996,7 +996,7 @@ int audit_altered_sequence(const TlKB *kb, TruthFinding *out, int cap, int *n) {
             }
             if (!agree && contra) {
                 char loc[160];
-                char c_rel[24] = "", c_args[4*24] = "", c_time[24] = "", c_src[24] = "";
+                char c_rel[64] = "", c_args[4*64] = "", c_time[64] = "", c_src[64] = "";
                 int c_nargs = 0, c_neg = 0;
                 claim_content_from_prov(kb, pa_id[cia], c_rel, sizeof(c_rel),
                                         c_args, sizeof(c_args), &c_nargs,
@@ -1040,21 +1040,21 @@ int audit_contrary_facts(const TlKB *kb, TruthFinding *out, int cap, int *n) {
     for (size_t i = 0; i < ncon; i++) {
         /* Link the contradiction to the Prov row with ProvNeg. */
         char loc[128];
-        char pid[24] = "";
+        char pid[64] = "";
         /* Find the Prov record: ProvRel=rel, ProvArg match, ProvNeg present. */
         size_t nprov = 0;
         const TlFact **prov = tl_kb_match(kb, "Prov", NULL, 0, &nprov);
         for (size_t k = 0; prov && k < nprov; k++) {
             if (!prov[k] || prov[k]->n_args < 1) continue;
-            char spid[24];
+            char spid[64];
             snprintf(spid, sizeof(spid), "%s", prov[k]->args[0]);
             if (!prov_is_neg(kb, spid)) continue;
-            char rel[24];
+            char rel[64];
             if (!prov_val(kb, "ProvRel", spid, rel, sizeof(rel))) continue;
             if (strcmp(rel, cons[i].rel) != 0) continue;
             int match = 1;
             for (size_t a = 0; a < cons[i].n_args; a++) {
-                char aval[24];
+                char aval[64];
                 if (!prov_val(kb, prov_field_for_arg(a), spid, aval, sizeof(aval)) ||
                     strcmp(aval, cons[i].args[a]) != 0) {
                     match = 0;
@@ -1081,7 +1081,7 @@ int audit_contrary_facts(const TlKB *kb, TruthFinding *out, int cap, int *n) {
         }
         if (pos < sizeof(loc) - 2) snprintf(loc + pos, sizeof(loc) - pos, ")");
         {
-            char c_rel[24] = "", c_args[4*24] = "", c_time[24] = "", c_src[24] = "";
+            char c_rel[64] = "", c_args[4*64] = "", c_time[64] = "", c_src[64] = "";
             int c_nargs = 0, c_neg = 0;
             claim_content_from_prov(kb, pid, c_rel, sizeof(c_rel),
                                    c_args, sizeof(c_args), &c_nargs,
@@ -1157,9 +1157,9 @@ static int tier_above(const TlKB *kb, const char *x, const char *y) {
     size_t ne = 0;
     const TlFact **edges = tl_kb_match(kb, "TierAbove", NULL, 0, &ne);
     enum { TCAP = 64 };
-    char queue[TCAP][24], seen[TCAP][24];
+    char queue[TCAP][64], seen[TCAP][64];
     int qh = 0, qt = 0, ns = 0;
-    snprintf(queue[qt++], 24, "%s", x);
+    snprintf(queue[qt++], sizeof(queue[0]), "%s", x);
     while (qh < qt) {
         const char *cur = queue[qh++];
         if (strcmp(cur, y) == 0) { if (edges) free(edges); return 1; }
@@ -1167,7 +1167,7 @@ static int tier_above(const TlKB *kb, const char *x, const char *y) {
         for (int s = 0; s < ns; s++)
             if (strcmp(seen[s], cur) == 0) { seen_cur = 1; break; }
         if (seen_cur) continue;
-        if (ns < TCAP) snprintf(seen[ns++], 24, "%s", cur);
+        if (ns < TCAP) snprintf(seen[ns++], sizeof(seen[0]), "%s", cur);
         /* explicit TierAbove(cur, nb) */
         for (size_t i = 0; i < ne; i++) {
             if (!edges[i] || edges[i]->n_args < 2) continue;
@@ -1176,17 +1176,17 @@ static int tier_above(const TlKB *kb, const char *x, const char *y) {
             int already = 0;
             for (int s = 0; s < ns; s++)
                 if (strcmp(seen[s], nb) == 0) { already = 1; break; }
-            if (!already && qt < TCAP) snprintf(queue[qt++], 24, "%s", nb);
+            if (!already && qt < TCAP) snprintf(queue[qt++], sizeof(queue[0]), "%s", nb);
         }
         /* implicit scalar descent: cur == L<n> is above L<n+1> */
         int lv = level_of(cur);
         if (lv > 0 && lv < 9) {
-            char nb[24];
+            char nb[64];
             snprintf(nb, sizeof(nb), "L%d", lv + 1);
             int already = 0;
             for (int s = 0; s < ns; s++)
                 if (strcmp(seen[s], nb) == 0) { already = 1; break; }
-            if (!already && qt < TCAP) snprintf(queue[qt++], 24, "%s", nb);
+            if (!already && qt < TCAP) snprintf(queue[qt++], sizeof(queue[0]), "%s", nb);
         }
     }
     if (edges) free(edges);
@@ -1216,11 +1216,11 @@ int audit_wrong_source(const TlKB *kb, TruthFinding *out, int cap, int *n) {
 
     for (size_t i = 0; prov && i < nprov; i++) {
         if (!prov[i] || prov[i]->n_args < 1) continue;
-        char pid[24];
+        char pid[64];
         snprintf(pid, sizeof(pid), "%s", prov[i]->args[0]);
 
         /* Only asserted facts carry a source; conventions/meta do not. */
-        char src[16], rel[24];
+        char src[64], rel[64];
         if (!prov_val(kb, "ProvSrc", pid, src, sizeof(src))) continue;
         if (!prov_val(kb, "ProvRel", pid, rel, sizeof(rel))) continue;
 
@@ -1241,7 +1241,7 @@ int audit_wrong_source(const TlKB *kb, TruthFinding *out, int cap, int *n) {
 
         if (cmp == TIER_LT) {           /* source strictly BELOW requirement */
             char loc[256];
-            char c_rel[24] = "", c_args[4*24] = "", c_time[24] = "", c_src[24] = "";
+            char c_rel[64] = "", c_args[4*64] = "", c_time[64] = "", c_src[64] = "";
             int c_nargs = 0, c_neg = 0;
             int rank = level_of(srk), kmin = level_of(req);
             int both_scalar = (rank > 0 && kmin > 0);
@@ -1363,13 +1363,13 @@ int audit_incorrectly_included_datum(const TlKB *kb, TruthFinding *out, int cap,
     if (!prov) return 0;
 
     for (size_t i = 0; i < nprov; i++) {
-        char pid[24] = "", rel[24] = "";
+        char pid[64] = "", rel[64] = "";
         if (!prov[i] || prov[i]->n_args < 1) continue;
         snprintf(pid, sizeof(pid), "%s", prov[i]->args[0]);
         if (prov_is_neg(kb, pid)) continue;
         if (!prov_val(kb, "ProvRel", pid, rel, sizeof(rel))) continue;
 
-        char a2[24], at[24];
+        char a2[64], at[64];
         int has_a2 = prov_val(kb, "ProvArg2", pid, a2, sizeof(a2));
         int has_t  = prov_val(kb, "ProvTime", pid, at, sizeof(at));
         int judged = 0;   /* P5: any slot reached WITH a class requirement */
@@ -1377,13 +1377,13 @@ int audit_incorrectly_included_datum(const TlKB *kb, TruthFinding *out, int cap,
 
         /* Object slot (arg1): required class from SlotClass(rel, Arg2, C). */
         if (has_a2) {
-            char req[24], got[24];
+            char req[64], got[64];
             if (slot_req_class(kb, rel, "Arg2", req, sizeof(req)) &&
                 slot_id_class(kb, a2, got, sizeof(got))) {
                 judged = 1;
                 if (strcmp(got, req) != 0) {
                     char loc[160];
-                    char c_rel[24] = "", c_args[4*24] = "", c_time[24] = "", c_src[24] = "";
+                    char c_rel[64] = "", c_args[4*64] = "", c_time[64] = "", c_src[64] = "";
                     int c_nargs = 0, c_neg = 0;
                     claim_content_from_prov(kb, pid, c_rel, sizeof(c_rel),
                                            c_args, sizeof(c_args), &c_nargs,
@@ -1400,13 +1400,13 @@ int audit_incorrectly_included_datum(const TlKB *kb, TruthFinding *out, int cap,
         }
         /* Time slot: required class from SlotClass(rel, Time, C). */
         if (has_t) {
-            char req[24], got[24];
+            char req[64], got[64];
             if (slot_req_class(kb, rel, "Time", req, sizeof(req)) &&
                 slot_id_class(kb, at, got, sizeof(got))) {
                 judged = 1;
                 if (strcmp(got, req) != 0) {
                     char loc[160];
-                    char c_rel[24] = "", c_args[4*24] = "", c_time[24] = "", c_src[24] = "";
+                    char c_rel[64] = "", c_args[4*64] = "", c_time[64] = "", c_src[64] = "";
                     int c_nargs = 0, c_neg = 0;
                     claim_content_from_prov(kb, pid, c_rel, sizeof(c_rel),
                                            c_args, sizeof(c_args), &c_nargs,
@@ -1450,15 +1450,15 @@ int audit_falsehood(const TlKB *kb, TruthFinding *out, int cap, int *n) {
         const TlFact **prov = tl_kb_match(kb, "Prov", NULL, 0, &nprov);
         for (size_t k = 0; prov && k < nprov; k++) {
             if (!prov[k] || prov[k]->n_args < 1) continue;
-            char pid[24];
+            char pid[64];
             snprintf(pid, sizeof(pid), "%s", prov[k]->args[0]);
             if (prov_is_neg(kb, pid)) continue;  /* skip the negated one */
-            char rel[24];
+            char rel[64];
             if (!prov_val(kb, "ProvRel", pid, rel, sizeof(rel))) continue;
             if (strcmp(rel, cons[i].rel) != 0) continue;
             int match = 1;
             for (size_t a = 0; a < cons[i].n_args; a++) {
-                char aval[24];
+                char aval[64];
                 if (!prov_val(kb, prov_field_for_arg(a), pid, aval, sizeof(aval)) ||
                     strcmp(aval, cons[i].args[a]) != 0) {
                     match = 0;
@@ -1475,7 +1475,7 @@ int audit_falsehood(const TlKB *kb, TruthFinding *out, int cap, int *n) {
                 }
                 if (pos < sizeof(loc) - 2) snprintf(loc + pos, sizeof(loc) - pos, ")");
                 {
-                    char c_rel[24] = "", c_args[4*24] = "", c_time[24] = "", c_src[24] = "";
+                    char c_rel[64] = "", c_args[4*64] = "", c_time[64] = "", c_src[64] = "";
                     int c_nargs = 0, c_neg = 0;
                     claim_content_from_prov(kb, pid, c_rel, sizeof(c_rel),
                                            c_args, sizeof(c_args), &c_nargs,
@@ -1509,8 +1509,8 @@ int audit_claim_contrary_facts(const TlKB *kb, const TruthClaim *claim,
                                       TruthFinding *out, int cap, int *n) {
     size_t cnt = 0;
     const TlFact **f = NULL;
-    char qa2[24] = "";
-    char cargs[4*24];   /* flat claim args for add_finding */
+    char qa2[64] = "";
+    char cargs[4*64];   /* flat claim args for add_finding */
     int i;
     int nf, j;
 
@@ -1526,7 +1526,7 @@ int audit_claim_contrary_facts(const TlKB *kb, const TruthClaim *claim,
     memset(cargs, 0, sizeof(cargs));
     nf = (claim->n_args < 4) ? claim->n_args : 4;
     for (j = 0; j < nf; j++)
-        snprintf(cargs + j*24, 24, "%s", claim->args[j]);
+        snprintf(cargs + j*64, 64, "%s", claim->args[j]);
 
     /* Claim's own value (arg2). */
     snprintf(qa2, sizeof(qa2), "%s", claim->args[1]);
@@ -1541,8 +1541,8 @@ int audit_claim_contrary_facts(const TlKB *kb, const TruthClaim *claim,
 
     for (i = 0; i < (int)cnt; i++) {
         const TlFact *ev;
-        char ev_a2[24] = "";
-        char c_rel[24] = "", c_args[4*24] = "", c_time[24] = "", c_src[24] = "";
+        char ev_a2[64] = "";
+        char c_rel[64] = "", c_args[4*64] = "", c_time[64] = "", c_src[64] = "";
         int c_nargs = 0, c_neg = 0;
         char loc[160];
 
@@ -1561,10 +1561,10 @@ int audit_claim_contrary_facts(const TlKB *kb, const TruthClaim *claim,
         {
             size_t nprov = 0;
             const TlFact **prov = tl_kb_match(kb, "Prov", NULL, 0, &nprov);
-            char pid[24] = "";
+            char pid[64] = "";
             int k;
             for (k = 0; prov && k < (int)nprov; k++) {
-                char rel[24], a1[24], a2[24];
+                char rel[64], a1[64], a2[64];
                 if (!prov[k] || prov[k]->n_args < 1) continue;
                 snprintf(pid, sizeof(pid), "%s", prov[k]->args[0]);
                 if (prov_is_neg(kb, pid)) continue;
@@ -1621,16 +1621,16 @@ int audit_value_exclusive(const TlKB *kb, const TruthClaim *claim,
     if (!decls) return 0;
 
     int found = 0;
-    char cargs[4*24];
+    char cargs[4*64];
     memset(cargs, 0, sizeof(cargs));
     int nf = (claim->n_args < 4) ? claim->n_args : 4;
     for (int j = 0; j < nf; j++)
-        snprintf(cargs + j*24, 24, "%s", claim->args[j]);
+        snprintf(cargs + j*64, 64, "%s", claim->args[j]);
 
     for (size_t di = 0; di < ndc && !found; di++) {
         const TlFact *d = decls[di];
         if (!d || d->n_args < 2 || !d->args[0] || !d->args[1]) continue;
-        char drel[24], dslot[24];
+        char drel[64], dslot[64];
         snprintf(drel, sizeof(drel), "%s", d->args[0]);
         snprintf(dslot, sizeof(dslot), "%s", d->args[1]);
         if (strcmp(drel, claim->relation) != 0) continue;
@@ -1705,10 +1705,10 @@ int audit_claim_falsehood(const TlKB *kb, const TruthClaim *claim,
                                  TruthFinding *out, int cap, int *n) {
     size_t cnt = 0;
     const TlFact **f = NULL;
-    char qa1[24], qa2[24];
-    char cargs[4*24];   /* flat claim args for add_finding */
+    char qa1[64], qa2[64];
+    char cargs[4*64];   /* flat claim args for add_finding */
     int i, n_src = 0, want_neg;
-    char srcs[8][24];
+    char srcs[8][64];
     int negated_witness = 0;
     char loc[160];
     int nf, j;
@@ -1720,7 +1720,7 @@ int audit_claim_falsehood(const TlKB *kb, const TruthClaim *claim,
     memset(cargs, 0, sizeof(cargs));
     nf = (claim->n_args < 4) ? claim->n_args : 4;
     for (j = 0; j < nf; j++)
-        snprintf(cargs + j*24, 24, "%s", claim->args[j]);
+        snprintf(cargs + j*64, 64, "%s", claim->args[j]);
 
     /* Contradiction-witness POLARITY: the evidence must assert the OPPOSITE
      * of what the claim asserts. A positive claim is contradicted by an
@@ -1768,9 +1768,9 @@ int audit_claim_falsehood(const TlKB *kb, const TruthClaim *claim,
         n_src = 0;
         for (i = 0; i < (int)cnt && n_src < 8; i++) {
             const TlFact *ev = f[i];
-            char ev_a2[24] = "";
-            char pid[24] = "";
-            char src[24] = "";
+            char ev_a2[64] = "";
+            char pid[64] = "";
+            char src[64] = "";
             size_t nprov = 0;
             const TlFact **prov;
             int k, found = 0;
@@ -1784,7 +1784,7 @@ int audit_claim_falsehood(const TlKB *kb, const TruthClaim *claim,
             /* Find the source stating this value. */
             prov = tl_kb_match(kb, "Prov", NULL, 0, &nprov);
             for (k = 0; prov && k < (int)nprov; k++) {
-                char rel[24], a1[24], a2[24], s[24];
+                char rel[64], a1[64], a2[64], s[64];
                 if (!prov[k] || prov[k]->n_args < 1) continue;
                 snprintf(pid, sizeof(pid), "%s", prov[k]->args[0]);
                 if (prov_is_neg(kb, pid)) continue;
@@ -1842,7 +1842,7 @@ int audit_claim_omitted_data(const TlKB *kb, const TruthClaim *claim,
     size_t cnt = 0;
     const TlFact **f = NULL;
     const char *pat2[2];
-    char cargs[4*24];
+    char cargs[4*64];
     char loc[256];
     int i, j, nf, bearing = 0;
 
@@ -1870,7 +1870,7 @@ int audit_claim_omitted_data(const TlKB *kb, const TruthClaim *claim,
     nf = (claim->n_args < 4) ? claim->n_args : 4;
     memset(cargs, 0, sizeof(cargs));
     for (j = 0; j < nf; j++)
-        snprintf(cargs + j*24, 24, "%s", claim->args[j]);
+        snprintf(cargs + j*64, 64, "%s", claim->args[j]);
 
     pat2[0] = claim->args[0];
     pat2[1] = (claim->n_args == 2) ? claim->args[1] : NULL;
@@ -2120,8 +2120,8 @@ int audit_ungrounded_assertion(const TlKB *kb, TruthFinding *out,
 
     prov = tl_kb_match(kb, "Prov", NULL, 0, &nprov);
     for (size_t i = 0; prov && i < nprov; i++) {
-        char pid[24], rel[24], arg[24], surf[24];
-        char c_rel[24] = "", c_args[4*24] = "", c_time[24] = "", c_src[24] = "";
+        char pid[64], rel[64], arg[64], surf[64];
+        char c_rel[64] = "", c_args[4*64] = "", c_time[64] = "", c_src[64] = "";
         char loc[176];
         int c_nargs = 0, c_neg = 0;
         if (!prov[i] || prov[i]->n_args < 1) continue;
@@ -2202,7 +2202,7 @@ static int audit_assumed_difference(const TlKB *kb, TruthFinding *out,
     size_t nms = 0;
     const TlFact **ms = NULL;
     int ni = 0;
-    char eid[64][24], surf[64][24];
+    char eid[64][64], surf[64][64];
     if (!kb || !n) return 0;
 
     /* Collect the KB's mention bookkeeping (MentionText declarations, no
@@ -2212,8 +2212,8 @@ static int audit_assumed_difference(const TlKB *kb, TruthFinding *out,
         if (!ms[i] || ms[i]->n_args < 2 || !ms[i]->args[0] ||
             !ms[i]->args[1]) continue;
         if (ni >= 64) break;
-        snprintf(eid[ni], 24, "%s", ms[i]->args[0]);
-        snprintf(surf[ni], 24, "%s", ms[i]->args[1]);
+        snprintf(eid[ni], sizeof(eid[0]), "%s", ms[i]->args[0]);
+        snprintf(surf[ni], sizeof(surf[0]), "%s", ms[i]->args[1]);
         ni++;
     }
     if (ms) { free(ms); ms = NULL; }
@@ -2233,14 +2233,14 @@ static int audit_assumed_difference(const TlKB *kb, TruthFinding *out,
                 continue;
             }
             char loc[256];
-            char args[4 * 24];
+            char args[4 * 64];
             snprintf(loc, sizeof(loc),
                      "%s ('%s') ~ %s ('%s'): mention-surface similarity %.2f "
                      ">= %.2f — the same thing minted as two different entities",
                      eid[i], surf[i], eid[j], surf[j], sim, ASSUME_DIFF_THRESH);
             memset(args, 0, sizeof(args));
-            snprintf(args, 24, "%s", eid[i]);
-            snprintf(args + 24, 24, "%s", eid[j]);
+            snprintf(args, 64, "%s", eid[i]);
+            snprintf(args + 64, 64, "%s", eid[j]);
             *n = add_finding(out, *n, cap, "Assumed Differences Not Different",
                              loc, sim, "MentionText", args, 2, "", "", 0);
             truth_scope_mark(PLP_DIFFERENCES_ARE_DIFFERENT, pd, 0);
@@ -2279,7 +2279,7 @@ static int audit_assumed_similarities(const TlKB *kb, TruthFinding *out,
 
     /* One row per relation that declares an arg0 required class. Built from
      * SlotClass(rel, Arg1, C) and its alias SchemaArg1(rel, C). */
-    struct { char rel[24]; char rclass[24]; } reqs[64];
+    struct { char rel[64]; char rclass[64]; } reqs[64];
     int nreq = 0;
     {
         size_t nd = 0;
@@ -2313,9 +2313,9 @@ static int audit_assumed_similarities(const TlKB *kb, TruthFinding *out,
 
         for (size_t i = 0; i < nf; i++) {
             const TlFact *fact = facts[i];
-            char eclass[24] = "";
+            char eclass[64] = "";
             char loc[256];
-            char args[4 * 24];
+            char args[4 * 64];
             char pd[56];
 
             if (!fact || fact->n_args < 2 || !fact->args[0]) continue;
@@ -2338,8 +2338,8 @@ static int audit_assumed_similarities(const TlKB *kb, TruthFinding *out,
                      "%s %s: subject %s has class '%s' but relation requires '%s' — class mismatch",
                      rel, fact->args[0], fact->args[0], eclass, rclass);
             memset(args, 0, sizeof(args));
-            snprintf(args, 24, "%s", fact->args[0]);
-            snprintf(args + 24, 24, "%s", rel);
+            snprintf(args, 64, "%s", fact->args[0]);
+            snprintf(args + 64, 64, "%s", rel);
             *n = add_finding(out, *n, cap, "Assumed \"Similarities\" Not Similar",
                              loc, 0.85f, rel, args, 2, "", "", 0);
             /* P5: the pair WAS judged and failed — the pluspoint is violated
@@ -2399,7 +2399,7 @@ static int audit_wrong_target(const TlKB *kb, TruthFinding *out,
      * about its directedness. */
     prov = tl_kb_match(kb, "Prov", NULL, 0, &nprov);
     for (size_t i = 0; prov && i < nprov; i++) {
-        char pid[24] = "", rel[24] = "", a1[24] = "", expect[40] = "";
+        char pid[64] = "", rel[64] = "", a1[64] = "", expect[40] = "";
         int covered = 0, matched = 0;
 
         if (!prov[i] || prov[i]->n_args < 1) continue;
@@ -2433,8 +2433,8 @@ static int audit_wrong_target(const TlKB *kb, TruthFinding *out,
 
         if (!matched) {
             char loc[160];
-            char c_rel[24] = "", c_args[4*24] = "", c_time[24] = "";
-            char c_src[24] = "";
+            char c_rel[64] = "", c_args[4*64] = "", c_time[64] = "";
+            char c_src[64] = "";
             int c_nargs = 0, c_neg = 0;
             claim_content_from_prov(kb, pid, c_rel, sizeof(c_rel),
                                     c_args, sizeof(c_args), &c_nargs,
@@ -2475,7 +2475,7 @@ static int audit_assumed_identities(const TlKB *kb, TruthFinding *out,
                                     int cap, int *n) {
     size_t nia = 0;
     const TlFact **ia = NULL;
-    char id_a[32][24], id_b[32][24];
+    char id_a[32][64], id_b[32][64];
     int ni = 0;
     int i;
     if (!kb || !n) return 0;
@@ -2487,8 +2487,8 @@ static int audit_assumed_identities(const TlKB *kb, TruthFinding *out,
         if (!ia[i] || ia[i]->n_args < 2 || !ia[i]->args[0] ||
             !ia[i]->args[1]) continue;
         if (ni >= 32) break;
-        snprintf(id_a[ni], 24, "%s", ia[i]->args[0]);
-        snprintf(id_b[ni], 24, "%s", ia[i]->args[1]);
+        snprintf(id_a[ni], sizeof(id_a[0]), "%s", ia[i]->args[0]);
+        snprintf(id_b[ni], sizeof(id_b[0]), "%s", ia[i]->args[1]);
         ni++;
     }
     if (ia) { free(ia); ia = NULL; }
@@ -2501,7 +2501,7 @@ static int audit_assumed_identities(const TlKB *kb, TruthFinding *out,
     for (i = 0; i < ni; i++) {
         size_t ca = 0, cb = 0;
         char loc[512];
-        char args[4 * 24];
+        char args[4 * 64];
         char pd[TRUTH_SCOPE_DATUM_CAP];   /* P5: the judged identity pair */
 
         for (size_t r = 0; r < kb->n_rels; r++) {
@@ -2561,8 +2561,8 @@ static int audit_assumed_identities(const TlKB *kb, TruthFinding *out,
                  "(%d vs %d arg0 occurrences) — the same entity minted twice",
                  id_a[i], id_b[i], (int)ca, (int)cb);
         memset(args, 0, sizeof(args));
-        snprintf(args, 24, "%s", id_a[i]);
-        snprintf(args + 24, 24, "%s", id_b[i]);
+        snprintf(args, 64, "%s", id_a[i]);
+        snprintf(args + 64, 64, "%s", id_b[i]);
         *n = add_finding(out, *n, cap, "Assumed \"Identities\" Not Identical",
                          loc, 0.9f, "SameAs", args, 2, "", "", 0);
         snprintf(pd, sizeof(pd), "%s~%s", id_a[i], id_b[i]);
@@ -2623,8 +2623,8 @@ static int audit_assumed_identities(const TlKB *kb, TruthFinding *out,
 #define IMP_LEVEL_MAJOR 2   /* Importance L1..L2 are "major" (L1 highest)     */
 
 typedef struct {
-    char rel[24], a1[24], a2[24];
-    char srcs[8][24];
+    char rel[64], a1[64], a2[64];
+    char srcs[8][64];
     int  cnt[8];
     int  ns;
     double cov;              /* Channel C coverage of this tuple (-1 = n/a) */
@@ -2641,9 +2641,9 @@ static ImpTuple *imp_find_or_add(ImpTuple *ts, int *nt, const char *rel,
     if (*nt >= IMP_TUP_CAP) return NULL;
     ImpTuple *t = &ts[(*nt)++];
     memset(t, 0, sizeof(*t));
-    snprintf(t->rel, 24, "%s", rel);
-    snprintf(t->a1, 24, "%s", a1);
-    if (a2[0]) snprintf(t->a2, 24, "%s", a2);
+    snprintf(t->rel, sizeof(t->rel), "%s", rel);
+    snprintf(t->a1, sizeof(t->a1), "%s", a1);
+    if (a2[0]) snprintf(t->a2, sizeof(t->a2), "%s", a2);
     t->cov = -1.0;
     return t;
 }
@@ -2653,7 +2653,7 @@ static void imp_count_src(ImpTuple *t, const char *src) {
     for (i = 0; i < t->ns; i++)
         if (strcmp(t->srcs[i], src) == 0) { t->cnt[i]++; return; }
     if (t->ns < 8) {
-        snprintf(t->srcs[t->ns], 24, "%s", src);
+        snprintf(t->srcs[t->ns], sizeof(t->srcs[0]), "%s", src);
         t->cnt[t->ns] = 1;
         t->ns++;
     }
@@ -2701,7 +2701,7 @@ static int imp_claim_content(const TlKB *kb, const ImpTuple *t,
     int found = 0;
     const TlFact **pp = tl_kb_match(kb, "Prov", NULL, 0, &npp);
     for (size_t k = 0; pp && k < npp; k++) {
-        char pid[24], rrel[24], a1[24], a2[24];
+        char pid[64], rrel[64], a1[64], a2[64];
         if (!pp[k] || pp[k]->n_args < 1) continue;
         snprintf(pid, sizeof(pid), "%s", pp[k]->args[0]);
         if (!prov_val(kb, "ProvRel", pid, rrel, sizeof(rrel))) continue;
@@ -2770,7 +2770,7 @@ static int audit_altered_importance(const TlKB *kb, TruthFinding *out,
      * without a source are conventions/declarations (not report data)
      * and cannot distinguish repetition from corroboration: excluded. */
     for (size_t k = 0; prov && k < nprov; k++) {
-        char pid[24], rel[24], src[24], a1[24], a2[24];
+        char pid[64], rel[64], src[64], a1[64], a2[64];
         if (!prov[k] || prov[k]->n_args < 1) continue;
         snprintf(pid, sizeof(pid), "%s", prov[k]->args[0]);
         if (prov_is_neg(kb, pid)) continue;
@@ -2849,7 +2849,7 @@ static int audit_altered_importance(const TlKB *kb, TruthFinding *out,
         }
         {
             char loc[192];
-            char c_rel[24] = "", c_args[4*24] = "", c_time[24] = "", c_src[24] = "";
+            char c_rel[64] = "", c_args[4*64] = "", c_time[64] = "", c_src[64] = "";
             int c_nargs = 0, c_neg = 0;
             if (!imp_claim_content(kb, &ts[i], c_rel, sizeof(c_rel),
                                    c_args, sizeof(c_args), &c_nargs,
@@ -2914,7 +2914,7 @@ static int audit_altered_importance(const TlKB *kb, TruthFinding *out,
                 if (!declared_major && two_covered < 2) continue;
                 {
                     char loc[192];
-                    char c_rel[24] = "", c_args[4*24] = "", c_time[24] = "", c_src[24] = "";
+                    char c_rel[64] = "", c_args[4*64] = "", c_time[64] = "", c_src[64] = "";
                     int c_nargs = 0, c_neg = 0;
                     if (!imp_claim_content(kb, &ts[i], c_rel, sizeof(c_rel),
                                            c_args, sizeof(c_args), &c_nargs,
@@ -2937,7 +2937,7 @@ static int audit_altered_importance(const TlKB *kb, TruthFinding *out,
 
     /* ---- Path M — monotone flattening ---- */
     {
-        char mrel[2][24], mlv[2][32];
+        char mrel[2][64], mlv[2][32];
         int  mn = 0, mT[2];
         for (i = 0; i < nt && mn < 2; i++) {
             char lv[32];
@@ -2947,7 +2947,7 @@ static int audit_altered_importance(const TlKB *kb, TruthFinding *out,
             for (j = 0; j < mn; j++)
                 if (strcmp(mrel[j], ts[i].rel) == 0) { seen = 1; break; }
             if (seen) continue;
-            snprintf(mrel[mn], 24, "%s", ts[i].rel);
+            snprintf(mrel[mn], sizeof(mrel[0]), "%s", ts[i].rel);
             snprintf(mlv[mn], 32, "%s", lv);
             mT[mn] = imp_relation_median(ts, nt, ts[i].rel);
             mn++;
@@ -3017,10 +3017,10 @@ int audit_provenance_chain(const TlKB *kb, TruthFinding *out,
     if (!tl.ok) { free(prov); return 1; } /* cyclic timeline: decline */
 
     for (i = 0; i < (int)nprov; i++) {
-        char pid[24] = "", rel[24] = "", source[24] = "";
-        char t_fact[24] = "", t_source[24] = "";
+        char pid[64] = "", rel[64] = "", source[64] = "";
+        char t_fact[64] = "", t_source[64] = "";
         char loc[256];
-        char c_rel[24] = "", c_args[4 * 24] = "", c_time[24] = "", c_src[24] = "";
+        char c_rel[64] = "", c_args[4 * 64] = "", c_time[64] = "", c_src[64] = "";
         int c_nargs = 0, c_neg = 0;
         int has_fact_time = 0, has_source_time = 0;
 
@@ -3090,9 +3090,9 @@ int audit_fact_time(const TlKB *kb, TruthFinding *out,
     if (!tl.ok) { free(prov); return 1; }
 
     for (i = 0; i < (int)nprov; i++) {
-        char pid[24] = "", rel[24] = "", t_fact[24] = "";
+        char pid[64] = "", rel[64] = "", t_fact[64] = "";
         char loc[256];
-        char c_rel[24] = "", c_args[4 * 24] = "", c_time[24] = "", c_src[24] = "";
+        char c_rel[64] = "", c_args[4 * 64] = "", c_time[64] = "", c_src[64] = "";
         int c_nargs = 0, c_neg = 0;
         long ord;
 
@@ -3144,10 +3144,10 @@ int audit_nested_provenance(const TlKB *kb, TruthFinding *out,
     if (!tl.ok) { free(prov); return 1; }
 
     for (i = 0; i < (int)nprov; i++) {
-        char pid[24] = "", rel[24] = "", source[24] = "";
-        char t_fact[24] = "", t_source[24] = "";
+        char pid[64] = "", rel[64] = "", source[64] = "";
+        char t_fact[64] = "", t_source[64] = "";
         char loc[256];
-        char c_rel[24] = "", c_args[4 * 24] = "", c_time[24] = "", c_src[24] = "";
+        char c_rel[64] = "", c_args[4 * 64] = "", c_time[64] = "", c_src[64] = "";
         int c_nargs = 0, c_neg = 0;
         long ord_fact, ord_source;
         int has_fact_time, has_source, has_source_time;
@@ -3302,7 +3302,7 @@ static void tuple_prov_attestation(const TlKB *kb, const TruthClaim *claim,
     *n_flagged = 0;
     prov = tl_kb_match(kb, "Prov", NULL, 0, &nprov);
     for (size_t i = 0; prov && i < nprov; i++) {
-        char pid[24], rrel[24], ra1[24], ra2[24];
+        char pid[64], rrel[64], ra1[64], ra2[64];
         if (!prov[i] || prov[i]->n_args < 1) continue;
         snprintf(pid, sizeof(pid), "%s", prov[i]->args[0]);
         if (prov_is_neg(kb, pid)) continue;  /* negated rows: exempt */
@@ -3364,7 +3364,15 @@ int truth_engine_derive_verdict(const TlKB *kb, const TruthClaim *claim,
  * (design §4.7). Pass 1 lets the claim-side findings DECIDE — the
  * high-resolution classification is the basis; pass 2 records that the
  * detectors declined and which evidence geometry carried the verdict.
- * See the API contract for the full basis-code table. */
+ * See the API contract for the full basis-code table.
+ *
+ * PASS 1 (confidence-weighted): among ALL claim-side findings matching ANY
+ * rule, pick the one with the highest confidence. Rule precedence
+ * (Falsehood > Contrary Facts > Omitted Data) is the tiebreaker only.
+ * This replaces the previous first-match-by-rule-order behavior which
+ * ignored finding.confidence and let a low-confidence Falsehood (0.8) beat
+ * a high-confidence Omitted Data (1.0).
+ */
 int truth_engine_derive_verdict_ex(const TlKB *kb, const TruthClaim *claim,
                                    const char *structural_verdict,
                                    const char *structural_reason,
@@ -3377,32 +3385,41 @@ int truth_engine_derive_verdict_ex(const TlKB *kb, const TruthClaim *claim,
     memset(out, 0, sizeof(*out));
     snprintf(out->verdict, sizeof(out->verdict), "%s", structural_verdict);
 
-    /* Pass 1 — a claim-side finding decides. Falsehood (attributed
-     * contradiction) first, then Contrary Facts (unresolved coexistence) —
-     * both REFUTES — then Omitted Data (nothing decides -> UNKNOWN). */
+    /* Pass 1 — a claim-side finding decides. Confidence-weighted selection:
+     * iterate all findings matching any rule; highest confidence wins.
+     * Rule precedence (Falsehood > Contrary Facts > Omitted Data) breaks ties.
+     */
+    typedef struct { const char *op; const char *basis; const char *verdict; } Rule;
+    static const Rule rules[] = {
+        { "Falsehood",      "claim_falsehood",      "REFUTES" },
+        { "Contrary Facts", "claim_contrary_facts", "REFUTES" },
+        { "Omitted Data",   "no_record_decides",    "UNKNOWN" },
+    };
+    int best_rule = -1, best_finding = -1;
+    float best_conf = -1.0f;
+
     if (findings && n_findings > 0) {
-        static const struct {
-            const char *op;
-            const char *basis;
-            const char *verdict;
-        } rules[] = {
-            { "Falsehood",      "claim_falsehood",      "REFUTES" },
-            { "Contrary Facts", "claim_contrary_facts", "REFUTES" },
-            { "Omitted Data",   "no_record_decides",    "UNKNOWN" },
-        };
         for (size_t r = 0; r < sizeof(rules) / sizeof(rules[0]); r++) {
             for (i = 0; i < n_findings; i++) {
                 if (strcmp(findings[i].source, "the claim") != 0) continue;
                 if (strcmp(findings[i].outpoint, rules[r].op) != 0) continue;
-                snprintf(out->verdict, sizeof(out->verdict), "%s",
-                         rules[r].verdict);
-                snprintf(out->basis, sizeof(out->basis), "%s", rules[r].basis);
-                snprintf(out->detail, sizeof(out->detail), "%.170s",
-                         findings[i].location);
-                out->findings_judged = 1;
-                goto done;
+                if (findings[i].confidence > best_conf) {
+                    best_conf = findings[i].confidence;
+                    best_rule = (int)r;
+                    best_finding = i;
+                }
             }
         }
+    }
+
+    if (best_rule >= 0) {
+        const Rule *sel = &rules[best_rule];
+        snprintf(out->verdict, sizeof(out->verdict), "%s", sel->verdict);
+        snprintf(out->basis, sizeof(out->basis), "%s", sel->basis);
+        snprintf(out->detail, sizeof(out->detail), "%.170s",
+                 findings[best_finding].location);
+        out->findings_judged = 1;
+        goto done;
     }
 
     /* Pass 2 — the claim-side detectors declined: the verdict rests on the

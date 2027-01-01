@@ -29,7 +29,7 @@ claim_id,gold,verdict,correct,n_findings,findings,fallback,sim,tlq,matched_rel,d
 39342,REFUTES,UNKNOWN,0,1,"Omitted Data",0,0.0000,0.0000,-,0,MEDIUM,no_record_decides
 92154,REFUTES,UNKNOWN,0,1,"Omitted Data",0,0.0000,0.0000,-,0,MEDIUM,no_record_decides
 220296,REFUTES,REFUTES,1,1,"Falsehood",0,0.0000,0.0000,-,0,HIGH,claim_falsehood
-126963,REFUTES,REFUTES,1,1,"Falsehood",0,0.0000,0.0000,-,0,HIGH,claim_falsehood
+126963,REFUTES,REFUTES,1,2,"Assumed Differences Not Different; Falsehood",0,0.0000,0.0000,-,0,HIGH,claim_falsehood
 183593,REFUTES,UNKNOWN,0,1,"Omitted Data",0,0.1176,0.1737,ProducedBy,0,MEDIUM,no_record_decides
 212317,REFUTES,SUPPORTS,0,1,"Omitted Data",1,0.4706,1.0000,AreFormerActresses,0,LOW,semantic_fallback
 181880,REFUTES,UNKNOWN,0,1,"Omitted Data",0,0.0000,0.0000,-,0,MEDIUM,no_record_decides

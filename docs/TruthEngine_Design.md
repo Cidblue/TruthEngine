@@ -536,6 +536,29 @@ The E2 semantic fallback runs AFTER the derivation and records its own basis
 (`semantic_fallback`) — it can only fire on a derived UNKNOWN, and only for
 positive claims (unchanged gating).
 
+**Confidence-weighted Pass 1 — rule precedence (Target 7, 2026-12-31).**
+Pass 1 checks every claim-side finding (`source == "the claim"`) that matches
+any rule and lets the HIGHEST `confidence` decide. Rule precedence
+Falsehood (`claim_falsehood`) > Contrary Facts (`claim_contrary_facts`) >
+Omitted Data (`no_record_decides`) breaks exact ties only. Claim-side finding
+confidences: Falsehood 0.9, Contrary Facts 0.9, Omitted Data 1.0. The earlier
+first-match-by-rule-order behavior ignored `finding.confidence`, so a 0.9
+Falsehood beat a 1.0 Omitted Data.
+
+**Entity-name buffers (Target 7).** `TruthFinding` / `TruthClaim` fields `id`,
+`args[4]`, `time`, `source` hold 64 chars; Layer 2 locals that hold entity
+names, relation names, provenance ids, times and sources also hold 64 chars.
+The claim participant copies claim args in full and prints a WARN when an arg
+exceeds 63 chars (no silent truncation).
+
+**Receipts (2026-12-31).** Engine tests 340/340; bench all 9 injection types
+hit; sem_synonymy 0 failures. FEVER 23/60 unchanged, per-claim verdicts
+identical. One new finding: claim 126963 now carries "Assumed Differences Not
+Different" (E01 `rich_manhattan_socialite_who_falls_on_hard_times` vs E02
+`rich_bostonian_socialite_who_falls_on_hard_times`) — the surfaces were
+previously cut at 23 chars and fell below the 0.85 similarity boundary.
+Verdict unchanged (REFUTES via `claim_falsehood`).
+
 **Per-claim trace.** The results CSV gains a `basis` column (append-only
 schema change); the summary reports (a) how many verdicts were decided by the
 findings layer vs by evidence geometry with the detectors declining, and (b)

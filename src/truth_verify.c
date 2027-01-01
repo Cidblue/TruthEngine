@@ -531,7 +531,7 @@ typedef struct {
     int64_t    mtime;   /* file modification time (for cache invalidation) */
     TlProgram  prog;    /* owned parse result (valid iff ok) */
     ConstSet   ids;     /* owned: identity tokens this file defines */
-    char       ns[24];  /* declared Namespace(ns); "" when none */
+    char       ns[64];  /* declared Namespace(ns); "" when none */
     int        ns_rc;   /* prog_namespace(): 1 declared / 0 none / -1 malformed */
     int        ok;      /* 1 = read + parsed; 0 = unreadable or parse error */
 } KbFile;
@@ -1092,9 +1092,9 @@ refuse:
 #define MENTION_MAX 4096
 static int kb_vocab_align(KbCache *cache) {
     if (dbg) fprintf(dbg, "vocab-align: cache->n=%d\n", cache->n);
-    static char ment_ent[MENTION_MAX][24];
+    static char ment_ent[MENTION_MAX][64];
     static char ment_surf[MENTION_MAX][64];
-    static char fact_ent[MENTION_MAX][24];
+    static char fact_ent[MENTION_MAX][64];
     int n_ment = 0, n_fact_ent = 0;
 
     for (int k = 0; k < cache->n; k++) {
@@ -1108,7 +1108,7 @@ static int kb_vocab_align(KbCache *cache) {
             /* Collect MentionText(entity, surface) pairs. */
             if (strcmp(st->name, "MentionText") == 0 && st->n_args >= 2) {
                 if (n_ment < MENTION_MAX) {
-                    snprintf(ment_ent[n_ment], sizeof(ment_ent[0]), "%.23s", st->args[0].name);
+                    snprintf(ment_ent[n_ment], sizeof(ment_ent[0]), "%.63s", st->args[0].name);
                     snprintf(ment_surf[n_ment], sizeof(ment_surf[0]), "%.63s", st->args[1].name);
                     n_ment++;
                 }
@@ -1123,7 +1123,7 @@ static int kb_vocab_align(KbCache *cache) {
                     for (int i = 0; i < n_fact_ent; i++)
                         if (strcmp(fact_ent[i], st->args[a].name) == 0) { found = 1; break; }
                     if (!found && n_fact_ent < MENTION_MAX) {
-                        snprintf(fact_ent[n_fact_ent], sizeof(fact_ent[0]), "%.23s", st->args[a].name);
+                        snprintf(fact_ent[n_fact_ent], sizeof(fact_ent[0]), "%.63s", st->args[a].name);
                         n_fact_ent++;
                     }
                 }
@@ -1138,7 +1138,7 @@ static int kb_vocab_align(KbCache *cache) {
                     for (int i = 0; i < n_fact_ent; i++)
                         if (strcmp(fact_ent[i], nm) == 0) { found = 1; break; }
                     if (!found && n_fact_ent < MENTION_MAX) {
-                        snprintf(fact_ent[n_fact_ent], sizeof(fact_ent[0]), "%.23s", nm);
+                        snprintf(fact_ent[n_fact_ent], sizeof(fact_ent[0]), "%.63s", nm);
                         n_fact_ent++;
                     }
                 }
@@ -1150,7 +1150,7 @@ static int kb_vocab_align(KbCache *cache) {
                         for (int i = 0; i < n_fact_ent; i++)
                             if (strcmp(fact_ent[i], nm) == 0) { found = 1; break; }
                         if (!found && n_fact_ent < MENTION_MAX) {
-                            snprintf(fact_ent[n_fact_ent], sizeof(fact_ent[0]), "%.23s", nm);
+                            snprintf(fact_ent[n_fact_ent], sizeof(fact_ent[0]), "%.63s", nm);
                             n_fact_ent++;
                         }
                     }
@@ -1289,13 +1289,13 @@ static int relation_eq(const TlKB *kb, const char *r1, const char *r2) {
     if (!kb || !r1 || !r2) return 0;
     if (strcmp(r1, r2) == 0) return 1;
     enum { EQCAP = 64 };
-    char queue[EQCAP][24], seen[EQCAP][24];
+    char queue[EQCAP][64], seen[EQCAP][64];
     int qh = 0, qt = 0, ns = 0;
     size_t ne = 0;
     const TlFact **edges = tl_kb_match(kb, "RelationEq", NULL, 0, &ne);
     if (!edges) return 0;
-    snprintf(queue[qt++], 24, "%s", r1);
-    snprintf(seen[ns++], 24, "%s", r1);
+    snprintf(queue[qt++], sizeof(queue[0]), "%s", r1);
+    snprintf(seen[ns++], sizeof(seen[0]), "%s", r1);
     while (qh < qt) {
         const char *cur = queue[qh++];
         for (size_t i = 0; i < ne; i++) {
@@ -1310,8 +1310,8 @@ static int relation_eq(const TlKB *kb, const char *r1, const char *r2) {
                 if (already) continue;
                 if (strcmp(nb, r2) == 0) { free(edges); return 1; }
                 if (qt < EQCAP) {
-                    snprintf(queue[qt++], 24, "%s", nb);
-                    snprintf(seen[ns++], 24, "%s", nb);
+                    snprintf(queue[qt++], sizeof(queue[0]), "%s", nb);
+                    snprintf(seen[ns++], sizeof(seen[0]), "%s", nb);
                 }
             } else if (strcmp(e->args[1], cur) == 0) {
                 const char *nb = e->args[0];
@@ -1321,8 +1321,8 @@ static int relation_eq(const TlKB *kb, const char *r1, const char *r2) {
                 if (already) continue;
                 if (strcmp(nb, r2) == 0) { free(edges); return 1; }
                 if (qt < EQCAP) {
-                    snprintf(queue[qt++], 24, "%s", nb);
-                    snprintf(seen[ns++], 24, "%s", nb);
+                    snprintf(queue[qt++], sizeof(queue[0]), "%s", nb);
+                    snprintf(seen[ns++], sizeof(seen[0]), "%s", nb);
                 }
             }
         }
@@ -1926,9 +1926,19 @@ int main(int argc, char **argv) {
                             id, rel, (int)sizeof(claim.relation) - 1);
                 }
                 snprintf(claim.relation, sizeof(claim.relation), "%s", rel);
-                snprintf(claim.args[0], sizeof(claim.args[0]), "%.23s", arg1);
+                if (strlen(arg1) >= sizeof(claim.args[0])) {
+                    fprintf(stderr, "WARN: claim %s: arg1 '%s' exceeds %d "
+                            "chars; truncated in the claim participant\n",
+                            id, arg1, (int)sizeof(claim.args[0]) - 1);
+                }
+                snprintf(claim.args[0], sizeof(claim.args[0]), "%s", arg1);
                 if (strcmp(arg2, "-") != 0 && arg2[0]) {
-                    snprintf(claim.args[1], sizeof(claim.args[1]), "%.23s", arg2);
+                    if (strlen(arg2) >= sizeof(claim.args[1])) {
+                        fprintf(stderr, "WARN: claim %s: arg2 '%s' exceeds %d "
+                                "chars; truncated in the claim participant\n",
+                                id, arg2, (int)sizeof(claim.args[1]) - 1);
+                    }
+                    snprintf(claim.args[1], sizeof(claim.args[1]), "%s", arg2);
                     claim.n_args = 2;
                 } else {
                     claim.n_args = 1;
@@ -2182,7 +2192,7 @@ int main(int argc, char **argv) {
                 size_t npr = 0;
                 const TlFact **pr = tl_kb_match(&kb, "Prov", NULL, 0, &npr);
                 for (size_t i = 0; pr && i < npr; i++) {
-                    char pid[24], s[16], tv[24];
+                    char pid[64], s[16], tv[64];
                     int r = -1, dup = 0, k;
                     if (!pr[i] || pr[i]->n_args < 1) continue;
                     snprintf(pid, sizeof(pid), "%s", pr[i]->args[0]);
@@ -2212,7 +2222,7 @@ int main(int argc, char **argv) {
 
                 for (int i = 0; i < n_find && i < MAX_FINDINGS; i++) {
                     const char *loc = findings[i].location;
-                    char pid[24] = "", s[16];
+                    char pid[64] = "", s[16];
                     int j = 1, k, r = -1;
                     size_t tl;
                     if (loc[0] != 'P') continue;
@@ -2519,7 +2529,7 @@ int main(int argc, char **argv) {
             }
 
             /* RelReq emission: per-relation flag rate → L1..L5. */
-            typedef struct { char rel[24]; int n_assert, n_flag; } RelStat;
+            typedef struct { char rel[64]; int n_assert, n_flag; } RelStat;
             RelStat rstats[256]; int n_rstats = 0;
             for (int i = 0; i < n_tracks; i++) {
                 const char *rel = NULL;
@@ -2527,8 +2537,8 @@ int main(int argc, char **argv) {
                 if (types && types[0]) {
                     while (*types == ';' || *types == ' ') types++;
                     if (*types) {
-                        char relbuf[24] = {0}; int n = 0;
-                        while (*types && *types != ';' && n < 23) relbuf[n++] = *types++;
+                        char relbuf[64] = {0}; int n = 0;
+                        while (*types && *types != ';' && n < 63) relbuf[n++] = *types++;
                         relbuf[n] = '\0'; rel = relbuf;
                     }
                 }

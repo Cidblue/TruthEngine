@@ -27,20 +27,20 @@ typedef struct {
     char location[160];
     float confidence;
     char relation[48];
-    char args[4][24];
+    char args[4][64];
     int  n_args;
-    char time[24];
-    char source[24];
+    char time[64];
+    char source[64];
     int  negated;
 } TruthFinding;
 
 typedef struct {
-    char id[24];
+    char id[64];
     char relation[48];
-    char args[4][24];
+    char args[4][64];
     int  n_args;
-    char time[24];
-    char source[24];
+    char time[64];
+    char source[64];
     int  negated;
     int  functional;
 } TruthClaim;
@@ -161,8 +161,8 @@ typedef struct {
 float mention_sim_dice(const char *a, const char *b);
 
 typedef struct {
-    char surface[24];   /* the claim's argument surface text */
-    char entity_id[24]; /* matched KB entity id (from MentionText arg0) */
+    char surface[64];   /* the claim's argument surface text */
+    char entity_id[64]; /* matched KB entity id (from MentionText arg0) */
     float sim;          /* mention_sim_dice(score) between surface and MentionText arg1 */
 } TruthEntityMatch;
 

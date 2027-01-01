@@ -1,5 +1,5 @@
 TruthEngine claim verification (Target D)
-manifest: evals\\truth\\fever\\manifest.tsv
+manifest: evals/truth/fever/manifest.tsv
 
 claims: 60  correct: 23  accuracy: 0.3833
 
@@ -13,6 +13,7 @@ Outpoint findings across claim KBs:
   Provenance Chain             findings=16 claims_with=6
   Added Inapplicable Data      findings=3 claims_with=3
   Falsehood                    findings=2 claims_with=2
+  Assumed Differences Not Different findings=1 claims_with=1
 
 Findings -> verdict derivation (design doc 4.7):
   verdicts decided by the findings layer: 60 of 60
@@ -89,15 +90,15 @@ Calibrated confidence (Skill 12):
     LOW    SUPPORTS=0 REFUTES=1 NOT ENOUGH INFO=0
 
 Pluspoints (P5 dual-of-decline):
-  judged marks: 580 over 60 claim(s)  satisfied: 515  violated: 65  mean per-claim density: 0.6932  (dropped: 0)
-  pluspoints present: 6 of 14   (judged >= 1 datum, 0 violations, corpus-level)
+  judged marks: 580 over 60 claim(s)  satisfied: 514  violated: 66  mean per-claim density: 0.6919  (dropped: 0)
+  pluspoints present: 5 of 14   (judged >= 1 datum, 0 violations, corpus-level)
   n  pluspoint                         judged   sat   vio  present
    1 Related Facts Known                  53    53     0  yes
    2 Adequate Data                        60     3    57  no
    4 Time Noted                           32    32     0  yes
    5 Data Proven Factual                  59    54     5  no
    8 Similarities Are Similar             51    51     0  yes
-   9 Differences Are Different           160   160     0  yes
+   9 Differences Are Different           160   159     1  no
   11 Correct Source                       60    60     0  yes
   13 Applicable Data                      57    54     3  no
   14 Data in Same Classification          48    48     0  yes
@@ -108,6 +109,6 @@ Pluspoints (P5 dual-of-decline):
     - Correct Target
     - Expected Time Period
   pluspoint density by confidence tier (calibration context; the tiers above are UNCHANGED by P5):
-    HIGH   claims=3  mean density=0.9521
+    HIGH   claims=3  mean density=0.9265
     MEDIUM claims=56  mean density=0.6750
     LOW    claims=1  mean density=0.9375
