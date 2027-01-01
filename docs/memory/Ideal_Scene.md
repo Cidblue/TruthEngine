@@ -2,7 +2,7 @@
 
 **Date:** 2026-11-30
 **Created:** 2026-11-30 (derived from TruthEngine_Meta_Evaluation.md IDEAL SCENE section)
-**Revised:** 2026-12-06
+**Revised:** 2027-01-01
 **Status:** Living document — updated as the project evolves per Data Series Skill 3
 
 ---
@@ -41,6 +41,8 @@ The TruthEngine project should be a self-auditing structural truth auditor that:
 
 12. **Keeps the project root free of stray artifacts** — build logs, test outputs, debug scripts, and one-off migrations live in `archive/build-artifacts/` or are deleted; no duplicated directory taxonomies at root.
 
+13. **Represents every claim as a predicate-calculus atom built from single words** — follows the interpretation triple `I = <D, phi, pi>`: `D` is the domain of entities (individuals); `phi` maps each name word in the claim to an entity in `D` (non-injective, so synonyms and co-reference map to one entity) and fixes the single-word predicate symbol and arity of each predicate word; `pi` is the predicate mapping — for every `n`-ary predicate symbol `P`, `pi(P)` is a relation on `D^n` (equivalently a truth function `D^n -> {true, false}`). Arity must match: an `n`-ary predicate is evaluated on `n`-tuples of entities. A 0-ary predicate is a proposition. `pi` evaluates on entities (after `phi`), not on the constant symbols or word strings. `pi` is the actual relational truth in the world (or the output of a perceptual system); our KB records only part of `pi`, so an absent tuple gives UNKNOWN, not false. Each claim atom is `P(t1, ..., tn)`. `P` is one verb or property word. Every other word is one constant, one argument in a named slot, or a separate modifier condition (an extra predicate): a modifier word such as `noisy` is its own unary predicate (`Noisy(x)`), and a two-word relation such as `left_of` becomes one single-word binary predicate (`Left(x, y)`) with the second argument in a named slot. The words `is`, `are`, `was` are copula and tense, not relation names: a copula adds no predicate, and the content word gives the predicate; tense fills a named `time` slot on a time-varying predicate (time points are entities in `D`), compared with the KB record time (`ProvTime`); a temporal word such as `former` is a time condition; missing time gives a named decline and UNKNOWN, not false. No fused compound identifiers (for example `IsActress`, `CompetesInConference`). Word sense is resolved in context at ingestion. A claim's modifiers stay in the claim structure, separate from the KB.
+
 ---
 
 ## Statistic for the Ideal Scene
@@ -49,12 +51,14 @@ Primary: "Outpoint cases captured in docs/memory/outpoint_exemplars.md per sessi
 
 Secondary: "Contradictory stat counts across project documents" — should be 0; every shared metric (engine test count, skill count, accuracy) has a single authoritative source verified against actual binary output.
 
+Claim-word statistic (new 2027-01-01, measures point 13): count of fused relation keys (CamelCase, more than one word) and multi-word modifier strings in `evals/truth/fever/manifest.tsv` — should trend to 0. Baseline on 2027-01-01: 24 fused relation keys of 52 distinct keys; 5 multi-word modifier strings (`at school`, `in month`, `with altering`, `on television show in`, `on for`).
+
 ---
 
 ## How This Document Is Used
 
 - **Before each self-evaluation:** Review this Ideal Scene to establish what "should be there" before analyzing the current situation.
-- **During evaluation:** Compare the current state against each of the 12 points above; any gap is an outpoint.
+- **During evaluation:** Compare the current state against each of the 13 points above; any gap is an outpoint.
 - **After evaluation:** If the project's understanding of what should be there has changed, update this document and record the revision date above.
 - **Progress tracking:** The outpoint case count in docs/memory/outpoint_exemplars.md should trend toward 0 new cases per session as the project approaches the Ideal Scene.
 
@@ -69,6 +73,9 @@ Secondary: "Contradictory stat counts across project documents" — should be 0;
 | 2026-12-05 | Points 7 and 8 attained | Time metadata headers added to all 24 src/*.c, include/*.h, tools/*.py files; convention declarations (SourceRank, RelReq, Target, ExpectedWindow) present in all 10 .tl corpora; SameAs vacuously satisfied |
 | 2026-12-06 | Points 6, 10 attained; point 8 advanced | Full data evaluation (Loop C) reconciled FEVER stat to 58/60 (matches binary receipt) and HalluMix stat to 11/12 (matches binary receipt) — point 6 now attained; Four Final Targets (DS 31) applied as Target 4 of the Ideal Scene Advancement program — point 10 now attained; FEVER convention declarations emitted (Wrong Target #9 fires; pluspoint coverage 3/14 → 4/14) — point 8 advanced (FEVER done; HalluMix pending) |
 | 2026-12-11 | Point 8 advanced — HalluMix convention declarations added (SourceRank, RelReq, Target to all 12 KB files; Wrong Target #9 fires; Correct Source pluspoint present; pluspoint coverage 2/14 vs 1/14); pipeline patched (truth_hallumix.py, truth_fever.py support --declarations for future extractions); SameAs and ExpectedWindow evaluated honestly |
+| 2027-01-01 | Point 13 added — word-level predicate-calculus claim structure (single-word predicates, constants, named slots, separate modifier conditions, interpretation triple `<D, phi, pi>`); added the claim-word statistic. User directive 2027-01-01 after Target 13 left 24 fused relation keys and 5 multi-word modifiers in the FEVER manifest |
+| 2027-01-01 | Point 13 corrected per user review against the predicate-calculus lecture — `pi` is the predicate mapping from each n-ary predicate symbol to a relation on `D^n` (arity must match; evaluated on entities, not symbols; world truth or perceptual output); `phi` also fixes the predicate symbol and arity; examples added (`noisy` as its own predicate; `left_of` → `Left(x, y)`) |
+| 2027-01-01 | Point 13 extended — copula adds no predicate (content word gives the predicate); tense fills a named `time` slot on time-varying predicates; temporal words such as `former` are time conditions; missing time gives a named decline and UNKNOWN (OC-ORG-43) |
 
 ---
 

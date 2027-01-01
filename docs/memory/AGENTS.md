@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-05  
 **Created:** 2026-12-05  
-**Revised:** 2026-12-05  
+**Revised:** 2027-01-01  
 
 ## Purpose
 
@@ -14,7 +14,9 @@ This directory is the TruthEngine project's **memory manager**. It holds the liv
 |------|---------|--------------|
 | `CURRENT_STATUS.md` | Single source of truth — what's complete, what's open, whether a new program can be started | **Every session start** |
 | `outpoint_exemplars.md` | Append-only corpus of outpoint cases found in the project's own work (Skill 20) | When capturing or reviewing outpoints |
-| `Ideal_Scene.md` | 12-point north star for the project as a self-auditing truth auditor | Before self-evaluations; when checking progress toward Ideal Scene |
+| `Ideal_Scene.md` | 13-point north star for the project as a self-auditing truth auditor | Before self-evaluations; when checking progress toward Ideal Scene |
+| `program_predicate_calculus_claims_20270101.md` | APPROVED 8-target program: word-level predicate-calculus claim atoms (Ideal Scene point 13); holds the predicate-calculus/lexicon reference for a new session | When working on claim representation, lexicon, or extraction schema |
+| `eval_full_data_evaluation_20270101.md` | Loop C evaluation that produced the proposed program (13-point Ideal Scene) | Reference for the point-13 departure and OC-ORG-38–43 |
 | `TruthEngine_Meta_Evaluation.md` | Historical record of the 2026-11-30 Data Series self-evaluation (Situation, Data, Stats, Why, Ideal Scene, Handling) | Reference for how the meta-evaluation was conducted |
 
 ## How This Directory Is Used
@@ -42,3 +44,7 @@ Directories that do **not** need AGENTS.md:
 | Date | Change |
 |------|--------|
 | 2026-12-05 | Created — orients new sessions to the project memory directory; establishes AGENTS.md placement convention |
+| 2027-01-01 | Ideal Scene updated to 13 points (point 13: word-level predicate-calculus claim structure); added the 2027-01-01 full evaluation and proposed word-level claim program to the file table |
+| 2027-01-01 | Point 13 corrected per predicate-calculus lecture (`pi` as relation on `D^n`); file-table row now cites OC-ORG-38–42 |
+| 2027-01-01 | Point 13 extended with the copula/tense rule (time slot, `ProvTime` join); file-table row now cites OC-ORG-38–43 |
+| 2027-01-01 | Program approved 2027-01-01; file-table row notes the predicate-calculus/lexicon reference and APPROVED status |

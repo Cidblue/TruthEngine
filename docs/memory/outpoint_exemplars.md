@@ -2,7 +2,7 @@
 
 **Date:** 2026-11-30
 **Created:** 2026-11-30
-**Revised:** 2026-11-30
+**Revised:** 2027-01-01
 
 
 _Corpus: docs/memory/outpoint_exemplars.md — append-only. Sufficiency bar: re-derivable wrongness. Source: Data Series evaluation of the TruthEngine project itself (meta-evaluation, 2026-11-30)._
@@ -837,5 +837,137 @@ This allows:
 
 ---
 
-**End of corpus — 47 outpoint cases captured (OC-ME-001 through OC-ME-013, OC-ORG-01 through OC-ORG-37). All cases are re-derivable: each cites a specific quoted claim, specific evidence of absence, and a specific correction path.**
+## OC-ORG-38 — Relation schema still fuses words after Target 13 (#1 Omitted Data)
+
+**Scene:** `tools/truth_ingest.py` (`split_relation`), `evals/truth/fever/manifest.tsv`.
+
+**Claim made (quoted):** `docs/memory/program_sonnet_critique_20261214.md` Target 13 Acceptance: "Relation names are single words; prepositions/modifiers carried in separate field; \"BornIn\" and \"BornAt\" both map to relation=\"Born\" with different modifiers."
+
+**Evidence available but unweighed:** Manifest after Target 13 emit: 60 rows, 52 distinct `rel` keys, 24 fused CamelCase keys (`IsActress`, `IsGhibliFilm`, `IsAmericanMusician`, `WasTapDancer`, `AreFormerChildArtists`, `StudentNumber`, `DirectorialDebut`, `PromotesInformation`, ...). 36 rows carry a modifier; 5 modifier strings contain several words (`at school`, `in month`, `with altering`, `on television show in`, `on for`). `split_relation` splits only at the first token found in `PREPOSITION_TOKENS`; names with no preposition stay whole.
+
+**Outpoint:** #1 Omitted Data — the acceptance says single words, but the artifact still holds fused compounds and multi-word modifier strings. The word-level structure is missing from the design and the schema.
+
+**Correction:** Not yet applied — program Targets 1–5 in `docs/memory/program_predicate_calculus_claims_20270101.md`.
+
+**Catch:** An acceptance that says "single word" must be checked by counting multi-word names in the output file, not by checking one example pair (`BornIn`/`BornAt`).
+
+**Detector label:** Omitted Data — a schema field whose value contains several words or a CamelCase compound where the contract says one word; detectable by counting capital transitions and whitespace in `rel` and `modifier` columns.
+
+**KU if partial:** none.
+
+**Resolution status:** OPEN 2027-01-01.
+
+---
+
+## OC-ORG-39 — Ideal Scene had no point for word-level claim representation (#1 Omitted Data)
+
+**Scene:** `docs/memory/Ideal_Scene.md`, 12-point version before 2027-01-01.
+
+**Claim made (quoted):** `docs/memory/Ideal_Scene.md`: "This document holds the Ideal Scene for the TruthEngine project itself — what the project should look like as a self-auditing structural truth auditor. It is referenced by every Data Series self-evaluation ... so that evaluations measure against a stable north star rather than re-deriving the Ideal Scene each time."
+
+**Evidence available but unweighed:** The 12 points covered detectors, corpus, directories, stats, time metadata, conventions, harness, DS 31, skill map, and root cleanliness. None addressed the form of a claim, the predicate, the arguments, or the interpretation triple. So evaluations before 2027-01-01 could not see fused claim identifiers as a departure. The user supplied the missing scene on 2027-01-01.
+
+**Outpoint:** #1 Omitted Data — a whole part of the scene (DS 10: "The biggest omitted data is the whole scene") was absent from the north star.
+
+**Correction:** Added point 13 (word-level predicate-calculus claim structure) and the claim-word statistic to `docs/memory/Ideal_Scene.md`. This evaluation uses the 13-point version.
+
+**Catch:** When a requirement has no line in the Ideal Scene, add the line before programming; otherwise the departure is invisible.
+
+**Detector label:** Omitted Data — an evaluation criterion that cannot be found in the Ideal Scene document.
+
+**KU if partial:** none.
+
+**Resolution status:** RESOLVED 2027-01-01.
+
+---
+
+## OC-ORG-40 — Rewrite targets were proposed before a Data Series evaluation (#2 Altered Sequence)
+
+**Scene:** Conversation 2027-01-01 before this evaluation; assistant reply that listed six predicate-calculus targets.
+
+**Claim made (quoted):** Assistant reply: "So: agree with the ideal scene, and I would program it as the next target set, with the small hand-annotated proof step first." User reply: "I am not certain I fully agree with your set of targets yet. We will need to do a full Data Series evaluation per your skills."
+
+**Evidence available but unweighed:** The project pattern (Skill 7 / DS 24) is: evaluate → situation → why → program targets. The six targets came from design reasoning only, with no data analysis, no situation statement, and no Why. Target 1 of that reply also was not labelled as production.
+
+**Outpoint:** #2 Altered Sequence — program targets were offered before the evaluation steps.
+
+**Correction:** This evaluation ran first. The new program targets are derived from it and marked PROPOSED.
+
+**Catch:** A target list given in chat is a draft, not a program, until a written evaluation supports it.
+
+**Detector label:** Altered Sequence — program document created before the evaluation document it cites.
+
+**KU if partial:** none.
+
+**Resolution status:** RESOLVED 2027-01-01.
+
+---
+
+## OC-ORG-41 — Completed Sonnet critique program not closed with DS 31 and not archived (#1 Omitted Data)
+
+**Scene:** `docs/memory/program_sonnet_critique_20261214.md`, `docs/memory/CURRENT_STATUS.md`.
+
+**Claim made (quoted):** `docs/memory/CURRENT_STATUS.md`: "Next step: run the DS 31 closeout and archive the Sonnet critique program per DS 31 when you choose"; the program file has a section "DS 31 Four Final Targets" with no result.
+
+**Evidence available but unweighed:** All 13 targets carry COMPLETE results. The Four Final Targets (DS 31) were not applied to the program as a whole. The file still sits in `docs/memory/`, not `archive/programs/`.
+
+**Outpoint:** #1 Omitted Data — the closing steps required by the project's own skill (DS 31) are missing for a completed program.
+
+**Correction:** Not yet applied — program Target 7 (`docs/memory/program_predicate_calculus_claims_20270101.md`).
+
+**Catch:** "PRODUCTION TARGETS COMPLETE" is not "program closed"; check for a DS 31 result line and archive entry.
+
+**Detector label:** Omitted Data — a completed program document with no DS 31 final-target result and no archive copy.
+
+**KU if partial:** none.
+
+**Resolution status:** OPEN 2027-01-01.
+
+---
+
+## OC-ORG-42 — Ideal Scene point 13 defined pi incompletely, without arity or entity-only evaluation (#1 Omitted Data)
+
+**Scene:** `docs/memory/Ideal_Scene.md` point 13 and `docs/memory/program_predicate_calculus_claims_20270101.md` Basis (2027-01-01, before user review).
+
+**Claim made (quoted):** Ideal Scene point 13: "`pi` is the truth of each predicate on domain entities"; program Basis: "`pi` is the truth of each predicate on entities."
+
+**Evidence available but unweighed:** The predicate-calculus lecture supplied by the user on 2027-01-01 defines `pi` as: "For every n-ary predicate symbol P, pi assigns a truth function (or equivalently a relation) over the domain: pi(P): D^n -> {true, false} (or pi(P) is a subset of D^n). Arity must match... 0-ary predicates... Important: pi evaluates on domain individuals, not on the constant symbols themselves." and "pi is the actual relational truth in the world (or the output of a perceptual system)." The wording in the docs reads like one truth value per predicate per entity and omits the tuple relation, the arity rule, the entity-only evaluation rule, and the world-side (or perceptual) source. It also said `phi` maps only constants, while predicate words (`noisy`, `left_of`) also need a lexical mapping to a predicate symbol (the lecture writes them directly as predicate symbols).
+
+**Outpoint:** #1 Omitted Data — the definition of `pi` omits the relation on `D^n`, the arity rule, the entity-only evaluation rule, and the "world truth or perceptual output" note.
+
+**Correction:** Point 13 and the program Basis rewritten to the lecture definition; `phi` now also covers the word-to-predicate-symbol mapping and arity; the multi-word relation example (`left_of` becomes `Left(x, y)` with slot `of`) recorded.
+
+**Catch:** A definition of `pi` must state the arity `n`, the tuple domain `D^n`, and that evaluation is on entities, not on symbols. Check any interpretation-triple definition against the lecture line by line before writing targets.
+
+**Detector label:** Omitted Data — an interpretation-triple definition without the arity and tuple form; detectable by comparing the doc's `pi` sentence with the lecture's predicate-mapping statement.
+
+**KU if partial:** none.
+
+**Resolution status:** RESOLVED 2027-01-01.
+
+---
+
+## OC-ORG-43 — Tense was named but had no handling, and former was a bare unary predicate (#1 Omitted Data)
+
+**Scene:** `docs/memory/Ideal_Scene.md` point 13 and `docs/memory/program_predicate_calculus_claims_20270101.md` Basis (2027-01-01, before user review).
+
+**Claim made (quoted):** Ideal Scene point 13: "The words `is`, `are`, `was` are copula and tense, not relation names"; program Basis: "`is` / `are` / `was` are copula and tense, not relation names. `former` is a unary modifier (`Former(x)`)."
+
+**Evidence available but unweighed:** The user asked on 2027-01-01 what a copula is and how copula and tense are handled, noting that tense gives temporal data. The docs named copula and tense as "not relation names" but gave no handling rule. A tense word with no rule would be dropped or fused into the predicate name, and `Former(x)` loses the "not now" part of "formerly". The KB already stores time as entities `T00..Tnn` on a total order and per-record time as `ProvTime`, with `Before` and `ExpectedWindow`; the claim atom had no time slot.
+
+**Outpoint:** #1 Omitted Data — the tense half of the clause had no rule or data path; the temporal meaning of `former` was under-specified.
+
+**Correction:** Copula adds no predicate (the content word gives the predicate). Tense fills a named `time` slot on time-varying predicates; time points are entities in `D`. The verifier compares the claim time with the fact record time (`ProvTime`) through `Before`/`ExpectedWindow`, with named declines `time absent` and `time conflict` and UNKNOWN for missing time. `former` is a time condition, not a bare unary predicate. Point 13 and program Basis, Targets 1, 3, 5 updated.
+
+**Catch:** When a sentence says a word class is "not a relation name", name where its meaning goes and where the data lives. A temporal word is not a plain modifier.
+
+**Detector label:** Omitted Data — a word class named as special with no rule or schema field; detectable by asking where each named word class is stored.
+
+**KU if partial:** none.
+
+**Resolution status:** RESOLVED 2027-01-01.
+
+---
+
+**End of corpus — 53 outpoint cases captured (OC-ME-001 through OC-ME-013, OC-ORG-01 through OC-ORG-43). All cases are re-derivable: each cites a specific quoted claim, specific evidence of absence, and a specific correction path.**
 

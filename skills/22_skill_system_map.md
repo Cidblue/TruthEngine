@@ -11,7 +11,7 @@
 |------|-----------|------|-----------------|
 | 1 | Outpoint Recognition | Find illogical data | `skills/01_outpoint_recognition.md`; detectors #1–#14 in `truth_engine.h` |
 | 2 | Pluspoint Recognition | Find what's going right | `skills/02_pluspoint_recognition.md`; pluspoint layer (P5) scope marks |
-| 3 | Ideal Scene Formulation | Define what should be there | `docs/memory/Ideal_Scene.md`; project Ideal Scene (12 points) |
+| 3 | Ideal Scene Formulation | Define what should be there | `docs/memory/Ideal_Scene.md`; project Ideal Scene (13 points) |
 | 4 | Data & Situation Analysis | Core evaluation cycle | `skills/04_data_and_situation_analysis.md`; `truth_verify.c` audit + verdict |
 | 5 | Investigation | Narrow target, Who-Where, date coincidence | `skills/05_investigation_and_string_pulling.md`; cross-doc bridge rules |
 | 6 | The Why | Real reason for handling; test: "does this open the door?" | `skills/06_the_why.md`; finding→verdict basis (`basis` column) |
