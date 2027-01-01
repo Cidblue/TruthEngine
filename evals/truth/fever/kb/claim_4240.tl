@@ -2,15 +2,15 @@
 # (docs/TruthEngine_Design.md section 4). Do not edit by hand; regenerate.
 # FEVER claim 4240 (gold: SUPPORTS)
 # claim text: Microbiologist research promotes information found in other fields.
-# query: PromotesInformationFrom(Microbiologist research, other fields) functional=False
+# query: PromotesInformation[from](Microbiologist research, other fields) functional=False
 # declarations: 6 from auto-generated
 # DocText: 1 evidence sentence(s) as corpus text (scope f slice 6)
 
 # Assertions (natural fact + provenance rows)
-WorkIn(E00, E01).
+Work__in(E00, E01).
 Prov(P0001).
 ProvSrc(P0001, S1).
-ProvRel(P0001, WorkIn).
+ProvRel(P0001, Work__in).
 ProvArg1(P0001, E00).
 ProvArg2(P0001, E01).
 Mention(E02).
@@ -30,7 +30,7 @@ MentionText(E02, microbiologist_research).
 MentionText(E03, other_fields).
 
 # Schema conventions (E3.5 scope c) — declarations, not assertions
-SchemaArg2(WorkIn).
+SchemaArg2(Work__in).
 EntityClass(E00, entity).
 EntityClass(E01, entity).
 EntityClass(E02, entity).
@@ -40,10 +40,10 @@ EntityClass(S1, source).
 # Declared conventions (Phase 2 intake) — declarations, not assertions
 SourceRank(S1, L3).
 RelReq(Mention, L3).
-RelReq(WorkIn, L3).
+RelReq(Work__in, L3).
 SlotClass(Mention, Arg1, entity).
-SlotClass(WorkIn, Arg1, entity).
-SlotClass(WorkIn, Arg2, entity).
+SlotClass(Work__in, Arg1, entity).
+SlotClass(Work__in, Arg2, entity).
 
 # Acquisition floor (design 4.1a, memo section 2, Oct 6 2026)
 EntityClass(AcqFEVER, source).

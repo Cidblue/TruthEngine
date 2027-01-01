@@ -2,7 +2,7 @@
 # (docs/TruthEngine_Design.md section 4). Do not edit by hand; regenerate.
 # FEVER claim 22195 (gold: SUPPORTS)
 # claim text: Snoop Dogg worked with Jewell.
-# query: WorkedWith(Snoop Dogg, Jewell) functional=False
+# query: Worked[with](Snoop Dogg, Jewell) functional=False
 # declarations: 2 from auto-generated
 
 # Assertions (natural fact + provenance rows)

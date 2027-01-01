@@ -2,7 +2,7 @@
 # (docs/TruthEngine_Design.md section 4). Do not edit by hand; regenerate.
 # FEVER claim 180590 (gold: NOT ENOUGH INFO)
 # claim text: Swordfish (film) is a film that is about a person who is targeted for a bank robbery conspiracy in the U.S.
-# query: IsAbout(Swordfish (film), person targeted for bank robbery conspiracy in the U.S.) functional=False
+# query: Is[about](Swordfish (film), person targeted for bank robbery conspiracy in the U.S.) functional=False
 # declarations: 2 from auto-generated
 
 # Assertions (natural fact + provenance rows)

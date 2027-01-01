@@ -2,15 +2,15 @@
 # (docs/TruthEngine_Design.md section 4). Do not edit by hand; regenerate.
 # FEVER claim 26359 (gold: REFUTES)
 # claim text: Moonlight was filmed in Miami, New York.
-# query: FilmedIn(Moonlight, Miami, New York) functional=False
+# query: Filmed[in](Moonlight, Miami, New York) functional=False
 # declarations: 6 from auto-generated
 # DocText: 2 evidence sentence(s) as corpus text (scope f slice 6)
 
 # Assertions (natural fact + provenance rows)
-BasedIn(E00, E01).
+Based__in(E00, E01).
 Prov(P0001).
 ProvSrc(P0001, S1).
-ProvRel(P0001, BasedIn).
+ProvRel(P0001, Based__in).
 ProvArg1(P0001, E00).
 ProvArg2(P0001, E01).
 Mention(E02).
@@ -31,7 +31,7 @@ MentionText(E02, moonlight).
 MentionText(E03, miami_new_york).
 
 # Schema conventions (E3.5 scope c) — declarations, not assertions
-SchemaArg2(BasedIn).
+SchemaArg2(Based__in).
 EntityClass(E00, entity).
 EntityClass(E01, entity).
 EntityClass(E02, entity).
@@ -40,10 +40,10 @@ EntityClass(S1, source).
 
 # Declared conventions (Phase 2 intake) — declarations, not assertions
 SourceRank(S1, L3).
-RelReq(BasedIn, L3).
+RelReq(Based__in, L3).
 RelReq(Mention, L3).
-SlotClass(BasedIn, Arg1, entity).
-SlotClass(BasedIn, Arg2, entity).
+SlotClass(Based__in, Arg1, entity).
+SlotClass(Based__in, Arg2, entity).
 SlotClass(Mention, Arg1, entity).
 
 # Acquisition floor (design 4.1a, memo section 2, Oct 6 2026)

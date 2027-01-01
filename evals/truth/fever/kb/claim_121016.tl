@@ -2,7 +2,7 @@
 # (docs/TruthEngine_Design.md section 4). Do not edit by hand; regenerate.
 # FEVER claim 121016 (gold: NOT ENOUGH INFO)
 # claim text: The Mod Squad ran on FOX for five years.
-# query: RanOnFor(The Mod Squad, FOX) functional=False
+# query: Ran[on for](The Mod Squad, FOX) functional=False
 # declarations: 2 from auto-generated
 
 # Assertions (natural fact + provenance rows)

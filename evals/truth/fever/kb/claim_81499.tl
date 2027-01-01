@@ -2,7 +2,7 @@
 # (docs/TruthEngine_Design.md section 4). Do not edit by hand; regenerate.
 # FEVER claim 81499 (gold: REFUTES)
 # claim text: Renato Balestra was born in Naples.
-# query: BornIn(Renato Balestra, Naples) functional=True
+# query: Born[in](Renato Balestra, Naples) functional=True
 # declarations: 6 from auto-generated
 # DocText: 1 evidence sentence(s) as corpus text (scope f slice 6)
 

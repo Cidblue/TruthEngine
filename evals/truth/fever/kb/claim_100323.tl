@@ -2,7 +2,7 @@
 # (docs/TruthEngine_Design.md section 4). Do not edit by hand; regenerate.
 # FEVER claim 100323 (gold: NOT ENOUGH INFO)
 # claim text: Penélope Cruz has modeled in America's Next Top Model.
-# query: ModeledIn(Penélope Cruz, America's Next Top Model) functional=False
+# query: Modeled[in](Penélope Cruz, America's Next Top Model) functional=False
 # declarations: 2 from auto-generated
 
 # Assertions (natural fact + provenance rows)

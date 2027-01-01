@@ -165,6 +165,71 @@ class IngestError(Exception):
     """Fatal input problem (file-level, not per-record)."""
 
 
+# --- Relation + modifier schema (Target 13, 2027-01-01) -----------------
+# A relation record carries `relation` (single-word base, e.g. "Born") and an
+# optional `modifier` (preposition/role phrase, e.g. "in", "at school").
+# Legacy records without `modifier` keep fused names ("BornIn"); emit splits
+# them at the first CamelCase token that is a known preposition. The engine
+# predicate key is relation_key(base, modifier) = base + "__" + modifier
+# atom, so a KB fact and a claim match only when BOTH parts match. Names
+# with no recognized preposition keep the name itself as base (aliases).
+REL_MOD_SEP = "__"
+PREPOSITION_TOKENS = {
+    "in", "at", "on", "of", "for", "by", "with", "to", "from", "into",
+    "onto", "about", "during", "after", "before", "between", "among",
+    "through", "under", "over", "against", "as", "per", "since", "until",
+    "within", "without", "near",
+}
+_CAMEL_RE = re.compile(r"[A-Z]+(?=[A-Z][a-z]|[0-9]|$)|[A-Z]?[a-z]+|[0-9]+")
+
+
+def modifier_atom(modifier):
+    """Engine-safe modifier atom: lowercase, non-alnum runs -> '_'."""
+    return re.sub(r"[^a-z0-9]+", "_", str(modifier).strip().lower()).strip("_")
+
+
+def relation_key(base, modifier=None):
+    """Canonical predicate key for a (relation, modifier) pair."""
+    atom = modifier_atom(modifier) if modifier else ""
+    return f"{base}{REL_MOD_SEP}{atom}" if atom else base
+
+
+def split_relation(name):
+    """Split a legacy fused relation name into (base, modifier_or_None).
+
+    The first CamelCase token that is a preposition (not the first token)
+    starts the modifier: BornIn -> (Born, in); BornAt -> (Born, at);
+    StudiedAtSchool -> (Studied, at school). No preposition -> (name, None)."""
+    raw = re.sub(r"[^A-Za-z0-9_]", "_", str(name).strip())
+    if raw:
+        raw = raw[0].upper() + raw[1:]
+    tokens = _CAMEL_RE.findall(raw)
+    for i, tok in enumerate(tokens):
+        if i >= 1 and tok.lower() in PREPOSITION_TOKENS:
+            return "".join(tokens[:i]), " ".join(t.lower() for t in tokens[i:])
+    return raw, None
+
+
+def resolve_pair(rel_raw, mod_raw=None):
+    """Resolve (relation, modifier) input to (base_raw, modifier_or_None).
+
+    Explicit non-empty `modifier` wins; otherwise the relation is a legacy
+    fused name and is split. Returns raw (un-normalized) strings."""
+    if mod_raw is not None and str(mod_raw).strip():
+        return str(rel_raw).strip(), str(mod_raw).strip().lower()
+    return split_relation(rel_raw)
+
+
+def normalize_modifier(mod_raw):
+    """Return the normalized modifier phrase, or None when absent/empty."""
+    if mod_raw is None or not str(mod_raw).strip():
+        return None
+    mod = re.sub(r"\s+", " ", str(mod_raw).strip().lower())
+    if not modifier_atom(mod):
+        raise IngestError(f"modifier unusable: {mod_raw!r}")
+    return mod
+
+
 def normalize_relation(raw):
     """Normalize a relation name to an engine-safe identifier.
 
@@ -242,6 +307,7 @@ def load_csv(path):
             rec = {
                 "line": ln,
                 "rel_raw": rel_raw,
+                "mod_raw": get("modifier") or None,
                 "args": [a for a in (get("arg1"), get("arg2")) if a],
                 "time": get("time") or None,
                 "end": get("end") or None,
@@ -272,6 +338,7 @@ def load_json(path):
         records.append({
             "line": i + 1,
             "rel_raw": str(rel_raw),
+            "mod_raw": item.get("modifier"),
             "args": [str(a) for a in args],
             "time": item.get("time"),
             "end": item.get("end"),
@@ -297,7 +364,13 @@ def validate_records(records):
             err = "time_prov_only set with no time (nothing to date)"
         else:
             try:
-                rec["rel"], warn = normalize_relation(rec["rel_raw"])
+                base_raw, mod_raw = resolve_pair(rec.get("rel_raw"),
+                                                 rec.get("mod_raw"))
+                base, warn = normalize_relation(base_raw)
+                mod = normalize_modifier(mod_raw)
+                rec["rel_base"] = base
+                rec["rel_modifier"] = mod
+                rec["rel"] = relation_key(base, mod)
                 rec["rel_warn"] = warn
             except IngestError as e:
                 err = str(e)

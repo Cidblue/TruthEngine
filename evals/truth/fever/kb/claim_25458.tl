@@ -2,7 +2,7 @@
 # (docs/TruthEngine_Design.md section 4). Do not edit by hand; regenerate.
 # FEVER claim 25458 (gold: SUPPORTS)
 # claim text: In 2002, The Adventures of Pluto Nash was released.
-# query: ReleasedIn(The Adventures of Pluto Nash, 2002) functional=True
+# query: Released[in](The Adventures of Pluto Nash, 2002) functional=True
 # declarations: 9 from auto-generated
 # DocText: 4 evidence sentence(s) as corpus text (scope f slice 6)
 
@@ -14,17 +14,17 @@ BeforeC(x, z) <- BeforeC(x, y), BeforeC(y, z).
 Before(T00, T01).
 
 # Assertions (natural fact + provenance rows)
-ReleasedIn(E00, E01, T00).
+Released__in(E00, E01, T00).
 Prov(P0001).
 ProvSrc(P0001, S1).
-ProvRel(P0001, ReleasedIn).
+ProvRel(P0001, Released__in).
 ProvArg1(P0001, E00).
 ProvArg2(P0001, E01).
 ProvTime(P0001, T00).
-ReleasedOn(E00, E02, T01).
+Released__on(E00, E02, T01).
 Prov(P0002).
 ProvSrc(P0002, S1).
-ProvRel(P0002, ReleasedOn).
+ProvRel(P0002, Released__on).
 ProvArg1(P0002, E00).
 ProvArg2(P0002, E02).
 ProvTime(P0002, T01).
@@ -46,10 +46,10 @@ MentionText(E00, the_adventures_of_pluto_nash).
 MentionText(E02, august_16_2002).
 
 # Schema conventions (E3.5 scope c) — declarations, not assertions
-SchemaArg2(ReleasedIn).
-SchemaArg2(ReleasedOn).
-SchemaTime(ReleasedIn).
-SchemaTime(ReleasedOn).
+SchemaArg2(Released__in).
+SchemaArg2(Released__on).
+SchemaTime(Released__in).
+SchemaTime(Released__on).
 EntityClass(E00, entity).
 EntityClass(E01, entity).
 EntityClass(E02, entity).
@@ -60,13 +60,13 @@ EntityClass(T01, time).
 # Declared conventions (Phase 2 intake) — declarations, not assertions
 SourceRank(S1, L3).
 RelReq(Mention, L3).
-RelReq(ReleasedIn, L3).
-RelReq(ReleasedOn, L3).
+RelReq(Released__in, L3).
+RelReq(Released__on, L3).
 SlotClass(Mention, Arg1, entity).
-SlotClass(ReleasedIn, Arg1, entity).
-SlotClass(ReleasedIn, Arg2, entity).
-SlotClass(ReleasedOn, Arg1, entity).
-SlotClass(ReleasedOn, Arg2, entity).
+SlotClass(Released__in, Arg1, entity).
+SlotClass(Released__in, Arg2, entity).
+SlotClass(Released__on, Arg1, entity).
+SlotClass(Released__on, Arg2, entity).
 
 # Acquisition floor (design 4.1a, memo section 2, Oct 6 2026)
 EntityClass(AcqFEVER, source).

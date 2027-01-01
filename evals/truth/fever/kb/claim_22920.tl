@@ -13,10 +13,10 @@ BeforeC(x, z) <- BeforeC(x, y), BeforeC(y, z).
 # Timeline (consecutive Before facts)
 
 # Assertions (natural fact + provenance rows)
-WasKingOf(E00, E01, T00).
+WasKing__of(E00, E01, T00).
 Prov(P0001).
 ProvSrc(P0001, S1).
-ProvRel(P0001, WasKingOf).
+ProvRel(P0001, WasKing__of).
 ProvArg1(P0001, E00).
 ProvArg2(P0001, E01).
 ProvTime(P0001, T00).
@@ -38,8 +38,8 @@ MentionText(E02, battle_of_france).
 MentionText(E03, germany_invaded_france).
 
 # Schema conventions (E3.5 scope c) — declarations, not assertions
-SchemaArg2(WasKingOf).
-SchemaTime(WasKingOf).
+SchemaArg2(WasKing__of).
+SchemaTime(WasKing__of).
 EntityClass(E00, entity).
 EntityClass(E01, entity).
 EntityClass(E02, entity).
@@ -50,10 +50,10 @@ EntityClass(T00, time).
 # Declared conventions (Phase 2 intake) — declarations, not assertions
 SourceRank(S1, L3).
 RelReq(Mention, L3).
-RelReq(WasKingOf, L3).
+RelReq(WasKing__of, L3).
 SlotClass(Mention, Arg1, entity).
-SlotClass(WasKingOf, Arg1, entity).
-SlotClass(WasKingOf, Arg2, entity).
+SlotClass(WasKing__of, Arg1, entity).
+SlotClass(WasKing__of, Arg2, entity).
 
 # Acquisition floor (design 4.1a, memo section 2, Oct 6 2026)
 EntityClass(AcqFEVER, source).

@@ -13,10 +13,10 @@ BeforeC(x, z) <- BeforeC(x, y), BeforeC(y, z).
 # Timeline (consecutive Before facts)
 
 # Assertions (natural fact + provenance rows)
-InaugurationOf(E00, E01, T00).
+Inauguration__of(E00, E01, T00).
 Prov(P0001).
 ProvSrc(P0001, S1).
-ProvRel(P0001, InaugurationOf).
+ProvRel(P0001, Inauguration__of).
 ProvArg1(P0001, E00).
 ProvArg2(P0001, E01).
 ProvTime(P0001, T00).
@@ -35,8 +35,8 @@ MentionText(E00, bill_clinton).
 MentionText(E02, first_inauguration_of_bill_clinton).
 
 # Schema conventions (E3.5 scope c) — declarations, not assertions
-SchemaArg2(InaugurationOf).
-SchemaTime(InaugurationOf).
+SchemaArg2(Inauguration__of).
+SchemaTime(Inauguration__of).
 EntityClass(E00, entity).
 EntityClass(E01, entity).
 EntityClass(E02, entity).
@@ -46,10 +46,10 @@ EntityClass(T00, time).
 
 # Declared conventions (Phase 2 intake) — declarations, not assertions
 SourceRank(S1, L3).
-RelReq(InaugurationOf, L3).
+RelReq(Inauguration__of, L3).
 RelReq(Mention, L3).
-SlotClass(InaugurationOf, Arg1, entity).
-SlotClass(InaugurationOf, Arg2, entity).
+SlotClass(Inauguration__of, Arg1, entity).
+SlotClass(Inauguration__of, Arg2, entity).
 SlotClass(Mention, Arg1, entity).
 
 # Acquisition floor (design 4.1a, memo section 2, Oct 6 2026)

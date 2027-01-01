@@ -53,9 +53,9 @@ Validation performed:
       CLASSES      "name | class" — EntityClass membership for a name in
                    ENTITIES (a name no claim used is minted an id here) or
                    for a minted E-id
-  - claim field count 7, 8 or 9:
+  - claim field count 7, 8, 9 or 10:
         RELATION | arg1 | arg2 | TIME_REF | SOURCE_REF | negated | confidence
-                 [| END_REF [| time_prov_only]]
+                 [| END_REF [| time_prov_only [| modifier]]]
     arg2 optional for unary relations; END_REF is a TIMES index closing the
     record's event window (requires TIME_REF; the window is measured in
     Before-chain steps against a declared ExpectedWindow); time_prov_only=y
@@ -250,15 +250,18 @@ def validate_template(text, namespace=None):
     records = []
     for ln, s in claims:
         fields = [f.strip() for f in s.split("|")]
-        if len(fields) not in (7, 8, 9):
-            errors.append((ln, f"expected 7, 8 or 9 ' | '-separated fields "
+        if len(fields) not in (7, 8, 9, 10):
+            errors.append((ln, f"expected 7, 8, 9 or 10 ' | '-separated fields "
                                f"(RELATION | arg1 | arg2 | TIME_REF | SOURCE_REF "
                                f"| negated | confidence [| END_REF "
-                               f"[| time_prov_only]]), got {len(fields)}: {s!r}"))
+                               f"[| time_prov_only [| modifier]]]), "
+                               f"got {len(fields)}: {s!r}"))
             continue
         rel_raw, a1, a2, tref, sref, neg, conf = fields[:7]
         eref = fields[7] if len(fields) >= 8 else "-"
-        tpo_raw = fields[8] if len(fields) == 9 else "-"
+        tpo_raw = fields[8] if len(fields) >= 9 else "-"
+        mod_raw = (fields[9] if len(fields) == 10
+                   and fields[9] not in ("", "-") else None)
 
         if a1 == "-" or not a1:
             errors.append((ln, "arg1 is required ('-' only allowed for arg2)"))
@@ -331,6 +334,7 @@ def validate_template(text, namespace=None):
         records.append({
             "line": ln,
             "rel_raw": rel_raw,
+            "mod_raw": mod_raw,
             "args": args,
             "time": time,
             "end": end,

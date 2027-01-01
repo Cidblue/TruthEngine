@@ -2,7 +2,7 @@
 # (docs/TruthEngine_Design.md section 4). Do not edit by hand; regenerate.
 # FEVER claim 12691 (gold: REFUTES)
 # claim text: San Diego Comic-Con was not founded in 1970.
-# query: !FoundedIn(San Diego Comic-Con, 1970) functional=True
+# query: !Founded[in](San Diego Comic-Con, 1970) functional=True
 # declarations: 6 from auto-generated
 # DocText: 1 evidence sentence(s) as corpus text (scope f slice 6)
 
@@ -13,10 +13,10 @@ BeforeC(x, z) <- BeforeC(x, y), BeforeC(y, z).
 # Timeline (consecutive Before facts)
 
 # Assertions (natural fact + provenance rows)
-FoundedIn(E00, E01, T00).
+Founded__in(E00, E01, T00).
 Prov(P0001).
 ProvSrc(P0001, S1).
-ProvRel(P0001, FoundedIn).
+ProvRel(P0001, Founded__in).
 ProvArg1(P0001, E00).
 ProvArg2(P0001, E01).
 ProvTime(P0001, T00).
@@ -34,8 +34,8 @@ DocText(D00, founded_in_1970_originally_showcasing_primarily_comic_books_and_sci
 MentionText(E00, san_diego_comic_con).
 
 # Schema conventions (E3.5 scope c) — declarations, not assertions
-SchemaArg2(FoundedIn).
-SchemaTime(FoundedIn).
+SchemaArg2(Founded__in).
+SchemaTime(Founded__in).
 EntityClass(E00, entity).
 EntityClass(E01, entity).
 EntityClass(S1, source).
@@ -43,10 +43,10 @@ EntityClass(T00, time).
 
 # Declared conventions (Phase 2 intake) — declarations, not assertions
 SourceRank(S1, L3).
-RelReq(FoundedIn, L3).
+RelReq(Founded__in, L3).
 RelReq(Mention, L3).
-SlotClass(FoundedIn, Arg1, entity).
-SlotClass(FoundedIn, Arg2, entity).
+SlotClass(Founded__in, Arg1, entity).
+SlotClass(Founded__in, Arg2, entity).
 SlotClass(Mention, Arg1, entity).
 
 # Acquisition floor (design 4.1a, memo section 2, Oct 6 2026)

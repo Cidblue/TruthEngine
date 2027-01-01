@@ -35,6 +35,7 @@ import argparse
 import json
 import os
 import random
+import re
 import sys
 
 # Reuse the shared .tl emitter + ID mounter from truth_ingest.py (same package).
@@ -42,6 +43,7 @@ from truth_ingest import (
     emit_tl, mint_ids, normalize_relation, validate_records,
     load_declarations, resolve_declarations, auto_generate_declarations,
 )
+from truth_ingest import relation_key, resolve_pair
 
 HALLUMIX_DIR = os.path.join("evals", "truth", "hallumix")
 HALLUMIX_PARQUET = os.path.join(HALLUMIX_DIR, "hallumix.parquet")
@@ -196,7 +198,12 @@ def cmd_emit(args):
     rows = []
     for c in claims:
         q = c["query"]
-        q_rel, _ = normalize_relation(q["relation"])
+        q_rel_raw, q_mod_raw = resolve_pair(q.get("relation"),
+                                            q.get("modifier"))
+        q_rel, _ = normalize_relation(q_rel_raw)
+        q_mod = (re.sub(r"\s+", " ", q_mod_raw.strip().lower())
+                 if q_mod_raw else None)
+        q_disp = f"{q_rel}[{q_mod}]" if q_mod else q_rel
         q_args = [str(a) for a in q["args"]]
         if not 1 <= len(q_args) <= 2:
             raise SystemExit(f"claim {c['id']}: query must have 1-2 args, got {q_args}")
@@ -212,6 +219,7 @@ def cmd_emit(args):
             records.append({
                 "line": len(records) + 1,
                 "rel_raw": ev["relation"],
+                "mod_raw": ev.get("modifier"),
                 "args": [str(a) for a in ev["args"]],
                 "time": ev.get("time"),
                 "source": ev.get("source"),
@@ -237,7 +245,7 @@ def cmd_emit(args):
         times, sources, ent_ids = mint_ids(records)
         header = [f"HalluMix claim {c['id']} (gold: {c['gold']})",
                   f"claim text: {c.get('claim', '(see hallumix.parquet)')}",
-                  f"query: {'!' if q_neg else ''}{q_rel}({', '.join(q_args)}) "
+                  f"query: {'!' if q_neg else ''}{q_disp}({', '.join(q_args)}) "
                   f"functional={functional}"]
         text = "claim text (HalluMix answer): " + c.get("claim", "")  # noqa
         header[-1] = header[-1]  # keep existing
@@ -300,7 +308,7 @@ def cmd_emit(args):
                 ent.setdefault(raw, eid)
         q_ids = [ent[a] for a in q_args]
 
-        rows.append([str(c["id"]), kb_path, q_rel, q_ids[0],
+        rows.append([str(c["id"]), kb_path, q_rel, q_mod or "", q_ids[0],
                      q_ids[1] if len(q_ids) > 1 else "-",
                      "1" if functional else "0",
                      "1" if q_neg else "0", str(c["gold"])])
@@ -308,7 +316,7 @@ def cmd_emit(args):
     with open(manifest_path, "w", encoding="utf-8", newline="") as f:
         # 8-column header (gold column is binary 0/1; truth_verify.c auto-detects
         # binary mode when gold is "0" or "1").
-        f.write("claim_id\tkb_path\trel\targ1\targ2\tfunctional\tneg\tgold\n")
+        f.write("claim_id\tkb_path\trel\tmodifier\targ1\targ2\tfunctional\tneg\tgold\n")
         for r in rows:
             f.write("\t".join(r) + "\n")
     print(f"emitted {len(rows)} claim KBs -> {kb_dir}/")

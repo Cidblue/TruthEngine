@@ -2,7 +2,7 @@
 # (docs/TruthEngine_Design.md section 4). Do not edit by hand; regenerate.
 # FEVER claim 61095 (gold: NOT ENOUGH INFO)
 # claim text: Ashley Graham was on a television show in 2017.
-# query: WasOnTelevisionShowIn(Ashley Graham, 2017) functional=False
+# query: Was[on television show in](Ashley Graham, 2017) functional=False
 # declarations: 6 from auto-generated
 # DocText: 2 evidence sentence(s) as corpus text (scope f slice 6)
 
@@ -13,10 +13,10 @@ BeforeC(x, z) <- BeforeC(x, y), BeforeC(y, z).
 # Timeline (consecutive Before facts)
 
 # Assertions (natural fact + provenance rows)
-ActedIn(E00, E01, T00).
+Acted__in(E00, E01, T00).
 Prov(P0001).
 ProvSrc(P0001, S1).
-ProvRel(P0001, ActedIn).
+ProvRel(P0001, Acted__in).
 ProvArg1(P0001, E00).
 ProvArg2(P0001, E01).
 ProvTime(P0001, T00).
@@ -37,8 +37,8 @@ MentionText(E01, full_house).
 MentionText(E02, ashley_graham).
 
 # Schema conventions (E3.5 scope c) — declarations, not assertions
-SchemaArg2(ActedIn).
-SchemaTime(ActedIn).
+SchemaArg2(Acted__in).
+SchemaTime(Acted__in).
 EntityClass(E00, entity).
 EntityClass(E01, entity).
 EntityClass(E02, entity).
@@ -48,10 +48,10 @@ EntityClass(T00, time).
 
 # Declared conventions (Phase 2 intake) — declarations, not assertions
 SourceRank(S1, L3).
-RelReq(ActedIn, L3).
+RelReq(Acted__in, L3).
 RelReq(Mention, L3).
-SlotClass(ActedIn, Arg1, entity).
-SlotClass(ActedIn, Arg2, entity).
+SlotClass(Acted__in, Arg1, entity).
+SlotClass(Acted__in, Arg2, entity).
 SlotClass(Mention, Arg1, entity).
 
 # Acquisition floor (design 4.1a, memo section 2, Oct 6 2026)

@@ -148,6 +148,21 @@ page is dated iff that claim's evidence sentence pool from the page contains
 EXACTLY ONE distinct date token; ambiguous pools decline (a mined date is a
 claim about the event's time — OC-001 discipline).
 
+**Relation + modifier pair schema (Target 13, 2027-01-01):** extraction
+records carry `relation` (single-word base, e.g. `Born`) and an optional
+`modifier` (preposition/role phrase, e.g. `in`, `at school`). Emit writes the
+canonical predicate key `base + "__" + modifier_atom` (lowercase; non-alnum
+runs → `_`): `Born` + `in` → `Born__in`. Legacy fused names with no modifier
+field split at their first CamelCase preposition token (`BornIn` → `Born`/`in`,
+`BornAt` → `Born`/`at`); names with no preposition stay unchanged as aliases.
+The manifest carries the pair as separate `rel` and `modifier` columns (named
+header; legacy manifests without a modifier column read as `rel` = whole
+name). `truth_verify.c` builds the pair key and matches only when base AND
+modifier agree; the E2 synonymy/similarity kernel compares the modifier
+structurally (exact match) and runs on the base relation only. `ProvRel`,
+`RelReq`, `SlotClass` and claim-side findings use the pair key as the
+relation identifier.
+
 ### 4.1a Provenance-chain ruling (memo §2 — user-ruled, Oct 6, 2026)
 
 **The question.** Should `time_prov_only` (record-level) dates create a
@@ -1213,7 +1228,7 @@ per-claim delivery: `truth_verify.exe --grades <path.jsonl>`.
 | record | contents |
 | ------ | -------- |
 | `header` | schema id, generator, manifest, mode (`three_way`/`binary`), tsyn/objw, dim, seed |
-| `claim` (one per manifest line) | claim_id, kb, `query` {rel, arg1, arg2, arity, functional, negated}, gold, `proposal` {verdict, reason}, verdict, basis, `derivation` {findings_judged, changed, detail}, confidence tier, correct, `findings[...]`, `fallback` {scored, fired, sim, tlq, score, mass, matched_rel}, `pluspoints` {judged, satisfied, violated, dropped, not_judged[], violated_names[]} |
+| `claim` (one per manifest line) | claim_id, kb, `query` {rel, optional modifier when present, arg1, arg2, arity, functional, negated}, gold, `proposal` {verdict, reason}, verdict, basis, `derivation` {findings_judged, changed, detail}, confidence tier, correct, `findings[...]`, `fallback` {scored, fired, sim, tlq, score, mass, matched_rel}, `pluspoints` {judged, satisfied, violated, dropped, not_judged[], violated_names[]} |
 | `summary` | the corpus aggregates the text summary reports: per-gold table, per-outpoint findings/claims-with, findings-decided vs geometry-carried, basis distribution, demotions, fallback scored/flips, tiers + tier×gold, the 14-row pluspoint table, source track-record totals |
 
 Each finding carries outpoint name, confidence, relation, args, time, source,

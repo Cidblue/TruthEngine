@@ -2,21 +2,21 @@
 # (docs/TruthEngine_Design.md section 4). Do not edit by hand; regenerate.
 # FEVER claim 209085 (gold: SUPPORTS)
 # claim text: John Frusciante was in Stadium Arcadium.
-# query: WasIn(John Frusciante, Stadium Arcadium) functional=False
+# query: Was[in](John Frusciante, Stadium Arcadium) functional=False
 # declarations: 10 from auto-generated
 # DocText: 2 evidence sentence(s) as corpus text (scope f slice 6)
 
 # Assertions (natural fact + provenance rows)
-AlbumPraisedFor(E00, E01).
+AlbumPraised__for(E00, E01).
 Prov(P0001).
 ProvSrc(P0001, S1).
-ProvRel(P0001, AlbumPraisedFor).
+ProvRel(P0001, AlbumPraised__for).
 ProvArg1(P0001, E00).
 ProvArg2(P0001, E01).
-MovedTo(E02, E03).
+Moved__to(E02, E03).
 Prov(P0002).
 ProvSrc(P0002, S2).
-ProvRel(P0002, MovedTo).
+ProvRel(P0002, Moved__to).
 ProvArg1(P0002, E02).
 ProvArg2(P0002, E03).
 Mention(E02).
@@ -37,8 +37,8 @@ MentionText(E02, john_frusciante).
 MentionText(E03, santa_monica).
 
 # Schema conventions (E3.5 scope c) — declarations, not assertions
-SchemaArg2(AlbumPraisedFor).
-SchemaArg2(MovedTo).
+SchemaArg2(AlbumPraised__for).
+SchemaArg2(Moved__to).
 EntityClass(E00, entity).
 EntityClass(E01, entity).
 EntityClass(E02, entity).
@@ -49,14 +49,14 @@ EntityClass(S2, source).
 # Declared conventions (Phase 2 intake) — declarations, not assertions
 SourceRank(S1, L3).
 SourceRank(S2, L3).
-RelReq(AlbumPraisedFor, L3).
+RelReq(AlbumPraised__for, L3).
 RelReq(Mention, L3).
-RelReq(MovedTo, L3).
-SlotClass(AlbumPraisedFor, Arg1, entity).
-SlotClass(AlbumPraisedFor, Arg2, entity).
+RelReq(Moved__to, L3).
+SlotClass(AlbumPraised__for, Arg1, entity).
+SlotClass(AlbumPraised__for, Arg2, entity).
 SlotClass(Mention, Arg1, entity).
-SlotClass(MovedTo, Arg1, entity).
-SlotClass(MovedTo, Arg2, entity).
+SlotClass(Moved__to, Arg1, entity).
+SlotClass(Moved__to, Arg2, entity).
 
 # Acquisition floor (design 4.1a, memo section 2, Oct 6 2026)
 EntityClass(AcqFEVER, source).

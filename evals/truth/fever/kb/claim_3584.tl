@@ -2,7 +2,7 @@
 # (docs/TruthEngine_Design.md section 4). Do not edit by hand; regenerate.
 # FEVER claim 3584 (gold: NOT ENOUGH INFO)
 # claim text: Robert Palmer (writer) has written for the Illuminati.
-# query: WrittenFor(Robert Palmer (writer), Illuminati) functional=False
+# query: Written[for](Robert Palmer (writer), Illuminati) functional=False
 # declarations: 2 from auto-generated
 
 # Assertions (natural fact + provenance rows)

@@ -7,10 +7,10 @@
 # DocText: 1 evidence sentence(s) as corpus text (scope f slice 6)
 
 # Assertions (natural fact + provenance rows)
-RecordedWith(E00, E01).
+Recorded__with(E00, E01).
 Prov(P0001).
 ProvSrc(P0001, S1).
-ProvRel(P0001, RecordedWith).
+ProvRel(P0001, Recorded__with).
 ProvArg1(P0001, E00).
 ProvArg2(P0001, E01).
 Mention(E01).
@@ -29,7 +29,7 @@ MentionText(E01, eminem).
 MentionText(E02, love_the_way_you_lie).
 
 # Schema conventions (E3.5 scope c) — declarations, not assertions
-SchemaArg2(RecordedWith).
+SchemaArg2(Recorded__with).
 EntityClass(E00, entity).
 EntityClass(E01, entity).
 EntityClass(E02, entity).
@@ -38,10 +38,10 @@ EntityClass(S1, source).
 # Declared conventions (Phase 2 intake) — declarations, not assertions
 SourceRank(S1, L3).
 RelReq(Mention, L3).
-RelReq(RecordedWith, L3).
+RelReq(Recorded__with, L3).
 SlotClass(Mention, Arg1, entity).
-SlotClass(RecordedWith, Arg1, entity).
-SlotClass(RecordedWith, Arg2, entity).
+SlotClass(Recorded__with, Arg1, entity).
+SlotClass(Recorded__with, Arg2, entity).
 
 # Acquisition floor (design 4.1a, memo section 2, Oct 6 2026)
 EntityClass(AcqFEVER, source).

@@ -2,7 +2,7 @@
 # (docs/TruthEngine_Design.md section 4). Do not edit by hand; regenerate.
 # FEVER claim 20694 (gold: SUPPORTS)
 # claim text: Mount Rushmore was built by Gutzon Borglum and his son.
-# query: BuiltBy(Mount Rushmore, Gutzon Borglum) functional=False
+# query: Built[by](Mount Rushmore, Gutzon Borglum) functional=False
 # declarations: 9 from auto-generated
 # DocText: 2 evidence sentence(s) as corpus text (scope f slice 6)
 
@@ -13,17 +13,17 @@ BeforeC(x, z) <- BeforeC(x, y), BeforeC(y, z).
 # Timeline (consecutive Before facts)
 
 # Assertions (natural fact + provenance rows)
-SculptedBy(E00, E01, T00).
+Sculpted__by(E00, E01, T00).
 Prov(P0001).
 ProvSrc(P0001, S1).
-ProvRel(P0001, SculptedBy).
+ProvRel(P0001, Sculpted__by).
 ProvArg1(P0001, E00).
 ProvArg2(P0001, E01).
 ProvTime(P0001, T00).
-HelpedBy(E01, E02).
+Helped__by(E01, E02).
 Prov(P0002).
 ProvSrc(P0002, S1).
-ProvRel(P0002, HelpedBy).
+ProvRel(P0002, Helped__by).
 ProvArg1(P0002, E01).
 ProvArg2(P0002, E02).
 Mention(E00).
@@ -43,9 +43,9 @@ MentionText(E01, gutzon_borglum).
 MentionText(E02, lincoln_borglum).
 
 # Schema conventions (E3.5 scope c) — declarations, not assertions
-SchemaArg2(HelpedBy).
-SchemaArg2(SculptedBy).
-SchemaTime(SculptedBy).
+SchemaArg2(Helped__by).
+SchemaArg2(Sculpted__by).
+SchemaTime(Sculpted__by).
 EntityClass(E00, entity).
 EntityClass(E01, entity).
 EntityClass(E02, entity).
@@ -54,14 +54,14 @@ EntityClass(T00, time).
 
 # Declared conventions (Phase 2 intake) — declarations, not assertions
 SourceRank(S1, L3).
-RelReq(HelpedBy, L3).
+RelReq(Helped__by, L3).
 RelReq(Mention, L3).
-RelReq(SculptedBy, L3).
-SlotClass(HelpedBy, Arg1, entity).
-SlotClass(HelpedBy, Arg2, entity).
+RelReq(Sculpted__by, L3).
+SlotClass(Helped__by, Arg1, entity).
+SlotClass(Helped__by, Arg2, entity).
 SlotClass(Mention, Arg1, entity).
-SlotClass(SculptedBy, Arg1, entity).
-SlotClass(SculptedBy, Arg2, entity).
+SlotClass(Sculpted__by, Arg1, entity).
+SlotClass(Sculpted__by, Arg2, entity).
 
 # Acquisition floor (design 4.1a, memo section 2, Oct 6 2026)
 EntityClass(AcqFEVER, source).

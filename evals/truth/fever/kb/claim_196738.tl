@@ -2,7 +2,7 @@
 # (docs/TruthEngine_Design.md section 4). Do not edit by hand; regenerate.
 # FEVER claim 196738 (gold: NOT ENOUGH INFO)
 # claim text: Marnie was directed near "The Master of Suspense"
-# query: DirectedNear(Marnie, The Master of Suspense) functional=False
+# query: Directed[near](Marnie, The Master of Suspense) functional=False
 # declarations: 2 from auto-generated
 
 # Assertions (natural fact + provenance rows)

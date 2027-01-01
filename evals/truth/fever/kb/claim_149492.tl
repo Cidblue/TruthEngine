@@ -2,7 +2,7 @@
 # (docs/TruthEngine_Design.md section 4). Do not edit by hand; regenerate.
 # FEVER claim 149492 (gold: REFUTES)
 # claim text: Poldark has been commissioned for a third video game.
-# query: CommissionedFor(Poldark, third video game) functional=False
+# query: Commissioned[for](Poldark, third video game) functional=False
 # declarations: 2 from auto-generated
 
 # Assertions (natural fact + provenance rows)

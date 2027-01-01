@@ -2,7 +2,7 @@
 # (docs/TruthEngine_Design.md section 4). Do not edit by hand; regenerate.
 # FEVER claim 119875 (gold: SUPPORTS)
 # claim text: Liam Neeson has been nominated for a Golden Globe Award.
-# query: NominatedFor(Liam Neeson, Golden Globe Award) functional=False
+# query: Nominated[for](Liam Neeson, Golden Globe Award) functional=False
 # declarations: 6 from auto-generated
 # DocText: 1 evidence sentence(s) as corpus text (scope f slice 6)
 
@@ -13,10 +13,10 @@ BeforeC(x, z) <- BeforeC(x, y), BeforeC(y, z).
 # Timeline (consecutive Before facts)
 
 # Assertions (natural fact + provenance rows)
-StarredIn(E00, E01, T00).
+Starred__in(E00, E01, T00).
 Prov(P0001).
 ProvSrc(P0001, S1).
-ProvRel(P0001, StarredIn).
+ProvRel(P0001, Starred__in).
 ProvArg1(P0001, E00).
 ProvArg2(P0001, E01).
 ProvTime(P0001, T00).
@@ -36,8 +36,8 @@ MentionText(E01, unknown).
 MentionText(E02, golden_globe_award).
 
 # Schema conventions (E3.5 scope c) — declarations, not assertions
-SchemaArg2(StarredIn).
-SchemaTime(StarredIn).
+SchemaArg2(Starred__in).
+SchemaTime(Starred__in).
 EntityClass(E00, entity).
 EntityClass(E01, entity).
 EntityClass(E02, entity).
@@ -47,10 +47,10 @@ EntityClass(T00, time).
 # Declared conventions (Phase 2 intake) — declarations, not assertions
 SourceRank(S1, L3).
 RelReq(Mention, L3).
-RelReq(StarredIn, L3).
+RelReq(Starred__in, L3).
 SlotClass(Mention, Arg1, entity).
-SlotClass(StarredIn, Arg1, entity).
-SlotClass(StarredIn, Arg2, entity).
+SlotClass(Starred__in, Arg1, entity).
+SlotClass(Starred__in, Arg2, entity).
 
 # Acquisition floor (design 4.1a, memo section 2, Oct 6 2026)
 EntityClass(AcqFEVER, source).

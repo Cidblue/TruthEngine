@@ -844,6 +844,86 @@ static int kb_row_resolve(KbCache *cache, const char *kb_field,
  * startup pre-pass — which shares the loop's exact row predicate and field
  * split, so pre-pass and loop cannot drift — is defined first. */
 static int split_tabs(char *line, char *fields[], int max_fields);
+
+/* --- Relation + modifier pair key (Target 13, 2027-01-01) --------------
+ * The manifest carries `rel` (single-word base) and `modifier` (a separate
+ * phrase). The canonical predicate key is base + "__" + modifier atom
+ * (lowercase; non-alnum runs -> '_'), identical to tools/truth_ingest.py
+ * relation_key(). Legacy fused manifests have no modifier column: their
+ * `rel` is the whole name and the key is `rel` unchanged (aliases). */
+static void rel_pair_key(const char *rel, const char *modifier,
+                         char *out, size_t cap) {
+    char atom[64];
+    size_t n = 0;
+    int prev_us = 1;
+    if (!modifier || !modifier[0]) {
+        snprintf(out, cap, "%s", rel);
+        return;
+    }
+    for (const char *p = modifier; *p && n < sizeof(atom) - 1; p++) {
+        unsigned char c = (unsigned char)*p;
+        if (isalnum(c)) { atom[n++] = (char)tolower(c); prev_us = 0; }
+        else if (!prev_us) { atom[n++] = '_'; prev_us = 1; }
+    }
+    while (n > 0 && atom[n - 1] == '_') n--;
+    atom[n] = '\0';
+    if (n == 0) snprintf(out, cap, "%s", rel);
+    else snprintf(out, cap, "%s__%s", rel, atom);
+}
+
+/* Split a canonical key at the FIRST "__" into base and modifier. Legacy
+ * fused names have no separator: base = whole name, modifier = "". */
+static void rel_split_key(const char *key, char *base, size_t cap,
+                          const char **modifier) {
+    const char *sep = strstr(key, "__");
+    if (!sep) {
+        snprintf(base, cap, "%s", key);
+        *modifier = "";
+        return;
+    }
+    size_t blen = (size_t)(sep - key);
+    if (blen >= cap) blen = cap - 1;
+    memcpy(base, key, blen);
+    base[blen] = '\0';
+    *modifier = sep + 2;
+}
+
+/* Manifest column map, built from the header line. Legacy manifests (no
+ * `modifier` column) use the historical positions; new manifests name
+ * every column, so `modifier` sits next to rel. */
+typedef struct {
+    int id, kb, rel, mod, arg1, arg2, func, neg, gold, text;
+} ManifestCols;
+
+static void manifest_cols_legacy(ManifestCols *c) {
+    c->id = 0; c->kb = 1; c->rel = 2; c->mod = -1;
+    c->arg1 = 3; c->arg2 = 4; c->func = 5; c->neg = 6;
+    c->gold = 7; c->text = 8;
+}
+
+static int manifest_header_cols(char *fields[], int nf, ManifestCols *c) {
+    if (nf < 2 || strcmp(fields[0], "claim_id") != 0) return 0;
+    manifest_cols_legacy(c);
+    for (int i = 0; i < nf; i++) {
+        const char *name = fields[i];
+        if (strcmp(name, "claim_id") == 0) c->id = i;
+        else if (strcmp(name, "kb_path") == 0) c->kb = i;
+        else if (strcmp(name, "rel") == 0) c->rel = i;
+        else if (strcmp(name, "modifier") == 0) c->mod = i;
+        else if (strcmp(name, "arg1") == 0) c->arg1 = i;
+        else if (strcmp(name, "arg2") == 0) c->arg2 = i;
+        else if (strcmp(name, "functional") == 0) c->func = i;
+        else if (strcmp(name, "neg") == 0) c->neg = i;
+        else if (strcmp(name, "gold") == 0) c->gold = i;
+        else if (strcmp(name, "claim_text") == 0) c->text = i;
+    }
+    return 1;
+}
+
+static const char *col_field(char *fields[], int nf, int idx) {
+    return (idx >= 0 && idx < nf) ? fields[idx] : "";
+}
+
 static int row_countable(int nf, int binary, const char *gold);
 
 /* The §13 identity guard over ONE row's resolved file list. Shared verbatim
@@ -1045,18 +1125,21 @@ static const char *kb_file_verdict(const TlProgram *prog,
 static int kb_vocab_align(KbCache *cache);
 
 static int kb_startup_prepass(FILE *mf, KbCache *cache, int binary,
+                              const ManifestCols *cols,
                               int allow_shared_ids, const char **why_out) {
     char line[LINE_CAP];
     *why_out = NULL;
     while (fgets(line, sizeof(line), mf)) {
-        char *f[9];
-        int nf = split_tabs(line, f, 9);
-        if (nf < 8) continue;                       /* header or malformed */
-        if (!row_countable(nf, binary, f[7])) continue;
+        char *f[12];
+        int nf = split_tabs(line, f, 12);
+        if (nf < 2 || strcmp(f[0], "claim_id") == 0) continue;
+        if (nf < 8) continue;                       /* malformed */
+        if (!row_countable(nf, binary, col_field(f, nf, cols->gold))) continue;
         char buf[LINE_CAP];
         char *paths[KB_LIST_MAX];
         int idx[KB_LIST_MAX], n = 0;
-        int rrc = kb_row_resolve(cache, f[1], buf, sizeof(buf), paths, idx,
+        int rrc = kb_row_resolve(cache, col_field(f, nf, cols->kb),
+                                 buf, sizeof(buf), paths, idx,
                                  &n, why_out);
         if (rrc < 0) goto refuse;
         if (rrc == 0) continue;                     /* row-skippable file */
@@ -1390,6 +1473,9 @@ typedef struct {
 static int sem_fallback(TlKB *kb, const char *q_rel, const char *a1,
                         const char *a2, int binary_query, int functional,
                         SemResult *out) {
+    char q_base[64];
+    const char *q_mod = "";
+    rel_split_key(q_rel, q_base, sizeof(q_base), &q_mod);
     EntTable ents; ents.n = 0;
     char rel_names[128][64];
     int n_rels = 0;
@@ -1470,8 +1556,15 @@ static int sem_fallback(TlKB *kb, const char *q_rel, const char *a1,
     for (size_t ri = 0; ri < kb->n_rels; ri++) {
         TlRelation *r = &kb->rels[ri];
         if (is_meta_rel(r->name)) continue;
-        int is_equiv = (strcmp(r->name, q_rel) == 0) ||
-                       relation_eq(kb, q_rel, r->name);
+        /* Relation + modifier pair: modifier is compared STRUCTURALLY (exact
+         * match; different modifiers never bridge), then similarity runs on
+         * the base relation only (synonymy operates on the relation). */
+        char r_base[64];
+        const char *r_mod = "";
+        rel_split_key(r->name, r_base, sizeof(r_base), &r_mod);
+        if (strcmp(q_mod, r_mod) != 0) continue;
+        int is_equiv = (strcmp(r_base, q_base) == 0) ||
+                       relation_eq(kb, q_base, r_base);
         int ridx = -1;
         for (int i = 0; i < n_rels; i++)
             if (strcmp(rel_names[i], r->name) == 0) { ridx = i; break; }
@@ -1483,13 +1576,13 @@ static int sem_fallback(TlKB *kb, const char *q_rel, const char *a1,
             sim = 1.0f;
         } else {
             /* Non-equivalent different relation: lexical + semantic synonymy. */
-            sim = mention_sim_dice(q_rel, r->name);
+            sim = mention_sim_dice(q_base, r_base);
             /* E2 v2: combine lexical bigram-Dice with the learned
              * semantic-synonymy service. The semantic layer catches
              * equivalences the surface kernel misses (Holding~Using);
              * max() so either signal can fire the match. */
             if (e2_sem) {
-                float sem_sim = sem_synonymy_similarity(e2_sem, q_rel, r->name);
+                float sem_sim = sem_synonymy_similarity(e2_sem, q_base, r_base);
                 if (sem_sim > sim) sim = sem_sim;
             }
             if (sim <= 0.0f) continue;
@@ -1643,6 +1736,8 @@ int main(int argc, char **argv) {
         : "evals/truth/fever/verify_summary.txt";
 
     FILE *mf = fopen(manifest, "r");
+    ManifestCols mcols;
+    manifest_cols_legacy(&mcols);
     FILE *rf = NULL;
     Stats st;
     char op_names[MAX_OUTPOINTS][40];
@@ -1747,13 +1842,18 @@ int main(int argc, char **argv) {
     {
         char pline[LINE_CAP];
         int rows = 0, countable = 0;
+        ManifestCols pc;
+        manifest_cols_legacy(&pc);
         while (fgets(pline, sizeof(pline), mf)) {
-            char *pf[9];
-            int pnf = split_tabs(pline, pf, 9);
-            if (pnf < 8) continue;            /* header or malformed */
+            char *pf[12];
+            int pnf = split_tabs(pline, pf, 12);
+            if (manifest_header_cols(pf, pnf, &pc)) continue;
+            if (pnf < 8) continue;            /* malformed */
             rows++;
-            if (row_countable(pnf, binary, pf[7])) countable++;
+            if (row_countable(pnf, binary, col_field(pf, pnf, pc.gold)))
+                countable++;
         }
+        mcols = pc;
         rewind(mf);
         if (countable == 0) {
             fprintf(stderr,
@@ -1787,8 +1887,8 @@ int main(int argc, char **argv) {
      * whole function and is freed on every exit path below. */
     {
         const char *prep_why = NULL;
-        if (kb_startup_prepass(mf, &kb_cache, binary, merge_shared_ids,
-                               &prep_why) < 0) {
+        if (kb_startup_prepass(mf, &kb_cache, binary, &mcols,
+                               merge_shared_ids, &prep_why) < 0) {
             fclose(mf);
             kb_cache_free(&kb_cache);
             return 1;
@@ -1851,9 +1951,10 @@ int main(int argc, char **argv) {
     {
         char line[LINE_CAP];
         while (fgets(line, sizeof(line), mf)) {
-            char *fields[9];
-            int nf = split_tabs(line, fields, 9);
-            const char *id, *kb_path, *rel, *arg1, *arg2, *functional, *neg, *gold;
+            char *fields[12];
+            int nf = split_tabs(line, fields, 12);
+            if (manifest_header_cols(fields, nf, &mcols)) continue;
+            const char *id, *kb_path, *rel, *modifier, *arg1, *arg2, *functional, *neg, *gold;
             TlKB kb;
             const char *pat[2];
             size_t n_args, cnt = 0;
@@ -1879,12 +1980,22 @@ int main(int argc, char **argv) {
             int demoted = 0;
             int tier_this = TIER_MEDIUM;
 
-            if (nf < 8) continue;               /* header or malformed */
-            id = fields[0]; kb_path = fields[1]; rel = fields[2];
-            arg1 = fields[3]; arg2 = fields[4];
-            functional = fields[5]; neg = fields[6]; gold = fields[7];
+            if (nf < 8) continue;               /* malformed */
+            id = col_field(fields, nf, mcols.id);
+            kb_path = col_field(fields, nf, mcols.kb);
+            rel = col_field(fields, nf, mcols.rel);
+            modifier = col_field(fields, nf, mcols.mod);
+            arg1 = col_field(fields, nf, mcols.arg1);
+            arg2 = col_field(fields, nf, mcols.arg2);
+            functional = col_field(fields, nf, mcols.func);
+            neg = col_field(fields, nf, mcols.neg);
+            gold = col_field(fields, nf, mcols.gold);
             /* Shared with the OC-049 pre-scan: same predicate, no drift. */
             if (!row_countable(nf, binary, gold)) continue;
+            /* Canonical RELATION + MODIFIER pair key: a match requires both
+             * the base relation AND the modifier to agree (Target 13). */
+            char rel_key[96];
+            rel_pair_key(rel, modifier, rel_key, sizeof(rel_key));
             gold_i = binary ? (strcmp(gold, "0") == 0 ? 0 : 1)
                             : gold_index(gold);
 
@@ -1923,12 +2034,12 @@ int main(int argc, char **argv) {
                  * to 23, so the structural verdict (which pattern-matches the
                  * full manifest string) and the claim-side detectors (which
                  * read this struct) disagreed on the same claim. */
-                if (strlen(rel) >= sizeof(claim.relation)) {
-                    fprintf(stderr, "WARN: claim %s: relation '%s' exceeds %d "
-                            "chars; truncated in the claim participant\n",
-                            id, rel, (int)sizeof(claim.relation) - 1);
+                if (strlen(rel_key) >= sizeof(claim.relation)) {
+                    fprintf(stderr, "WARN: claim %s: relation key '%s' exceeds "
+                            "%d chars; truncated in the claim participant\n",
+                            id, rel_key, (int)sizeof(claim.relation) - 1);
                 }
-                snprintf(claim.relation, sizeof(claim.relation), "%s", rel);
+                snprintf(claim.relation, sizeof(claim.relation), "%s", rel_key);
                 if (strlen(arg1) >= sizeof(claim.args[0])) {
                     fprintf(stderr, "WARN: claim %s: arg1 '%s' exceeds %d "
                             "chars; truncated in the claim participant\n",
@@ -1963,13 +2074,13 @@ int main(int argc, char **argv) {
 
             /* REFUTES path 1: explicitly negated claim fact present. */
             {
-                const TlFact **f = tl_kb_match_neg(&kb, rel, pat, n_args, 1, &cnt);
+                const TlFact **f = tl_kb_match_neg(&kb, rel_key, pat, n_args, 1, &cnt);
                 has_neg = (cnt > 0);
                 if (f) free(f);
             }
             /* SUPPORTS path: positive claim fact present (base or derived). */
             {
-                const TlFact **f = tl_kb_match_neg(&kb, rel, pat, n_args, 0, &cnt);
+                const TlFact **f = tl_kb_match_neg(&kb, rel_key, pat, n_args, 0, &cnt);
                 has_pos = (cnt > 0);
                 if (f) free(f);
             }
@@ -1983,7 +2094,7 @@ int main(int argc, char **argv) {
                 const TlFact **f;
                 pat1[0] = arg1;
                 pat1[1] = NULL;
-                f = tl_kb_match_neg(&kb, rel, pat1, 2, 0, &cnt);
+                f = tl_kb_match_neg(&kb, rel_key, pat1, 2, 0, &cnt);
                 for (size_t i = 0; f && i < cnt; i++) {
                     if (f[i]->n_args == 2 && f[i]->args[1] &&
                         strcmp(f[i]->args[1], arg2) != 0) {
@@ -2105,7 +2216,8 @@ int main(int argc, char **argv) {
                 strcmp(basis_str, "attestation_gap_support") != 0) {
                 int bq = (strcmp(arg2, "-") != 0);
                 sem_scored = 1;
-                sem_fired = sem_fallback(&kb, rel, arg1, bq ? arg2 : arg1,
+                sem_fired = sem_fallback(&kb, rel_key, arg1,
+                                         bq ? arg2 : arg1,
                                          bq, claim.functional, &sem);
                 if (sem_fired) verdict = sem.refute ? "REFUTES" : "SUPPORTS";
                 if (n_e2 < E2_MAX_FLIPS) {
@@ -2360,7 +2472,7 @@ int main(int argc, char **argv) {
                         } else {
                             const TlProgram *prog =
                                 &kb_cache.v[prov_idx[p_i]].prog;
-                            fv = kb_file_verdict(prog, rel, arg1, arg2,
+                            fv = kb_file_verdict(prog, rel_key, arg1, arg2,
                                                 claim.functional, claim.negated);
                             if (!fv) fv = "UNKNOWN";
                         }
@@ -2419,6 +2531,10 @@ int main(int argc, char **argv) {
                 }
                 fprintf(gr, ",\"query\":{\"rel\":");
                 jstr(gr, rel, 0);
+                if (modifier[0]) {
+                    fprintf(gr, ",\"modifier\":");
+                    jstr(gr, modifier, 0);
+                }
                 fprintf(gr, ",\"arg1\":");
                 jstr(gr, arg1, 0);
                 fprintf(gr, ",\"arg2\":");

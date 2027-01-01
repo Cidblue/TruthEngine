@@ -61,6 +61,7 @@ from truth_ingest import (
     emit_tl, mint_ids, normalize_relation, validate_records,
     load_declarations, resolve_declarations, auto_generate_declarations,
 )
+from truth_ingest import relation_key, resolve_pair
 
 FEVER_DIR = os.path.join("evals", "truth", "fever")
 PAPER_DEV_URL = "https://fever.ai/download/fever/paper_dev.jsonl"
@@ -472,6 +473,13 @@ def _mine_dates(texts):
     return out
 
 
+def _pair_key(obj):
+    """Canonical relation key (base__modifier) for an extraction object."""
+    base_raw, mod_raw = resolve_pair(obj.get("relation"), obj.get("modifier"))
+    base, _ = normalize_relation(base_raw)
+    return relation_key(base, mod_raw)
+
+
 def _mine_contradictions(c, subset_ev):
     """Mine negated evidence records for a single claim.
 
@@ -480,14 +488,14 @@ def _mine_contradictions(c, subset_ev):
     contradicting evidence.
     """
     q = c.get("query", {})
-    qrel = q.get("relation", "")
+    qkey = _pair_key(q)
     qargs = [str(a) for a in q.get("args", [])]
     if len(qargs) != 2:
         return []
 
     # Guard A: exact support present -> never mine.
     exact = any(
-        ev.get("relation") == qrel
+        _pair_key(ev) == qkey
         and [str(a) for a in ev.get("args", [])] == qargs
         for ev in c.get("evidence", [])
     )
@@ -496,7 +504,7 @@ def _mine_contradictions(c, subset_ev):
 
     mined = []
     for ev in c.get("evidence", []):
-        if ev.get("relation") != qrel:
+        if _pair_key(ev) != qkey:
             continue
         fa = [str(a) for a in ev.get("args", [])]
         if len(fa) < 2 or fa[0] != qargs[0] or fa[1] == qargs[1]:
@@ -510,7 +518,8 @@ def _mine_contradictions(c, subset_ev):
         # Tier-2 value-contrast contradiction.
         mined.append({
             "line": None,
-            "rel_raw": qrel,
+            "rel_raw": q.get("relation"),
+            "mod_raw": q.get("modifier"),
             "args": qargs,
             "time": None,
             "source": ev.get("source"),
@@ -558,7 +567,12 @@ def cmd_emit(args):
     n_mined_times_total = 0
     for c in claims:
         q = c["query"]
-        q_rel, _ = normalize_relation(q["relation"])
+        q_rel_raw, q_mod_raw = resolve_pair(q.get("relation"),
+                                            q.get("modifier"))
+        q_rel, _ = normalize_relation(q_rel_raw)
+        q_mod = (re.sub(r"\s+", " ", q_mod_raw.strip().lower())
+                 if q_mod_raw else None)
+        q_disp = f"{q_rel}[{q_mod}]" if q_mod else q_rel
         q_args = [str(a) for a in q["args"]]
         if not 1 <= len(q_args) <= 2:
             raise SystemExit(f"claim {c['id']}: query must have 1-2 args, "
@@ -579,6 +593,7 @@ def cmd_emit(args):
             records.append({
                 "line": len(records) + 1,
                 "rel_raw": ev["relation"],
+                "mod_raw": ev.get("modifier"),
                 "args": [str(a) for a in ev["args"]],
                 "time": ev.get("time"),
                 "source": ev.get("source"),
@@ -592,6 +607,7 @@ def cmd_emit(args):
             records.append({
                 "line": len(records) + 1,
                 "rel_raw": m["rel_raw"],
+                "mod_raw": m.get("mod_raw"),
                 "args": m["args"],
                 "time": m.get("time"),
                 "source": m.get("source"),
@@ -643,7 +659,7 @@ def cmd_emit(args):
         claim_text = claim_text_map.get(claim_id, "")
         header = [f"FEVER claim {c['id']} (gold: {gold})",
                   f"claim text: {claim_text}",
-                  f"query: {'!' if q_neg else ''}{q_rel}({', '.join(q_args)}) "
+                  f"query: {'!' if q_neg else ''}{q_disp}({', '.join(q_args)}) "
                   f"functional={functional}"]
         if n_mined_times:
             header.append(f"ProvTime mining: {n_mined_times} record(s) timed "
@@ -714,14 +730,14 @@ def cmd_emit(args):
             for raw, eid in zip(rec["args"], rec["arg_ids"]):
                 ent.setdefault(raw, eid)
         q_ids = [ent[a] for a in q_args]
-        rows.append([claim_id, kb_rel, q_rel, q_ids[0],
+        rows.append([claim_id, kb_rel, q_rel, q_mod or "", q_ids[0],
                      q_ids[1] if len(q_ids) > 1 else "-",
                      "1" if functional else "0",
                      "1" if q_neg else "0", gold,
                      claim_text])
 
     with open(MANIFEST, "w", encoding="utf-8", newline="") as f:
-        f.write("claim_id\tkb_path\trel\targ1\targ2\tfunctional\tneg\tgold\tclaim_text\n")
+        f.write("claim_id\tkb_path\trel\tmodifier\targ1\targ2\tfunctional\tneg\tgold\tclaim_text\n")
         for r in rows:
             f.write("\t".join(r) + "\n")
     print(f"emitted {len(rows)} claim KBs -> {KB_DIR}/ and manifest -> {MANIFEST}")

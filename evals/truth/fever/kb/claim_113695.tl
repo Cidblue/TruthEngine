@@ -2,7 +2,7 @@
 # (docs/TruthEngine_Design.md section 4). Do not edit by hand; regenerate.
 # FEVER claim 113695 (gold: NOT ENOUGH INFO)
 # claim text: The human brain is home to the conscience.
-# query: IsHomeTo(human brain, conscience) functional=False
+# query: IsHome[to](human brain, conscience) functional=False
 # declarations: 12 from auto-generated
 # DocText: 6 evidence sentence(s) as corpus text (scope f slice 6)
 
@@ -29,10 +29,10 @@ ProvRel(P0002, IsFilm).
 ProvArg1(P0002, E01).
 ProvArg2(P0002, T01).
 ProvTime(P0002, T01).
-DirectedBy(E02, E03, T00).
+Directed__by(E02, E03, T00).
 Prov(P0003).
 ProvSrc(P0003, S3).
-ProvRel(P0003, DirectedBy).
+ProvRel(P0003, Directed__by).
 ProvArg1(P0003, E02).
 ProvArg2(P0003, E03).
 ProvTime(P0003, T00).
@@ -60,8 +60,8 @@ MentionText(E04, human_brain).
 MentionText(E05, conscience).
 
 # Schema conventions (E3.5 scope c) — declarations, not assertions
-SchemaArg2(DirectedBy).
-SchemaTime(DirectedBy).
+SchemaArg2(Directed__by).
+SchemaTime(Directed__by).
 SchemaTime(IsFilm).
 SchemaTime(IsSong).
 EntityClass(E00, entity).
@@ -81,12 +81,12 @@ EntityClass(T02, time).
 SourceRank(S1, L3).
 SourceRank(S2, L3).
 SourceRank(S3, L3).
-RelReq(DirectedBy, L3).
+RelReq(Directed__by, L3).
 RelReq(IsFilm, L3).
 RelReq(IsSong, L3).
 RelReq(Mention, L3).
-SlotClass(DirectedBy, Arg1, entity).
-SlotClass(DirectedBy, Arg2, entity).
+SlotClass(Directed__by, Arg1, entity).
+SlotClass(Directed__by, Arg2, entity).
 SlotClass(IsFilm, Arg1, entity).
 SlotClass(IsSong, Arg1, entity).
 SlotClass(Mention, Arg1, entity).

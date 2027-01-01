@@ -2,7 +2,7 @@
 # (docs/TruthEngine_Design.md section 4). Do not edit by hand; regenerate.
 # FEVER claim 56396 (gold: SUPPORTS)
 # claim text: Winter's Tale was released in 1983.
-# query: ReleasedIn(Winter's Tale, 1983) functional=True
+# query: Released[in](Winter's Tale, 1983) functional=True
 # declarations: 2 from auto-generated
 
 # Assertions (natural fact + provenance rows)

@@ -14,10 +14,10 @@ BeforeC(x, z) <- BeforeC(x, y), BeforeC(y, z).
 Before(T00, T01).
 
 # Assertions (natural fact + provenance rows)
-SpecialisesIn(E00, E01).
+Specialises__in(E00, E01).
 Prov(P0001).
 ProvSrc(P0001, S1).
-ProvRel(P0001, SpecialisesIn).
+ProvRel(P0001, Specialises__in).
 ProvArg1(P0001, E00).
 ProvArg2(P0001, E01).
 IsRetailer(E00, E02).
@@ -26,17 +26,17 @@ ProvSrc(P0002, S1).
 ProvRel(P0002, IsRetailer).
 ProvArg1(P0002, E00).
 ProvArg2(P0002, E02).
-OwnedBy(E00, E03, T00).
+Owned__by(E00, E03, T00).
 Prov(P0003).
 ProvSrc(P0003, S1).
-ProvRel(P0003, OwnedBy).
+ProvRel(P0003, Owned__by).
 ProvArg1(P0003, E00).
 ProvArg2(P0003, E03).
 ProvTime(P0003, T00).
-PurchasedBy(E00, E04, T01).
+Purchased__by(E00, E04, T01).
 Prov(P0004).
 ProvSrc(P0004, S1).
-ProvRel(P0004, PurchasedBy).
+ProvRel(P0004, Purchased__by).
 ProvArg1(P0004, E00).
 ProvArg2(P0004, E04).
 ProvTime(P0004, T01).
@@ -62,11 +62,11 @@ MentionText(E05, clothing).
 
 # Schema conventions (E3.5 scope c) — declarations, not assertions
 SchemaArg2(IsRetailer).
-SchemaArg2(OwnedBy).
-SchemaArg2(PurchasedBy).
-SchemaArg2(SpecialisesIn).
-SchemaTime(OwnedBy).
-SchemaTime(PurchasedBy).
+SchemaArg2(Owned__by).
+SchemaArg2(Purchased__by).
+SchemaArg2(Specialises__in).
+SchemaTime(Owned__by).
+SchemaTime(Purchased__by).
 EntityClass(E00, entity).
 EntityClass(E01, entity).
 EntityClass(E02, entity).
@@ -81,18 +81,18 @@ EntityClass(T01, time).
 SourceRank(S1, L3).
 RelReq(IsRetailer, L3).
 RelReq(Mention, L3).
-RelReq(OwnedBy, L3).
-RelReq(PurchasedBy, L3).
-RelReq(SpecialisesIn, L3).
+RelReq(Owned__by, L3).
+RelReq(Purchased__by, L3).
+RelReq(Specialises__in, L3).
 SlotClass(IsRetailer, Arg1, entity).
 SlotClass(IsRetailer, Arg2, entity).
 SlotClass(Mention, Arg1, entity).
-SlotClass(OwnedBy, Arg1, entity).
-SlotClass(OwnedBy, Arg2, entity).
-SlotClass(PurchasedBy, Arg1, entity).
-SlotClass(PurchasedBy, Arg2, entity).
-SlotClass(SpecialisesIn, Arg1, entity).
-SlotClass(SpecialisesIn, Arg2, entity).
+SlotClass(Owned__by, Arg1, entity).
+SlotClass(Owned__by, Arg2, entity).
+SlotClass(Purchased__by, Arg1, entity).
+SlotClass(Purchased__by, Arg2, entity).
+SlotClass(Specialises__in, Arg1, entity).
+SlotClass(Specialises__in, Arg2, entity).
 
 # Acquisition floor (design 4.1a, memo section 2, Oct 6 2026)
 EntityClass(AcqFEVER, source).

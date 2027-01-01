@@ -2,15 +2,15 @@
 # (docs/TruthEngine_Design.md section 4). Do not edit by hand; regenerate.
 # FEVER claim 43042 (gold: REFUTES)
 # claim text: Ingushetia was established in the U.S South Peninsula.
-# query: EstablishedIn(Ingushetia, U.S South Peninsula) functional=True
+# query: Established[in](Ingushetia, U.S South Peninsula) functional=True
 # declarations: 6 from auto-generated
 # DocText: 1 evidence sentence(s) as corpus text (scope f slice 6)
 
 # Assertions (natural fact + provenance rows)
-HomeTo(E00, E01).
+Home__to(E00, E01).
 Prov(P0001).
 ProvSrc(P0001, S1).
-ProvRel(P0001, HomeTo).
+ProvRel(P0001, Home__to).
 ProvArg1(P0001, E00).
 ProvArg2(P0001, E01).
 Mention(E00).
@@ -29,7 +29,7 @@ MentionText(E01, ingush).
 MentionText(E02, u_s_south_peninsula).
 
 # Schema conventions (E3.5 scope c) — declarations, not assertions
-SchemaArg2(HomeTo).
+SchemaArg2(Home__to).
 EntityClass(E00, entity).
 EntityClass(E01, entity).
 EntityClass(E02, entity).
@@ -37,10 +37,10 @@ EntityClass(S1, source).
 
 # Declared conventions (Phase 2 intake) — declarations, not assertions
 SourceRank(S1, L3).
-RelReq(HomeTo, L3).
+RelReq(Home__to, L3).
 RelReq(Mention, L3).
-SlotClass(HomeTo, Arg1, entity).
-SlotClass(HomeTo, Arg2, entity).
+SlotClass(Home__to, Arg1, entity).
+SlotClass(Home__to, Arg2, entity).
 SlotClass(Mention, Arg1, entity).
 
 # Acquisition floor (design 4.1a, memo section 2, Oct 6 2026)

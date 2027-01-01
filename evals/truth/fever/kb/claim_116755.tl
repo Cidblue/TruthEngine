@@ -2,7 +2,7 @@
 # (docs/TruthEngine_Design.md section 4). Do not edit by hand; regenerate.
 # FEVER claim 116755 (gold: NOT ENOUGH INFO)
 # claim text: Trollhunters was directed by DreamWorks Animation.
-# query: DirectedBy(Trollhunters, DreamWorks Animation) functional=True
+# query: Directed[by](Trollhunters, DreamWorks Animation) functional=True
 # declarations: 2 from auto-generated
 
 # Assertions (natural fact + provenance rows)

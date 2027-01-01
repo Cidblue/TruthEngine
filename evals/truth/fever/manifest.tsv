@@ -1,61 +1,61 @@
-claim_id	kb_path	rel	arg1	arg2	functional	neg	gold	claim_text
-22195	evals\truth\fever\kb\claim_22195.tl	WorkedWith	E00	E01	0	0	SUPPORTS	Snoop Dogg worked with Jewell.
-179029	evals\truth\fever\kb\claim_179029.tl	StudiedAtSchool	E03	-	0	0	SUPPORTS	Steve Ditko studied at school.
-53675	evals\truth\fever\kb\claim_53675.tl	ProducedBy	E00	E01	0	0	SUPPORTS	Birthday Song (2 Chainz song) was produced by Sonny Digital.
-100038	evals\truth\fever\kb\claim_100038.tl	StudentNumber	E00	E01	1	0	SUPPORTS	Ripon College's student number totaled in at around 840.
-203610	evals\truth\fever\kb\claim_203610.tl	DirectorialDebut	E02	E00	1	0	SUPPORTS	The 1974 crime film The Sugarland Express was American auteur Steven Spielberg's directorial debut.
-55444	evals\truth\fever\kb\claim_55444.tl	Sells	E00	E05	0	0	SUPPORTS	Topman sells clothing.
-54164	evals\truth\fever\kb\claim_54164.tl	IsActress	E00	-	0	0	SUPPORTS	Janet Leigh was an actress.
-192894	evals\truth\fever\kb\claim_192894.tl	BestSellingSingle	E01	E02	1	0	SUPPORTS	"Love the Way You Lie" is Eminem's best-selling single.
-53320	evals\truth\fever\kb\claim_53320.tl	IsFilmActor	E00	-	0	0	SUPPORTS	Sean Penn is a film actor.
-119875	evals\truth\fever\kb\claim_119875.tl	NominatedFor	E00	E02	0	0	SUPPORTS	Liam Neeson has been nominated for a Golden Globe Award.
-122673	evals\truth\fever\kb\claim_122673.tl	Threatens	E00	E01	0	0	SUPPORTS	Global warming threatens food security.
-32958	evals\truth\fever\kb\claim_32958.tl	CompetesIn	E03	E01	0	0	SUPPORTS	The New York Knicks compete in the Eastern Conference of the National Basketball Association.
-20694	evals\truth\fever\kb\claim_20694.tl	BuiltBy	E00	E01	0	0	SUPPORTS	Mount Rushmore was built by Gutzon Borglum and his son.
-9718	evals\truth\fever\kb\claim_9718.tl	Narrated	E01	E03	0	0	SUPPORTS	Leonard Nimoy narrated a computer game.
-72578	evals\truth\fever\kb\claim_72578.tl	HasSpeakersIn	E00	E02	0	0	SUPPORTS	The Greek language has speakers in Albania.
-56396	evals\truth\fever\kb\claim_56396.tl	ReleasedIn	E00	E01	1	0	SUPPORTS	Winter's Tale was released in 1983.
-37768	evals\truth\fever\kb\claim_37768.tl	IsAmericanMusician	E00	-	0	0	SUPPORTS	Danny Brown is an American musician.
-25458	evals\truth\fever\kb\claim_25458.tl	ReleasedIn	E00	E01	1	0	SUPPORTS	In 2002, The Adventures of Pluto Nash was released.
-209085	evals\truth\fever\kb\claim_209085.tl	WasIn	E02	E00	0	0	SUPPORTS	John Frusciante was in Stadium Arcadium.
-4240	evals\truth\fever\kb\claim_4240.tl	PromotesInformationFrom	E02	E03	0	0	SUPPORTS	Microbiologist research promotes information found in other fields.
-72654	evals\truth\fever\kb\claim_72654.tl	IsNthMostPopulous	E00	E02	1	1	REFUTES	Vietnam is not the ninth most populous Asian country.
-33112	evals\truth\fever\kb\claim_33112.tl	IsTour	E00	E01	1	0	REFUTES	Meteora is Linkin Park's second tour.
-149492	evals\truth\fever\kb\claim_149492.tl	CommissionedFor	E00	E01	0	0	REFUTES	Poldark has been commissioned for a third video game.
-81499	evals\truth\fever\kb\claim_81499.tl	BornIn	E00	E02	1	0	REFUTES	Renato Balestra was born in Naples.
-43608	evals\truth\fever\kb\claim_43608.tl	WasTapDancer	E00	-	0	0	REFUTES	Magic Johnson was a tap dancer.
-43042	evals\truth\fever\kb\claim_43042.tl	EstablishedIn	E00	E02	1	0	REFUTES	Ingushetia was established in the U.S South Peninsula.
-90589	evals\truth\fever\kb\claim_90589.tl	BornInMonth	E00	E02	1	0	REFUTES	Francis I of France was born in December.
-39342	evals\truth\fever\kb\claim_39342.tl	Made	E02	E03	1	0	REFUTES	The first inauguration of Bill Clinton made him the 22nd Super Bowl Most Valuable Player.
-92154	evals\truth\fever\kb\claim_92154.tl	HasCast	E01	E02	1	0	REFUTES	Raees (film) has an all-male cast.
-220296	evals\truth\fever\kb\claim_220296.tl	DirectedBy	E00	E02	1	0	REFUTES	Bullitt is a movie directed by Phillip D'Antoni.
-126963	evals\truth\fever\kb\claim_126963.tl	About	E00	E02	0	0	REFUTES	Blue Jasmine is about a rich Bostonian socialite who falls on hard times.
-183593	evals\truth\fever\kb\claim_183593.tl	WrittenBy	E00	E03	1	0	REFUTES	Finding Dory was written by Harry S. Truman.
-212317	evals\truth\fever\kb\claim_212317.tl	AreFormerChildArtists	E00	E01	0	0	REFUTES	Mary-Kate Olsen and Ashley Olsen are former child artists.
-181880	evals\truth\fever\kb\claim_181880.tl	IsGhibliFilmFrom	E00	E03	1	0	REFUTES	Princess Mononoke is a Ghibli film from 2015.
-185733	evals\truth\fever\kb\claim_185733.tl	CreditedWithAltering	E00	E02	0	0	REFUTES	Mani Ratnam is widely credited with altering the profile of Indian cuisine.
-12691	evals\truth\fever\kb\claim_12691.tl	FoundedIn	E00	E01	1	1	REFUTES	San Diego Comic-Con was not founded in 1970.
-26359	evals\truth\fever\kb\claim_26359.tl	FilmedIn	E02	E03	0	0	REFUTES	Moonlight was filmed in Miami, New York.
-104152	evals\truth\fever\kb\claim_104152.tl	WasGroupingOf	E00	E02	1	0	REFUTES	French Indochina was a grouping of French colonial dogs in Southeast Asia.
-97418	evals\truth\fever\kb\claim_97418.tl	IsBalloon	E00	-	0	0	REFUTES	Shane McMahon is a balloon.
-47660	evals\truth\fever\kb\claim_47660.tl	HasArms	E00	E01	1	0	REFUTES	Sleipnir has eight arms.
-100323	evals\truth\fever\kb\claim_100323.tl	ModeledIn	E00	E01	0	0	NOT ENOUGH INFO	Penélope Cruz has modeled in America's Next Top Model.
-101359	evals\truth\fever\kb\claim_101359.tl	AreSportsGroup	E00	-	0	0	NOT ENOUGH INFO	Lithuanians are a sports group.
-25210	evals\truth\fever\kb\claim_25210.tl	Played	E00	E01	0	0	NOT ENOUGH INFO	Nestor Carbonell played Superman in The Dark Knight and The Dark Knight Rises.
-116755	evals\truth\fever\kb\claim_116755.tl	DirectedBy	E00	E01	1	0	NOT ENOUGH INFO	Trollhunters was directed by DreamWorks Animation.
-84542	evals\truth\fever\kb\claim_84542.tl	WonAward	E00	-	0	0	NOT ENOUGH INFO	Rage Against the Machine won an award.
-163966	evals\truth\fever\kb\claim_163966.tl	ProducedBy	E00	E01	0	0	NOT ENOUGH INFO	Veeram was produced by Vijaya Productions in 2014.
-180590	evals\truth\fever\kb\claim_180590.tl	IsAbout	E00	E01	0	0	NOT ENOUGH INFO	Swordfish (film) is a film that is about a person who is targeted for a bank robbery conspiracy in the U.S.
-3584	evals\truth\fever\kb\claim_3584.tl	WrittenFor	E00	E01	0	0	NOT ENOUGH INFO	Robert Palmer (writer) has written for the Illuminati.
-113695	evals\truth\fever\kb\claim_113695.tl	IsHomeTo	E04	E05	0	0	NOT ENOUGH INFO	The human brain is home to the conscience.
-32266	evals\truth\fever\kb\claim_32266.tl	BecameStarterDuring	E00	E01	0	0	NOT ENOUGH INFO	Colin Kaepernick became a starter during the 49ers 63rd season in the Republican Party.
-169010	evals\truth\fever\kb\claim_169010.tl	WasPrimeMinisterAfter	E00	E01	0	0	NOT ENOUGH INFO	After the first Prime Minister of India, Manmohan Singh was a prime minister.
-61095	evals\truth\fever\kb\claim_61095.tl	WasOnTelevisionShowIn	E02	E03	0	0	NOT ENOUGH INFO	Ashley Graham was on a television show in 2017.
-196738	evals\truth\fever\kb\claim_196738.tl	DirectedNear	E00	E01	0	0	NOT ENOUGH INFO	Marnie was directed near "The Master of Suspense"
-50061	evals\truth\fever\kb\claim_50061.tl	Stars	E00	E01	0	0	NOT ENOUGH INFO	Awkward Black Girl stars Nidhi Singh.
-22920	evals\truth\fever\kb\claim_22920.tl	WasWhen	E02	E03	0	0	NOT ENOUGH INFO	The Battle of France was when Germany invaded France.
-165874	evals\truth\fever\kb\claim_165874.tl	WrittenBy	E00	E01	1	0	NOT ENOUGH INFO	Buffy Summers has been written by Sarah Michelle Gellar.
-107265	evals\truth\fever\kb\claim_107265.tl	SearchesFor	E00	E01	0	0	NOT ENOUGH INFO	Sora (Kingdom Hearts) searches for his enemies in the world of Kingdom Hearts.
-121016	evals\truth\fever\kb\claim_121016.tl	RanOnFor	E00	E01	0	0	NOT ENOUGH INFO	The Mod Squad ran on FOX for five years.
-152037	evals\truth\fever\kb\claim_152037.tl	LocatedIn	E00	E01	0	0	NOT ENOUGH INFO	Victoria Palace Theatre is in a subsection located close to the center of London.
-175662	evals\truth\fever\kb\claim_175662.tl	IsDoctor	E00	-	0	0	NOT ENOUGH INFO	Fabian Nicieza is a doctor.
+claim_id	kb_path	rel	modifier	arg1	arg2	functional	neg	gold	claim_text
+22195	evals\truth\fever\kb\claim_22195.tl	Worked	with	E00	E01	0	0	SUPPORTS	Snoop Dogg worked with Jewell.
+179029	evals\truth\fever\kb\claim_179029.tl	Studied	at school	E03	-	0	0	SUPPORTS	Steve Ditko studied at school.
+53675	evals\truth\fever\kb\claim_53675.tl	Produced	by	E00	E01	0	0	SUPPORTS	Birthday Song (2 Chainz song) was produced by Sonny Digital.
+100038	evals\truth\fever\kb\claim_100038.tl	StudentNumber		E00	E01	1	0	SUPPORTS	Ripon College's student number totaled in at around 840.
+203610	evals\truth\fever\kb\claim_203610.tl	DirectorialDebut		E02	E00	1	0	SUPPORTS	The 1974 crime film The Sugarland Express was American auteur Steven Spielberg's directorial debut.
+55444	evals\truth\fever\kb\claim_55444.tl	Sells		E00	E05	0	0	SUPPORTS	Topman sells clothing.
+54164	evals\truth\fever\kb\claim_54164.tl	IsActress		E00	-	0	0	SUPPORTS	Janet Leigh was an actress.
+192894	evals\truth\fever\kb\claim_192894.tl	BestSellingSingle		E01	E02	1	0	SUPPORTS	"Love the Way You Lie" is Eminem's best-selling single.
+53320	evals\truth\fever\kb\claim_53320.tl	IsFilmActor		E00	-	0	0	SUPPORTS	Sean Penn is a film actor.
+119875	evals\truth\fever\kb\claim_119875.tl	Nominated	for	E00	E02	0	0	SUPPORTS	Liam Neeson has been nominated for a Golden Globe Award.
+122673	evals\truth\fever\kb\claim_122673.tl	Threatens		E00	E01	0	0	SUPPORTS	Global warming threatens food security.
+32958	evals\truth\fever\kb\claim_32958.tl	Competes	in	E03	E01	0	0	SUPPORTS	The New York Knicks compete in the Eastern Conference of the National Basketball Association.
+20694	evals\truth\fever\kb\claim_20694.tl	Built	by	E00	E01	0	0	SUPPORTS	Mount Rushmore was built by Gutzon Borglum and his son.
+9718	evals\truth\fever\kb\claim_9718.tl	Narrated		E01	E03	0	0	SUPPORTS	Leonard Nimoy narrated a computer game.
+72578	evals\truth\fever\kb\claim_72578.tl	HasSpeakers	in	E00	E02	0	0	SUPPORTS	The Greek language has speakers in Albania.
+56396	evals\truth\fever\kb\claim_56396.tl	Released	in	E00	E01	1	0	SUPPORTS	Winter's Tale was released in 1983.
+37768	evals\truth\fever\kb\claim_37768.tl	IsAmericanMusician		E00	-	0	0	SUPPORTS	Danny Brown is an American musician.
+25458	evals\truth\fever\kb\claim_25458.tl	Released	in	E00	E01	1	0	SUPPORTS	In 2002, The Adventures of Pluto Nash was released.
+209085	evals\truth\fever\kb\claim_209085.tl	Was	in	E02	E00	0	0	SUPPORTS	John Frusciante was in Stadium Arcadium.
+4240	evals\truth\fever\kb\claim_4240.tl	PromotesInformation	from	E02	E03	0	0	SUPPORTS	Microbiologist research promotes information found in other fields.
+72654	evals\truth\fever\kb\claim_72654.tl	IsNthMostPopulous		E00	E02	1	1	REFUTES	Vietnam is not the ninth most populous Asian country.
+33112	evals\truth\fever\kb\claim_33112.tl	IsTour		E00	E01	1	0	REFUTES	Meteora is Linkin Park's second tour.
+149492	evals\truth\fever\kb\claim_149492.tl	Commissioned	for	E00	E01	0	0	REFUTES	Poldark has been commissioned for a third video game.
+81499	evals\truth\fever\kb\claim_81499.tl	Born	in	E00	E02	1	0	REFUTES	Renato Balestra was born in Naples.
+43608	evals\truth\fever\kb\claim_43608.tl	WasTapDancer		E00	-	0	0	REFUTES	Magic Johnson was a tap dancer.
+43042	evals\truth\fever\kb\claim_43042.tl	Established	in	E00	E02	1	0	REFUTES	Ingushetia was established in the U.S South Peninsula.
+90589	evals\truth\fever\kb\claim_90589.tl	Born	in month	E00	E02	1	0	REFUTES	Francis I of France was born in December.
+39342	evals\truth\fever\kb\claim_39342.tl	Made		E02	E03	1	0	REFUTES	The first inauguration of Bill Clinton made him the 22nd Super Bowl Most Valuable Player.
+92154	evals\truth\fever\kb\claim_92154.tl	HasCast		E01	E02	1	0	REFUTES	Raees (film) has an all-male cast.
+220296	evals\truth\fever\kb\claim_220296.tl	Directed	by	E00	E02	1	0	REFUTES	Bullitt is a movie directed by Phillip D'Antoni.
+126963	evals\truth\fever\kb\claim_126963.tl	About		E00	E02	0	0	REFUTES	Blue Jasmine is about a rich Bostonian socialite who falls on hard times.
+183593	evals\truth\fever\kb\claim_183593.tl	Written	by	E00	E03	1	0	REFUTES	Finding Dory was written by Harry S. Truman.
+212317	evals\truth\fever\kb\claim_212317.tl	AreFormerChildArtists		E00	E01	0	0	REFUTES	Mary-Kate Olsen and Ashley Olsen are former child artists.
+181880	evals\truth\fever\kb\claim_181880.tl	IsGhibliFilm	from	E00	E03	1	0	REFUTES	Princess Mononoke is a Ghibli film from 2015.
+185733	evals\truth\fever\kb\claim_185733.tl	Credited	with altering	E00	E02	0	0	REFUTES	Mani Ratnam is widely credited with altering the profile of Indian cuisine.
+12691	evals\truth\fever\kb\claim_12691.tl	Founded	in	E00	E01	1	1	REFUTES	San Diego Comic-Con was not founded in 1970.
+26359	evals\truth\fever\kb\claim_26359.tl	Filmed	in	E02	E03	0	0	REFUTES	Moonlight was filmed in Miami, New York.
+104152	evals\truth\fever\kb\claim_104152.tl	WasGrouping	of	E00	E02	1	0	REFUTES	French Indochina was a grouping of French colonial dogs in Southeast Asia.
+97418	evals\truth\fever\kb\claim_97418.tl	IsBalloon		E00	-	0	0	REFUTES	Shane McMahon is a balloon.
+47660	evals\truth\fever\kb\claim_47660.tl	HasArms		E00	E01	1	0	REFUTES	Sleipnir has eight arms.
+100323	evals\truth\fever\kb\claim_100323.tl	Modeled	in	E00	E01	0	0	NOT ENOUGH INFO	Penélope Cruz has modeled in America's Next Top Model.
+101359	evals\truth\fever\kb\claim_101359.tl	AreSportsGroup		E00	-	0	0	NOT ENOUGH INFO	Lithuanians are a sports group.
+25210	evals\truth\fever\kb\claim_25210.tl	Played		E00	E01	0	0	NOT ENOUGH INFO	Nestor Carbonell played Superman in The Dark Knight and The Dark Knight Rises.
+116755	evals\truth\fever\kb\claim_116755.tl	Directed	by	E00	E01	1	0	NOT ENOUGH INFO	Trollhunters was directed by DreamWorks Animation.
+84542	evals\truth\fever\kb\claim_84542.tl	WonAward		E00	-	0	0	NOT ENOUGH INFO	Rage Against the Machine won an award.
+163966	evals\truth\fever\kb\claim_163966.tl	Produced	by	E00	E01	0	0	NOT ENOUGH INFO	Veeram was produced by Vijaya Productions in 2014.
+180590	evals\truth\fever\kb\claim_180590.tl	Is	about	E00	E01	0	0	NOT ENOUGH INFO	Swordfish (film) is a film that is about a person who is targeted for a bank robbery conspiracy in the U.S.
+3584	evals\truth\fever\kb\claim_3584.tl	Written	for	E00	E01	0	0	NOT ENOUGH INFO	Robert Palmer (writer) has written for the Illuminati.
+113695	evals\truth\fever\kb\claim_113695.tl	IsHome	to	E04	E05	0	0	NOT ENOUGH INFO	The human brain is home to the conscience.
+32266	evals\truth\fever\kb\claim_32266.tl	BecameStarter	during	E00	E01	0	0	NOT ENOUGH INFO	Colin Kaepernick became a starter during the 49ers 63rd season in the Republican Party.
+169010	evals\truth\fever\kb\claim_169010.tl	WasPrimeMinister	after	E00	E01	0	0	NOT ENOUGH INFO	After the first Prime Minister of India, Manmohan Singh was a prime minister.
+61095	evals\truth\fever\kb\claim_61095.tl	Was	on television show in	E02	E03	0	0	NOT ENOUGH INFO	Ashley Graham was on a television show in 2017.
+196738	evals\truth\fever\kb\claim_196738.tl	Directed	near	E00	E01	0	0	NOT ENOUGH INFO	Marnie was directed near "The Master of Suspense"
+50061	evals\truth\fever\kb\claim_50061.tl	Stars		E00	E01	0	0	NOT ENOUGH INFO	Awkward Black Girl stars Nidhi Singh.
+22920	evals\truth\fever\kb\claim_22920.tl	WasWhen		E02	E03	0	0	NOT ENOUGH INFO	The Battle of France was when Germany invaded France.
+165874	evals\truth\fever\kb\claim_165874.tl	Written	by	E00	E01	1	0	NOT ENOUGH INFO	Buffy Summers has been written by Sarah Michelle Gellar.
+107265	evals\truth\fever\kb\claim_107265.tl	Searches	for	E00	E01	0	0	NOT ENOUGH INFO	Sora (Kingdom Hearts) searches for his enemies in the world of Kingdom Hearts.
+121016	evals\truth\fever\kb\claim_121016.tl	Ran	on for	E00	E01	0	0	NOT ENOUGH INFO	The Mod Squad ran on FOX for five years.
+152037	evals\truth\fever\kb\claim_152037.tl	Located	in	E00	E01	0	0	NOT ENOUGH INFO	Victoria Palace Theatre is in a subsection located close to the center of London.
+175662	evals\truth\fever\kb\claim_175662.tl	IsDoctor		E00	-	0	0	NOT ENOUGH INFO	Fabian Nicieza is a doctor.

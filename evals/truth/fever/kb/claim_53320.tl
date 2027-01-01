@@ -14,10 +14,10 @@ BeforeC(x, z) <- BeforeC(x, y), BeforeC(y, z).
 Before(T00, T01).
 
 # Assertions (natural fact + provenance rows)
-KnownFor(E00, E01).
+Known__for(E00, E01).
 Prov(P0001).
 ProvSrc(P0001, S1).
-ProvRel(P0001, KnownFor).
+ProvRel(P0001, Known__for).
 ProvArg1(P0001, E00).
 ProvArg2(P0001, E01).
 WonAcademyAward(E00, E02).
@@ -26,17 +26,17 @@ ProvSrc(P0002, S1).
 ProvRel(P0002, WonAcademyAward).
 ProvArg1(P0002, E00).
 ProvArg2(P0002, E02).
-ActedIn(E00, E03, T01).
+Acted__in(E00, E03, T01).
 Prov(P0003).
 ProvSrc(P0003, S1).
-ProvRel(P0003, ActedIn).
+ProvRel(P0003, Acted__in).
 ProvArg1(P0003, E00).
 ProvArg2(P0003, E03).
 ProvTime(P0003, T01).
-ActedIn(E00, E04, T00).
+Acted__in(E00, E04, T00).
 Prov(P0004).
 ProvSrc(P0004, S2).
-ProvRel(P0004, ActedIn).
+ProvRel(P0004, Acted__in).
 ProvArg1(P0004, E00).
 ProvArg2(P0004, E04).
 ProvTime(P0004, T00).
@@ -59,10 +59,10 @@ MentionText(E03, mystic_river).
 MentionText(E04, sweet_and_lowdown).
 
 # Schema conventions (E3.5 scope c) — declarations, not assertions
-SchemaArg2(ActedIn).
-SchemaArg2(KnownFor).
+SchemaArg2(Acted__in).
+SchemaArg2(Known__for).
 SchemaArg2(WonAcademyAward).
-SchemaTime(ActedIn).
+SchemaTime(Acted__in).
 EntityClass(E00, entity).
 EntityClass(E01, entity).
 EntityClass(E02, entity).
@@ -76,14 +76,14 @@ EntityClass(T01, time).
 # Declared conventions (Phase 2 intake) — declarations, not assertions
 SourceRank(S1, L3).
 SourceRank(S2, L3).
-RelReq(ActedIn, L3).
-RelReq(KnownFor, L3).
+RelReq(Acted__in, L3).
+RelReq(Known__for, L3).
 RelReq(Mention, L3).
 RelReq(WonAcademyAward, L3).
-SlotClass(ActedIn, Arg1, entity).
-SlotClass(ActedIn, Arg2, entity).
-SlotClass(KnownFor, Arg1, entity).
-SlotClass(KnownFor, Arg2, entity).
+SlotClass(Acted__in, Arg1, entity).
+SlotClass(Acted__in, Arg2, entity).
+SlotClass(Known__for, Arg1, entity).
+SlotClass(Known__for, Arg2, entity).
 SlotClass(Mention, Arg1, entity).
 SlotClass(WonAcademyAward, Arg1, entity).
 SlotClass(WonAcademyAward, Arg2, entity).

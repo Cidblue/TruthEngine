@@ -2,7 +2,7 @@
 # (docs/TruthEngine_Design.md section 4). Do not edit by hand; regenerate.
 # FEVER claim 185733 (gold: REFUTES)
 # claim text: Mani Ratnam is widely credited with altering the profile of Indian cuisine.
-# query: CreditedWithAltering(Mani Ratnam, profile of Indian cuisine) functional=False
+# query: Credited[with altering](Mani Ratnam, profile of Indian cuisine) functional=False
 # declarations: 6 from auto-generated
 # DocText: 1 evidence sentence(s) as corpus text (scope f slice 6)
 

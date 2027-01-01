@@ -2,7 +2,7 @@
 # (docs/TruthEngine_Design.md section 4). Do not edit by hand; regenerate.
 # FEVER claim 90589 (gold: REFUTES)
 # claim text: Francis I of France was born in December.
-# query: BornInMonth(Francis I of France, December) functional=True
+# query: Born[in month](Francis I of France, December) functional=True
 # declarations: 6 from auto-generated
 # DocText: 1 evidence sentence(s) as corpus text (scope f slice 6)
 
@@ -13,10 +13,10 @@ BeforeC(x, z) <- BeforeC(x, y), BeforeC(y, z).
 # Timeline (consecutive Before facts)
 
 # Assertions (natural fact + provenance rows)
-BornOn(E00, E01, T00).
+Born__on(E00, E01, T00).
 Prov(P0001).
 ProvSrc(P0001, S1).
-ProvRel(P0001, BornOn).
+ProvRel(P0001, Born__on).
 ProvArg1(P0001, E00).
 ProvArg2(P0001, E01).
 ProvTime(P0001, T00).
@@ -35,8 +35,8 @@ MentionText(E00, francis_i_of_france).
 MentionText(E02, december).
 
 # Schema conventions (E3.5 scope c) — declarations, not assertions
-SchemaArg2(BornOn).
-SchemaTime(BornOn).
+SchemaArg2(Born__on).
+SchemaTime(Born__on).
 EntityClass(E00, entity).
 EntityClass(E01, entity).
 EntityClass(E02, entity).
@@ -45,10 +45,10 @@ EntityClass(T00, time).
 
 # Declared conventions (Phase 2 intake) — declarations, not assertions
 SourceRank(S1, L3).
-RelReq(BornOn, L3).
+RelReq(Born__on, L3).
 RelReq(Mention, L3).
-SlotClass(BornOn, Arg1, entity).
-SlotClass(BornOn, Arg2, entity).
+SlotClass(Born__on, Arg1, entity).
+SlotClass(Born__on, Arg2, entity).
 SlotClass(Mention, Arg1, entity).
 
 # Acquisition floor (design 4.1a, memo section 2, Oct 6 2026)

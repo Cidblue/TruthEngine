@@ -1,7 +1,7 @@
 # TruthEngine Program — Address Sonnet 5.5 Architecture Critique (2026-12-14)
 
 **Date:** 2026-12-14  
-**Status:** OPEN — Targets 1-12 complete (Target 12: complementary layer evaluation, done 2027-01-01); Target 13 (relation + modifier schema restructure) UNDEFERRED 2027-01-01 — PENDING  
+**Status:** PRODUCTION TARGETS COMPLETE — Targets 1-13 complete (Target 13: relation + modifier schema restructure, done 2027-01-01)  
 **Parent:** Conversation with Sonnet 5.5 (architecture critique of TruthEngine)  
 **Related program:** docs/memory/program_truth_engine_upgrade_20261214.md (PARKED — Targets 1-2 complete, Targets 3-4 pending; will resume after this program)
 
@@ -257,7 +257,7 @@ Sonnet reviewed the system architecture and identified critical validity threats
 
 ---
 
-### Target 13 — Restructure relation schema: relation + modifier — PRODUCTION (UNDEFERRED 2027-01-01)
+### Target 13 — Restructure relation schema: relation + modifier — PRODUCTION (COMPLETE 2027-01-01)
 
 **Root cause:** Multi-word relation names ("BornIn", "CompetesInConference") fuse verb + preposition + object type into one brittle identifier. Preposition nuance ("in" vs "at" vs "on") has no structural home.
 
@@ -270,17 +270,17 @@ Sonnet reviewed the system architecture and identified critical validity threats
 }
 ```
 
-**Fix (undeferred 2027-01-01 — pending):**
-- [ ] Redesign extraction JSON schema to include optional `modifier` field
-- [ ] Update `emit` to handle `relation` + `modifier` instead of fused relation names
-- [ ] Update `truth_verify.c` to match on `relation` + `modifier` pair
-- [ ] Update synonymy layer to operate on `relation` only; compare `modifier` structurally
-- [ ] Decompose existing multi-word relation names or keep as aliases
-- [ ] Update external extraction prompt to use new schema
+**Fix (2027-01-01 — all done):**
+- [x] Redesign extraction JSON schema to include optional `modifier` field
+- [x] Update `emit` to handle `relation` + `modifier` instead of fused relation names
+- [x] Update `truth_verify.c` to match on `relation` + `modifier` pair
+- [x] Update synonymy layer to operate on `relation` only; compare `modifier` structurally
+- [x] Decompose existing multi-word relation names or keep as aliases
+- [x] Update external extraction prompt to use new schema (template contract instructions)
 
 **Acceptance:** Relation names are single words; prepositions/modifiers carried in separate field; "BornIn" and "BornAt" both map to relation="Born" with different modifiers.
 
-**Status (2027-01-01):** Undeferred per user directive; this is the next target. It is a schema change affecting extraction, emit, verify, and synonymy.
+**Result (2027-01-01):** COMPLETE. Schema: `relation` (single-word base) + optional `modifier` in extraction JSON (updated `truth_fever.py` and `truth_hallumix.py` emit, `truth_ingest.validate_records`, and the template contract `truth_extract_template.py` / `truth_extract_validate.py` — optional 10th claim field). Emit writes canonical predicate key `Base__modifier_atom` (`Born` + `in` → `Born__in`); legacy fused names split at the first preposition token (`BornIn` → `Born`/`in`, `BornAt` → `Born`/`at`, `StudiedAtSchool` → `Studied`/`at school`); names with no preposition stay unchanged as aliases. Manifest carries the pair as separate `rel` and `modifier` columns; `truth_verify.c` builds the pair key and matches only when base AND modifier agree. E2 synonymy/similarity compares the modifier structurally (exact match) and runs on the base relation only. FEVER re-emitted: 23/60 (38.33%), verdicts identical to the pre-change receipt; 3 UNKNOWN candidate scores became 0 (modifier gate / base-only similarity) with no flip. HalluMix legacy manifest/KBs unchanged: 11/12 (91.67%). Engine tests 340/340. Report: `docs/memory/eval_target13_schema_20270101.md`; fixture: `Born`+`in` matches, `Born`+`at` on the `in` object gives UNKNOWN. Limits: modifier synonym groups not implemented (exact structural match only); `extracted_claims.json` left unchanged (legacy names decomposed at emit, hash unchanged); static HalluMix KBs keep fused names as aliases; no repo prompt file existed — the template instructions are the extraction contract and now show the new schema.
 
 ---
 
@@ -319,6 +319,7 @@ This program **parks** `docs/memory/program_truth_engine_upgrade_20261214.md` (t
 | 2027-01-01 | Target 11 complete — detector marginal contribution on FEVER + HalluMix via `--disable` leave-one-out mask; 5 of 14 outpoints active; 9 parked (not cut) with reason and path; only #13 Added Inapplicable Data changes accuracy (HalluMix +8.33 pp); acceptance amended (parked, not cut); report `docs/memory/eval_target11_detectors_20270101.md`; tool `tools/detector_marginal.py`; OC-ORG-36 captured |
 | 2027-01-01 | Target 12 complete — symbolic layer as complementary layer: LLM raw-evidence baseline (Qwen2.5-0.5B-Instruct) 29/60 (48.33%), NLI baseline 39/60 (65.00%), symbolic 23/60 (38.33%); complement rules +0.00 / +1.67 pp; audit/provenance value documented; decision KEEP as complementary audit layer, not accuracy driver; report `docs/memory/eval_target12_complementary_20270101.md`; tool `tools/complementary_eval.py`; OC-ORG-37 captured; production targets 1-12 complete |
 | 2027-01-01 | Target 13 UNDEFERRED per user directive (relation + modifier schema restructure now pending); Target 12 declared the standing repeatable complementary-layer benchmark to re-run when detectors improve |
+| 2027-01-01 | Target 13 complete — relation + modifier schema restructure: extraction JSON optional `modifier`; emit splits legacy names at first preposition (BornIn→Born+in, BornAt→Born+at) and emits predicate key Base__modifier; manifest carries rel + modifier columns; truth_verify matches base AND modifier pair; E2 compares modifier structurally and runs synonymy on base relation only; FEVER re-emitted 23/60 with identical verdicts (3 UNKNOWN candidate scores → 0); HalluMix legacy 11/12; engine 340/340; report `docs/memory/eval_target13_schema_20270101.md`; OC-ORG-30 resolved; production targets 1-13 complete |
 
 ---
 

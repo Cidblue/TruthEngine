@@ -2,7 +2,7 @@
 # (docs/TruthEngine_Design.md section 4). Do not edit by hand; regenerate.
 # FEVER claim 183593 (gold: REFUTES)
 # claim text: Finding Dory was written by Harry S. Truman.
-# query: WrittenBy(Finding Dory, Harry S. Truman) functional=True
+# query: Written[by](Finding Dory, Harry S. Truman) functional=True
 # ProvTime mining: 1 record(s) timed from evidence sentence pools (sole-date rule)
 # declarations: 9 from auto-generated
 # DocText: 1 evidence sentence(s) as corpus text (scope f slice 6)
@@ -14,17 +14,17 @@ BeforeC(x, z) <- BeforeC(x, y), BeforeC(y, z).
 # Timeline (consecutive Before facts)
 
 # Assertions (natural fact + provenance rows)
-ProducedBy(E00, E01).
+Produced__by(E00, E01).
 Prov(P0001).
 ProvSrc(P0001, S1).
-ProvRel(P0001, ProducedBy).
+ProvRel(P0001, Produced__by).
 ProvArg1(P0001, E00).
 ProvArg2(P0001, E01).
 ProvTime(P0001, T00).
-IsSequelTo(E00, E02, T00).
+IsSequel__to(E00, E02, T00).
 Prov(P0002).
 ProvSrc(P0002, S1).
-ProvRel(P0002, IsSequelTo).
+ProvRel(P0002, IsSequel__to).
 ProvArg1(P0002, E00).
 ProvArg2(P0002, E02).
 ProvTime(P0002, T00).
@@ -45,10 +45,10 @@ MentionText(E02, finding_nemo).
 MentionText(E03, harry_s_truman).
 
 # Schema conventions (E3.5 scope c) — declarations, not assertions
-SchemaArg2(IsSequelTo).
-SchemaArg2(ProducedBy).
-SchemaTime(IsSequelTo).
-SchemaTime(ProducedBy).
+SchemaArg2(IsSequel__to).
+SchemaArg2(Produced__by).
+SchemaTime(IsSequel__to).
+SchemaTime(Produced__by).
 EntityClass(E00, entity).
 EntityClass(E01, entity).
 EntityClass(E02, entity).
@@ -58,14 +58,14 @@ EntityClass(T00, time).
 
 # Declared conventions (Phase 2 intake) — declarations, not assertions
 SourceRank(S1, L3).
-RelReq(IsSequelTo, L3).
+RelReq(IsSequel__to, L3).
 RelReq(Mention, L3).
-RelReq(ProducedBy, L3).
-SlotClass(IsSequelTo, Arg1, entity).
-SlotClass(IsSequelTo, Arg2, entity).
+RelReq(Produced__by, L3).
+SlotClass(IsSequel__to, Arg1, entity).
+SlotClass(IsSequel__to, Arg2, entity).
 SlotClass(Mention, Arg1, entity).
-SlotClass(ProducedBy, Arg1, entity).
-SlotClass(ProducedBy, Arg2, entity).
+SlotClass(Produced__by, Arg1, entity).
+SlotClass(Produced__by, Arg2, entity).
 
 # Acquisition floor (design 4.1a, memo section 2, Oct 6 2026)
 EntityClass(AcqFEVER, source).

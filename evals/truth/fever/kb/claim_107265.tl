@@ -2,7 +2,7 @@
 # (docs/TruthEngine_Design.md section 4). Do not edit by hand; regenerate.
 # FEVER claim 107265 (gold: NOT ENOUGH INFO)
 # claim text: Sora (Kingdom Hearts) searches for his enemies in the world of Kingdom Hearts.
-# query: SearchesFor(Sora (Kingdom Hearts), enemies in the world of Kingdom Hearts) functional=False
+# query: Searches[for](Sora (Kingdom Hearts), enemies in the world of Kingdom Hearts) functional=False
 # declarations: 2 from auto-generated
 
 # Assertions (natural fact + provenance rows)

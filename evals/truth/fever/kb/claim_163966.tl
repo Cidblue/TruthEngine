@@ -2,7 +2,7 @@
 # (docs/TruthEngine_Design.md section 4). Do not edit by hand; regenerate.
 # FEVER claim 163966 (gold: NOT ENOUGH INFO)
 # claim text: Veeram was produced by Vijaya Productions in 2014.
-# query: ProducedBy(Veeram, Vijaya Productions) functional=False
+# query: Produced[by](Veeram, Vijaya Productions) functional=False
 # declarations: 2 from auto-generated
 
 # Assertions (natural fact + provenance rows)

@@ -2,7 +2,7 @@
 # (docs/TruthEngine_Design.md section 4). Do not edit by hand; regenerate.
 # FEVER claim 152037 (gold: NOT ENOUGH INFO)
 # claim text: Victoria Palace Theatre is in a subsection located close to the center of London.
-# query: LocatedIn(Victoria Palace Theatre, subsection close to the center of London) functional=False
+# query: Located[in](Victoria Palace Theatre, subsection close to the center of London) functional=False
 # declarations: 2 from auto-generated
 
 # Assertions (natural fact + provenance rows)

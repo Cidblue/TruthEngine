@@ -1,8 +1,8 @@
 # TruthEngine — Current Status (Single Source of Truth)
 
 **Date:** 2027-01-01  
-**Status:** Program OPEN — Address Sonnet 5.5 Architecture Critique (docs/memory/program_sonnet_critique_20261214.md): Targets 1-12 complete, Target 13 undeferred (pending)  
-**Ready for new evaluation/program/checklist:** NO — active program in progress (Sonnet critique Target 13 pending); parked upgrade program still has Targets 3-4 pending
+**Status:** Program PRODUCTION TARGETS COMPLETE — Address Sonnet 5.5 Architecture Critique (docs/memory/program_sonnet_critique_20261214.md): Targets 1-13 complete  
+**Ready for new evaluation/program/checklist:** YES — Sonnet critique production targets 1-13 complete; parked upgrade program still has Targets 3-4 pending
 
 **Current stats (verified 2026-12-31):**
 - Engine acceptance tests: **340/340** (`bin_truth_engine_test.exe`, run 2026-12-31)
@@ -15,7 +15,7 @@
 
 **Latest evaluation (2026-12-14):** Full Data Series re-evaluation of Sophontic vs TruthEngine completed. Stats at that time: FEVER 58/60 (label-aware baseline, since superseded), HalluMix 11/12, engine tests 340/340. Upgrade program created with 4 terminable targets (Target 1 = end-to-end SHA-256 verification script; Target 2 = convention declarations auto-generation in pipeline). Targets 1-2 COMPLETE. Targets 3-4 PARKED pending Sonnet critique response.
 
-**Active program (docs/memory/program_sonnet_critique_20261214.md):** 13 targets: Targets 1-12 COMPLETE (extraction blindness, RNG bug, synonym leakage, NEI vacuum, Wrong Target artifact, confidence tier calibration, verdict derivation + buffers, header bug, docs drift, baseline comparison, detector marginal contribution, complementary layer evaluation); Target 13 (relation+modifier schema restructure) UNDEFERRED 2027-01-01 — PENDING (next target). Open ingestion issues tracked as OC-ORG-28 (manual patch invalidates reproducibility), OC-ORG-29 (LLM extraction vs deterministic parsing), OC-ORG-30 (multi-word relation names brittle).
+**Active program (docs/memory/program_sonnet_critique_20261214.md):** 13 targets: Targets 1-13 COMPLETE (extraction blindness, RNG bug, synonym leakage, NEI vacuum, Wrong Target artifact, confidence tier calibration, verdict derivation + buffers, header bug, docs drift, baseline comparison, detector marginal contribution, complementary layer evaluation, relation+modifier schema restructure). Open ingestion issues tracked as OC-ORG-28 (manual patch invalidates reproducibility), OC-ORG-29 (LLM extraction vs deterministic parsing); OC-ORG-30 (multi-word relation names brittle) resolved by Target 13.
 
 **Parked program (docs/memory/program_truth_engine_upgrade_20261214.md):** Sophontic-inspired upgrade program. Targets 1-2 COMPLETE. Targets 3-4 (negative control backends, constructive impostor separation) PENDING — will resume after Sonnet critique program completes.
 
@@ -25,7 +25,7 @@
 
 ## Executive Summary
 
-The TruthEngine project is in a **stable, self-auditing state**. The build is green, engine tests pass 340/340 (verified 2026-12-31), sem_synonymy tests pass 0 failures (202 terms), FEVER is 23/60 (38.33%) under blind extraction, HalluMix is 11/12 (91.67%), and the bench detects all 9 injection types with clean corpus 0 FP. The Sonnet critique response program: targets 1-12 are complete; Target 13 (relation + modifier schema restructure) is undeferred and pending. The reorganization program (Program_Reorganization.md) is complete. 47 outpoint cases are captured in docs/memory/outpoint_exemplars.md.
+The TruthEngine project is in a **stable, self-auditing state**. The build is green, engine tests pass 340/340 (verified 2026-12-31), sem_synonymy tests pass 0 failures (202 terms), FEVER is 23/60 (38.33%) under blind extraction, HalluMix is 11/12 (91.67%), and the bench detects all 9 injection types with clean corpus 0 FP. The Sonnet critique response program: targets 1-13 are complete. The reorganization program (Program_Reorganization.md) is complete. 47 outpoint cases are captured in docs/memory/outpoint_exemplars.md.
 
 **Upgrade program targets (docs/memory/program_truth_engine_upgrade_20261214.md):**
 - Target 1 — End-to-end SHA-256 verification script: COMPLETE (`tools/truth_verify_chain.py`, verified on FEVER + HalluMix)
@@ -84,9 +84,9 @@ These items remain from the reorganization checklist but are **not blocking** an
 
 ## Can We Start a New Program/Checklist?
 
-**NO.** The Sonnet critique program is open again: Target 13 (relation + modifier schema restructure) was undeferred on 2027-01-01 and is pending. The parked upgrade program (`program_truth_engine_upgrade_20261214.md`) still has Targets 3-4 pending.
+**YES.** The Sonnet critique production targets 1-13 are complete (Target 13 relation + modifier schema restructure done 2027-01-01). The parked upgrade program (`program_truth_engine_upgrade_20261214.md`) still has Targets 3-4 pending if you choose to resume it.
 
-**Next step:** start Target 13 (relation + modifier schema restructure) in `docs/memory/program_sonnet_critique_20261214.md`.
+**Next step:** run the DS 31 closeout and archive the Sonnet critique program per DS 31 when you choose, or resume the parked upgrade program.
 
 **When the program is complete:** move it to `archive/programs/` per DS 31.
 
@@ -132,3 +132,4 @@ These items remain from the reorganization checklist but are **not blocking** an
 | 2027-01-01 | Target 11 complete — detector marginal contribution via `--disable` leave-one-out mask on FEVER + HalluMix; 5 of 14 outpoints active, 9 parked (not cut) with reason and path; only #13 Added Inapplicable Data changes accuracy (HalluMix +8.33 pp); acceptance amended (parked, not cut); receipts `evals/truth/detector_marginal/`; report `docs/memory/eval_target11_detectors_20270101.md`; tool `tools/detector_marginal.py`; OC-ORG-36 captured |
 | 2027-01-01 | Target 12 complete — symbolic layer as complementary layer: LLM raw-evidence baseline (Qwen2.5-0.5B-Instruct) 29/60 (48.33%, CI [36.18, 60.69]), NLI baseline 39/60 (65.00%), symbolic 23/60 (38.33%); complement rules +0.00 / +1.67 pp; audit/provenance value documented; decision KEEP symbolic layer as complementary audit layer, not accuracy driver; receipts `evals/truth/fever/complementary/`; report `docs/memory/eval_target12_complementary_20270101.md`; tool `tools/complementary_eval.py`; OC-ORG-37 captured; production targets 1-12 complete |
 | 2027-01-01 | Target 13 undeferred (relation + modifier schema restructure now pending); Target 12 declared the standing repeatable complementary-layer benchmark to re-run when detectors improve |
+| 2027-01-01 | Target 13 complete — relation + modifier schema restructure: extraction JSON optional `modifier`; emit splits legacy names at first preposition (BornIn→Born+in, BornAt→Born+at) and emits predicate key Base__modifier; manifest carries rel + modifier columns; truth_verify matches base AND modifier pair; E2 compares modifier structurally and runs synonymy on base relation only; FEVER re-emitted 23/60 with identical verdicts; HalluMix legacy 11/12; engine 340/340; report `docs/memory/eval_target13_schema_20270101.md`; OC-ORG-30 resolved; production targets 1-13 complete |

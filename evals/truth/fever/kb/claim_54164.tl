@@ -25,17 +25,17 @@ ProvSrc(P0002, S1).
 ProvRel(P0002, Profession).
 ProvArg1(P0002, E00).
 ProvArg2(P0002, E01).
-StarredIn(E00, E02, T01).
+Starred__in(E00, E02, T01).
 Prov(P0003).
 ProvSrc(P0003, S1).
-ProvRel(P0003, StarredIn).
+ProvRel(P0003, Starred__in).
 ProvArg1(P0003, E00).
 ProvArg2(P0003, E02).
 ProvTime(P0003, T01).
-StarredIn(E00, E03, T00).
+Starred__in(E00, E03, T00).
 Prov(P0004).
 ProvSrc(P0004, S2).
-ProvRel(P0004, StarredIn).
+ProvRel(P0004, Starred__in).
 ProvArg1(P0004, E00).
 ProvArg2(P0004, E03).
 ProvTime(P0004, T00).
@@ -60,8 +60,8 @@ MentionText(E03, act_of_violence).
 
 # Schema conventions (E3.5 scope c) — declarations, not assertions
 SchemaArg2(Profession).
-SchemaArg2(StarredIn).
-SchemaTime(StarredIn).
+SchemaArg2(Starred__in).
+SchemaTime(Starred__in).
 EntityClass(E00, entity).
 EntityClass(E01, entity).
 EntityClass(E02, entity).
@@ -77,13 +77,13 @@ SourceRank(S2, L3).
 RelReq(IsActress, L3).
 RelReq(Mention, L3).
 RelReq(Profession, L3).
-RelReq(StarredIn, L3).
+RelReq(Starred__in, L3).
 SlotClass(IsActress, Arg1, entity).
 SlotClass(Mention, Arg1, entity).
 SlotClass(Profession, Arg1, entity).
 SlotClass(Profession, Arg2, entity).
-SlotClass(StarredIn, Arg1, entity).
-SlotClass(StarredIn, Arg2, entity).
+SlotClass(Starred__in, Arg1, entity).
+SlotClass(Starred__in, Arg2, entity).
 
 # Acquisition floor (design 4.1a, memo section 2, Oct 6 2026)
 EntityClass(AcqFEVER, source).

@@ -2,7 +2,7 @@
 # (docs/TruthEngine_Design.md section 4). Do not edit by hand; regenerate.
 # FEVER claim 72578 (gold: SUPPORTS)
 # claim text: The Greek language has speakers in Albania.
-# query: HasSpeakersIn(Greek language, Albania) functional=False
+# query: HasSpeakers[in](Greek language, Albania) functional=False
 # declarations: 6 from auto-generated
 # DocText: 1 evidence sentence(s) as corpus text (scope f slice 6)
 

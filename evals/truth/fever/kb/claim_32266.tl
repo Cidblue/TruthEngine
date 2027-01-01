@@ -2,7 +2,7 @@
 # (docs/TruthEngine_Design.md section 4). Do not edit by hand; regenerate.
 # FEVER claim 32266 (gold: NOT ENOUGH INFO)
 # claim text: Colin Kaepernick became a starter during the 49ers 63rd season in the Republican Party.
-# query: BecameStarterDuring(Colin Kaepernick, 49ers 63rd season in the Republican Party) functional=False
+# query: BecameStarter[during](Colin Kaepernick, 49ers 63rd season in the Republican Party) functional=False
 # declarations: 2 from auto-generated
 
 # Assertions (natural fact + provenance rows)

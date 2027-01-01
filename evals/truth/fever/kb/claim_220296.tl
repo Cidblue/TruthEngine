@@ -2,7 +2,7 @@
 # (docs/TruthEngine_Design.md section 4). Do not edit by hand; regenerate.
 # FEVER claim 220296 (gold: REFUTES)
 # claim text: Bullitt is a movie directed by Phillip D'Antoni.
-# query: DirectedBy(Bullitt, Phillip D'Antoni) functional=True
+# query: Directed[by](Bullitt, Phillip D'Antoni) functional=True
 # ProvTime mining: 1 record(s) timed from evidence sentence pools (sole-date rule)
 # declarations: 6 from auto-generated
 # DocText: 1 evidence sentence(s) as corpus text (scope f slice 6)
@@ -14,17 +14,17 @@ BeforeC(x, z) <- BeforeC(x, y), BeforeC(y, z).
 # Timeline (consecutive Before facts)
 
 # Assertions (natural fact + provenance rows)
-DirectedBy(E00, E01, T00).
+Directed__by(E00, E01, T00).
 Prov(P0001).
 ProvSrc(P0001, S1).
-ProvRel(P0001, DirectedBy).
+ProvRel(P0001, Directed__by).
 ProvArg1(P0001, E00).
 ProvArg2(P0001, E01).
 ProvTime(P0001, T00).
-!DirectedBy(E00, E02).
+!Directed__by(E00, E02).
 Prov(P0002).
 ProvSrc(P0002, S1).
-ProvRel(P0002, DirectedBy).
+ProvRel(P0002, Directed__by).
 ProvArg1(P0002, E00).
 ProvArg2(P0002, E02).
 ProvTime(P0002, T00).
@@ -45,8 +45,8 @@ MentionText(E01, peter_yates).
 MentionText(E02, phillip_d_antoni).
 
 # Schema conventions (E3.5 scope c) — declarations, not assertions
-SchemaArg2(DirectedBy).
-SchemaTime(DirectedBy).
+SchemaArg2(Directed__by).
+SchemaTime(Directed__by).
 EntityClass(E00, entity).
 EntityClass(E01, entity).
 EntityClass(E02, entity).
@@ -55,10 +55,10 @@ EntityClass(T00, time).
 
 # Declared conventions (Phase 2 intake) — declarations, not assertions
 SourceRank(S1, L3).
-RelReq(DirectedBy, L3).
+RelReq(Directed__by, L3).
 RelReq(Mention, L3).
-SlotClass(DirectedBy, Arg1, entity).
-SlotClass(DirectedBy, Arg2, entity).
+SlotClass(Directed__by, Arg1, entity).
+SlotClass(Directed__by, Arg2, entity).
 SlotClass(Mention, Arg1, entity).
 
 # Acquisition floor (design 4.1a, memo section 2, Oct 6 2026)

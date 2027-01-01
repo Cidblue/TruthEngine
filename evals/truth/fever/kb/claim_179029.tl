@@ -2,21 +2,21 @@
 # (docs/TruthEngine_Design.md section 4). Do not edit by hand; regenerate.
 # FEVER claim 179029 (gold: SUPPORTS)
 # claim text: Steve Ditko studied at school.
-# query: StudiedAtSchool(Steve Ditko) functional=False
+# query: Studied[at school](Steve Ditko) functional=False
 # declarations: 9 from auto-generated
 # DocText: 1 evidence sentence(s) as corpus text (scope f slice 6)
 
 # Assertions (natural fact + provenance rows)
-StudiedUnder(E00, E01).
+Studied__under(E00, E01).
 Prov(P0001).
 ProvSrc(P0001, S1).
-ProvRel(P0001, StudiedUnder).
+ProvRel(P0001, Studied__under).
 ProvArg1(P0001, E00).
 ProvArg2(P0001, E01).
-StudiedAtSchool(E00, E02).
+Studied__at_school(E00, E02).
 Prov(P0002).
 ProvSrc(P0002, S1).
-ProvRel(P0002, StudiedAtSchool).
+ProvRel(P0002, Studied__at_school).
 ProvArg1(P0002, E00).
 ProvArg2(P0002, E02).
 Mention(E03).
@@ -32,8 +32,8 @@ MentionText(E02, cartoonist_and_illustrators_school).
 MentionText(E03, steve_ditko).
 
 # Schema conventions (E3.5 scope c) — declarations, not assertions
-SchemaArg2(StudiedAtSchool).
-SchemaArg2(StudiedUnder).
+SchemaArg2(Studied__at_school).
+SchemaArg2(Studied__under).
 EntityClass(E00, entity).
 EntityClass(E01, entity).
 EntityClass(E02, entity).
@@ -43,13 +43,13 @@ EntityClass(S1, source).
 # Declared conventions (Phase 2 intake) — declarations, not assertions
 SourceRank(S1, L3).
 RelReq(Mention, L3).
-RelReq(StudiedAtSchool, L3).
-RelReq(StudiedUnder, L3).
+RelReq(Studied__at_school, L3).
+RelReq(Studied__under, L3).
 SlotClass(Mention, Arg1, entity).
-SlotClass(StudiedAtSchool, Arg1, entity).
-SlotClass(StudiedAtSchool, Arg2, entity).
-SlotClass(StudiedUnder, Arg1, entity).
-SlotClass(StudiedUnder, Arg2, entity).
+SlotClass(Studied__at_school, Arg1, entity).
+SlotClass(Studied__at_school, Arg2, entity).
+SlotClass(Studied__under, Arg1, entity).
+SlotClass(Studied__under, Arg2, entity).
 
 # Acquisition floor (design 4.1a, memo section 2, Oct 6 2026)
 EntityClass(AcqFEVER, source).

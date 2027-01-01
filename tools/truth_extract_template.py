@@ -169,23 +169,29 @@ CLASSES:
 ## INSTRUCTIONS — CLAIMS
 ## One claim per line, fields separated by " | ":
 ##   RELATION | arg1 | arg2 | TIME_REF | SOURCE_REF | negated | confidence
-##   RELATION   identifier; first letter uppercased by the validator.
+##   RELATION   single-word base relation identifier (e.g. Born, Competes);
+##              first letter uppercased by the validator. A legacy fused
+##              name (e.g. BornIn) is split at the first preposition token.
+##   modifier   optional LAST field: the separate preposition/role phrase
+##              (e.g. in, at, on, "at school"). Omit or "-" for none.
 ##   arg1, arg2 arg2 optional for unary relations (use "-" to omit).
 ##   TIME_REF   0-based index into your TIMES list, or "-" if none.
 ##   SOURCE_REF 0-based index into your SOURCES list, or "-" if none.
 ##   negated    y (explicitly negated claim) or n.
 ##   confidence high | medium | low — how sure the extractor is.
-## Optional 8th/9th fields — use them only when they apply:
+## Optional 8th/9th/10th fields — use them only when they apply:
 ##   END_REF    TIMES index closing the record's event window ("-" = open).
 ##              Requires TIME_REF. The window is measured in Before-chain
 ##              steps against a declared ExpectedWindow.
 ##   time_prov_only  y/n: the time dates the RECORD (prov level only — the
 ##              fact keeps its arity). Omit ("-" or "n") when the time is
 ##              part of the relation itself.
+##   modifier   optional 10th field: separate preposition/role phrase
+##              (in, at, on, "at school"); RELATION stays the base word.
 ## Max {max_claims} claims.
 
 CLAIMS:
-# RELATION | arg1 | arg2 | TIME_REF | SOURCE_REF | neg | confidence [| END_REF [| time_prov_only]]
+# RELATION | arg1 | arg2 | TIME_REF | SOURCE_REF | neg | confidence [| END_REF [| time_prov_only [| modifier]]]
 """
 
 

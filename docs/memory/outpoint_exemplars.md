@@ -693,7 +693,7 @@ This allows:
 
 **KU if partial:** What modifier vocabulary to support; how to handle relations that genuinely have no preposition; whether existing multi-word relation names (BornIn, etc.) should be decomposed or kept as aliases.
 
-**Resolution status:** OPEN — documented as ideal scene direction, not yet implemented. Should be addressed before scaling extraction beyond FEVER subset.
+**Resolution status:** RESOLVED 2027-01-01 (Target 13) — extraction JSON supports `relation` + optional `modifier`; legacy fused names decompose at emit (`BornIn` → `Born`/`in`, `BornAt` → `Born`/`at`); engine predicate key is `Base__modifier_atom`; manifest carries `rel` + `modifier`; verify matches the pair; synonymy runs on the base relation after a structural modifier gate. Report: `docs/memory/eval_target13_schema_20270101.md`.
 
 ---
 

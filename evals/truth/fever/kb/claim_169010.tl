@@ -2,7 +2,7 @@
 # (docs/TruthEngine_Design.md section 4). Do not edit by hand; regenerate.
 # FEVER claim 169010 (gold: NOT ENOUGH INFO)
 # claim text: After the first Prime Minister of India, Manmohan Singh was a prime minister.
-# query: WasPrimeMinisterAfter(Manmohan Singh, first Prime Minister of India) functional=False
+# query: WasPrimeMinister[after](Manmohan Singh, first Prime Minister of India) functional=False
 # declarations: 2 from auto-generated
 
 # Assertions (natural fact + provenance rows)

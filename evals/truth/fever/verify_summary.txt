@@ -35,15 +35,12 @@ E2 semantic fallback (v2):
     22195 (gold SUPPORTS): matched_rel= sim=0.0000 tlq=0.0000 score=0.0000 mass=0.0000
     53675 (gold SUPPORTS): matched_rel= sim=0.0000 tlq=0.0000 score=0.0000 mass=0.0000
     100038 (gold SUPPORTS): matched_rel= sim=0.0000 tlq=0.0000 score=0.0000 mass=0.0000
-    55444 (gold SUPPORTS): matched_rel=SpecialisesIn sim=0.1250 tlq=0.1365 score=0.1000 mass=0.0279
     122673 (gold SUPPORTS): matched_rel= sim=0.0000 tlq=0.0000 score=0.0000 mass=0.0000
     56396 (gold SUPPORTS): matched_rel= sim=0.0000 tlq=0.0000 score=0.0000 mass=0.0000
     37768 (gold SUPPORTS): matched_rel=IsRapper sim=0.1818 tlq=1.0000 score=0.1818 mass=0.2761
     33112 (gold REFUTES): matched_rel= sim=0.0000 tlq=0.0000 score=0.0000 mass=0.0000
     149492 (gold REFUTES): matched_rel= sim=0.0000 tlq=0.0000 score=0.0000 mass=0.0000
     43608 (gold REFUTES): matched_rel= sim=0.0000 tlq=0.0000 score=0.0000 mass=0.0000
-    183593 (gold REFUTES): matched_rel=ProducedBy sim=0.1176 tlq=0.1737 score=0.0941 mass=0.0436
-    185733 (gold REFUTES): matched_rel=IsDirector sim=0.1600 tlq=-0.1047 score=0.1280 mass=0.0440
     97418 (gold REFUTES): matched_rel=IsProfessionalWrestler sim=0.2143 tlq=1.0000 score=0.2143 mass=0.3946
     100323 (gold NOT ENOUGH INFO): matched_rel= sim=0.0000 tlq=0.0000 score=0.0000 mass=0.0000
     101359 (gold NOT ENOUGH INFO): matched_rel= sim=0.0000 tlq=0.0000 score=0.0000 mass=0.0000

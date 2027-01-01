@@ -2,7 +2,7 @@
 # (docs/TruthEngine_Design.md section 4). Do not edit by hand; regenerate.
 # FEVER claim 104152 (gold: REFUTES)
 # claim text: French Indochina was a grouping of French colonial dogs in Southeast Asia.
-# query: WasGroupingOf(French Indochina, French colonial dogs in Southeast Asia) functional=True
+# query: WasGrouping[of](French Indochina, French colonial dogs in Southeast Asia) functional=True
 # declarations: 6 from auto-generated
 # DocText: 1 evidence sentence(s) as corpus text (scope f slice 6)
 
@@ -13,10 +13,10 @@ BeforeC(x, z) <- BeforeC(x, y), BeforeC(y, z).
 # Timeline (consecutive Before facts)
 
 # Assertions (natural fact + provenance rows)
-WasGroupOf(E00, E01, T00).
+WasGroup__of(E00, E01, T00).
 Prov(P0001).
 ProvSrc(P0001, S1).
-ProvRel(P0001, WasGroupOf).
+ProvRel(P0001, WasGroup__of).
 ProvArg1(P0001, E00).
 ProvArg2(P0001, E01).
 ProvTime(P0001, T00).
@@ -36,8 +36,8 @@ MentionText(E01, french_dependent_territories_in_southeast_asia).
 MentionText(E02, french_colonial_dogs_in_southeast_asia).
 
 # Schema conventions (E3.5 scope c) — declarations, not assertions
-SchemaArg2(WasGroupOf).
-SchemaTime(WasGroupOf).
+SchemaArg2(WasGroup__of).
+SchemaTime(WasGroup__of).
 EntityClass(E00, entity).
 EntityClass(E01, entity).
 EntityClass(E02, entity).
@@ -47,10 +47,10 @@ EntityClass(T00, time).
 # Declared conventions (Phase 2 intake) — declarations, not assertions
 SourceRank(S1, L3).
 RelReq(Mention, L3).
-RelReq(WasGroupOf, L3).
+RelReq(WasGroup__of, L3).
 SlotClass(Mention, Arg1, entity).
-SlotClass(WasGroupOf, Arg1, entity).
-SlotClass(WasGroupOf, Arg2, entity).
+SlotClass(WasGroup__of, Arg1, entity).
+SlotClass(WasGroup__of, Arg2, entity).
 
 # Acquisition floor (design 4.1a, memo section 2, Oct 6 2026)
 EntityClass(AcqFEVER, source).

@@ -2,7 +2,7 @@
 # (docs/TruthEngine_Design.md section 4). Do not edit by hand; regenerate.
 # FEVER claim 165874 (gold: NOT ENOUGH INFO)
 # claim text: Buffy Summers has been written by Sarah Michelle Gellar.
-# query: WrittenBy(Buffy Summers, Sarah Michelle Gellar) functional=True
+# query: Written[by](Buffy Summers, Sarah Michelle Gellar) functional=True
 # declarations: 2 from auto-generated
 
 # Assertions (natural fact + provenance rows)

@@ -10,11 +10,11 @@ Contains Layer 3 Python tools that communicate with Layer 2 ONLY via `.tl` / CSV
 
 ## Ownership
 
-- `truth_ingest.py` — CSV/JSON → .tl conversion with declaration and ordering flags (Phase C1)
-- `truth_extract_template.py` — Text → fill-in extraction template generator (Phase C2)
-- `truth_extract_validate.py` — Filled template → validated .tl (Phase C2)
-- `truth_fever.py` — FEVER JSONL → .tl with E3 contradiction mining + ProvTime mining (Pipeline 4)
-- `truth_hallumix.py` — HalluMix parquet → .tl (Pipeline 5)
+- `truth_ingest.py` — CSV/JSON → .tl conversion with declaration and ordering flags (Phase C1); relation + optional modifier schema, canonical predicate key `Base__modifier` (Target 13)
+- `truth_extract_template.py` — Text → fill-in extraction template generator (Phase C2; CLAIMS optional 10th `modifier` field, Target 13)
+- `truth_extract_validate.py` — Filled template → validated .tl (Phase C2; accepts optional `modifier` field)
+- `truth_fever.py` — FEVER JSONL → .tl with E3 contradiction mining + ProvTime mining (Pipeline 4); emit accepts `relation` + optional `modifier`, manifest has named `rel` + `modifier` columns (Target 13)
+- `truth_hallumix.py` — HalluMix parquet → .tl (Pipeline 5); same relation + modifier emit and named manifest columns as FEVER
 - `truth_grade_check.py` — Per-claim grading-export validator (schema truth-grades/1)
 - `truth_crossdoc.py` — Cross-document claim evaluation (Pipeline 6)
 - `truth_fever_mine_pairs.py` — Label-free FEVER paraphrase-pair miner (report-only)

@@ -2,7 +2,7 @@
 # (docs/TruthEngine_Design.md section 4). Do not edit by hand; regenerate.
 # FEVER claim 53675 (gold: SUPPORTS)
 # claim text: Birthday Song (2 Chainz song) was produced by Sonny Digital.
-# query: ProducedBy(Birthday Song (2 Chainz song), Sonny Digital) functional=False
+# query: Produced[by](Birthday Song (2 Chainz song), Sonny Digital) functional=False
 # declarations: 2 from auto-generated
 
 # Assertions (natural fact + provenance rows)

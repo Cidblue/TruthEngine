@@ -11,7 +11,7 @@ Holds FEVER (Fact Extraction and VERification) benchmark KB files, manifest, and
 ## Ownership
 
 - KB files (.tl) — Per-claim evidence knowledge bases
-- `manifest.tsv` — FEVER claim manifest
+- `manifest.tsv` — FEVER claim manifest (named columns: claim_id, kb_path, rel, modifier, arg1, arg2, functional, neg, gold, claim_text; relation predicate key `Base__modifier`, re-emitted 2027-01-01 Target 13)
 - `verify_results.csv` — Verification results per claim
 - `verify_summary.txt` — Summary of FEVER accuracy
 - `baseline/` — Target 10 baseline comparison receipts: `FREEZE.json`, `split_meta.json`, held-out split (512 claims, seed 20270101), NLI baseline results + summaries for dev60 and held-out; report `docs/memory/eval_target10_baseline_20270101.md`
