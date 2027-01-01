@@ -1,0 +1,17 @@
+META:
+source_file: claim_h007_source.txt
+extractor: LLM template fill (fresh HalluMix extraction 2027-01-01)
+date: 2027-01-01
+overall_confidence: medium
+
+ENTITIES:
+Adrin
+
+TIMES:
+
+SOURCES:
+HalluMix_h007
+
+CLAIMS:
+Smiled | Adrin | - | - | 0 | n | high
+BreathedHeavy | Adrin | - | - | 0 | n | high

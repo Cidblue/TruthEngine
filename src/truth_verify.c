@@ -3,7 +3,7 @@
  *
  * Date: 2026-12-04
  * Created: 2026-12-04
- * Revised: 2026-12-04
+ * Revised: 2027-01-01 (Target 3: canonical key via truth_atom_key)
  *
  * Reads a manifest (TSV, 8 fields, header names in this order: claim_id,
  * kb_path, rel, arg1, arg2, functional, neg, gold — OC-037) produced by
@@ -845,30 +845,19 @@ static int kb_row_resolve(KbCache *cache, const char *kb_field,
  * split, so pre-pass and loop cannot drift — is defined first. */
 static int split_tabs(char *line, char *fields[], int max_fields);
 
-/* --- Relation + modifier pair key (Target 13, 2027-01-01) --------------
+/* --- Relation + modifier pair key (Target 13; atom key Target 3) ------
  * The manifest carries `rel` (single-word base) and `modifier` (a separate
- * phrase). The canonical predicate key is base + "__" + modifier atom
- * (lowercase; non-alnum runs -> '_'), identical to tools/truth_ingest.py
- * relation_key(). Legacy fused manifests have no modifier column: their
- * `rel` is the whole name and the key is `rel` unchanged (aliases). */
+ * phrase). The canonical predicate key is base + "__" + modifier atom,
+ * delegated to truth_atom_key() (Layer 2, include/truth_engine.h) so the
+ * C and Python (tools/truth_ingest.py atom_key) definitions are one
+ * algorithm. Legacy fused manifests have no modifier column: their `rel` is
+ * the whole name and the key is `rel` unchanged (aliases). */
 static void rel_pair_key(const char *rel, const char *modifier,
                          char *out, size_t cap) {
-    char atom[64];
-    size_t n = 0;
-    int prev_us = 1;
-    if (!modifier || !modifier[0]) {
-        snprintf(out, cap, "%s", rel);
-        return;
-    }
-    for (const char *p = modifier; *p && n < sizeof(atom) - 1; p++) {
-        unsigned char c = (unsigned char)*p;
-        if (isalnum(c)) { atom[n++] = (char)tolower(c); prev_us = 0; }
-        else if (!prev_us) { atom[n++] = '_'; prev_us = 1; }
-    }
-    while (n > 0 && atom[n - 1] == '_') n--;
-    atom[n] = '\0';
-    if (n == 0) snprintf(out, cap, "%s", rel);
-    else snprintf(out, cap, "%s__%s", rel, atom);
+    const char *labels[1];
+    int n = 0;
+    if (modifier && modifier[0]) { labels[0] = modifier; n = 1; }
+    truth_atom_key(rel, labels, n, out, cap);
 }
 
 /* Split a canonical key at the FIRST "__" into base and modifier. Legacy
@@ -893,12 +882,14 @@ static void rel_split_key(const char *key, char *base, size_t cap,
  * every column, so `modifier` sits next to rel. */
 typedef struct {
     int id, kb, rel, mod, arg1, arg2, func, neg, gold, text;
+    int pred, arity, slots, atime, mods, sense;
 } ManifestCols;
 
 static void manifest_cols_legacy(ManifestCols *c) {
     c->id = 0; c->kb = 1; c->rel = 2; c->mod = -1;
     c->arg1 = 3; c->arg2 = 4; c->func = 5; c->neg = 6;
     c->gold = 7; c->text = 8;
+    c->pred = c->arity = c->slots = c->atime = c->mods = c->sense = -1;
 }
 
 static int manifest_header_cols(char *fields[], int nf, ManifestCols *c) {
@@ -916,6 +907,12 @@ static int manifest_header_cols(char *fields[], int nf, ManifestCols *c) {
         else if (strcmp(name, "neg") == 0) c->neg = i;
         else if (strcmp(name, "gold") == 0) c->gold = i;
         else if (strcmp(name, "claim_text") == 0) c->text = i;
+        else if (strcmp(name, "pred") == 0) c->pred = i;
+        else if (strcmp(name, "arity") == 0) c->arity = i;
+        else if (strcmp(name, "slots") == 0) c->slots = i;
+        else if (strcmp(name, "time") == 0) c->atime = i;
+        else if (strcmp(name, "mods") == 0) c->mods = i;
+        else if (strcmp(name, "sense") == 0) c->sense = i;
     }
     return 1;
 }
@@ -1130,8 +1127,8 @@ static int kb_startup_prepass(FILE *mf, KbCache *cache, int binary,
     char line[LINE_CAP];
     *why_out = NULL;
     while (fgets(line, sizeof(line), mf)) {
-        char *f[12];
-        int nf = split_tabs(line, f, 12);
+        char *f[24];
+        int nf = split_tabs(line, f, 24);
         if (nf < 2 || strcmp(f[0], "claim_id") == 0) continue;
         if (nf < 8) continue;                       /* malformed */
         if (!row_countable(nf, binary, col_field(f, nf, cols->gold))) continue;
@@ -1755,6 +1752,11 @@ int main(int argc, char **argv) {
 #define DEMOTED_CAP 64
     char demoted_ids[DEMOTED_CAP][32];
     int n_demoted = 0;
+    TlKB lex;
+    int have_lex = 0;
+    int atom_rows = 0;
+    int atom_time_absent = 0, atom_time_conflict = 0, atom_no_sense = 0;
+    int atom_declines = 0;
 
     /* Findings→verdict v2 basis tally (design §4.7 findings-first flow):
      * every claim's verdict states WHICH basis decided it, and how many
@@ -1831,6 +1833,15 @@ int main(int argc, char **argv) {
                 "refusing (would destroy the input)\n", manifest);
         fclose(mf);
         return 1;
+    }
+    memset(&lex, 0, sizeof(lex));
+    {
+        char lex_err[128];
+        have_lex = truth_lexicon_load("resources/data/lexicon.tl", &lex,
+                                      lex_err, sizeof(lex_err));
+        if (!have_lex)
+            fprintf(stderr, "WARN: lexicon not loaded (%s); atom rows use no lexicon checks\n",
+                    lex_err);
     }
     /* OC-049 (fixed Oct 4, 2026): REFUSE a manifest that yields 0 countable
      * rows in this mode BEFORE any output is opened. The original defect: a
@@ -1951,14 +1962,19 @@ int main(int argc, char **argv) {
     {
         char line[LINE_CAP];
         while (fgets(line, sizeof(line), mf)) {
-            char *fields[12];
-            int nf = split_tabs(line, fields, 12);
+            char *fields[24];
+            int nf = split_tabs(line, fields, 24);
             if (manifest_header_cols(fields, nf, &mcols)) continue;
             const char *id, *kb_path, *rel, *modifier, *arg1, *arg2, *functional, *neg, *gold;
+            const char *apred, *aarity, *aslots, *atime_s, *amods, *asense;
             TlKB kb;
             const char *pat[2];
             size_t n_args, cnt = 0;
             int has_neg, has_pos, has_conflict = 0;
+            TruthAtom atom;
+            TruthAtomResult am;
+            char atom_err[128];
+            int atom_mode = 0, atom_ok = 0, atom_declined = 0;
             const char *verdict;
             int gold_i, correct;
             TruthFinding findings[MAX_FINDINGS];
@@ -1990,6 +2006,22 @@ int main(int argc, char **argv) {
             functional = col_field(fields, nf, mcols.func);
             neg = col_field(fields, nf, mcols.neg);
             gold = col_field(fields, nf, mcols.gold);
+            apred = col_field(fields, nf, mcols.pred);
+            aarity = col_field(fields, nf, mcols.arity);
+            aslots = col_field(fields, nf, mcols.slots);
+            atime_s = col_field(fields, nf, mcols.atime);
+            amods = col_field(fields, nf, mcols.mods);
+            asense = col_field(fields, nf, mcols.sense);
+            memset(&atom, 0, sizeof(atom));
+            memset(&am, 0, sizeof(am));
+            atom_err[0] = '\0';
+            atom_mode = (mcols.pred >= 0 && apred[0] && strcmp(apred, "-") != 0);
+            if (atom_mode) {
+                atom_rows++;
+                atom_ok = truth_atom_parse_fields(&atom, apred, aarity, aslots,
+                                                  atime_s, amods, asense,
+                                                  atom_err, sizeof(atom_err));
+            }
             /* Shared with the OC-049 pre-scan: same predicate, no drift. */
             if (!row_countable(nf, binary, gold)) continue;
             /* Canonical RELATION + MODIFIER pair key: a match requires both
@@ -2068,9 +2100,34 @@ int main(int argc, char **argv) {
                 snprintf(claim.source, sizeof(claim.source), "the claim");
             }
 
+            n_args = (strcmp(arg2, "-") == 0) ? 1 : 2;
+            if (atom_mode) {
+                has_neg = has_pos = has_conflict = 0;
+                if (!atom_ok) {
+                    snprintf(am.verdict, sizeof(am.verdict), "UNKNOWN");
+                    snprintf(am.reason, sizeof(am.reason), "%s",
+                             atom_err[0] ? atom_err : "fused name rejected");
+                    am.declined = 1;
+                } else if (!truth_atom_match(&kb, have_lex ? &lex : NULL, &atom,
+                                            claim.functional, claim.negated, &am)) {
+                    snprintf(am.verdict, sizeof(am.verdict), "UNKNOWN");
+                    snprintf(am.reason, sizeof(am.reason), "no record decides");
+                    am.declined = 1;
+                }
+                verdict = am.verdict;
+                structural_reason = am.reason;
+                atom_declined = am.declined;
+                if (atom_declined) {
+                    atom_declines++;
+                    if (strcmp(am.reason, "time absent") == 0) atom_time_absent++;
+                    else if (strcmp(am.reason, "time conflict") == 0) atom_time_conflict++;
+                    else if (strcmp(am.reason, "no sense") == 0) atom_no_sense++;
+                }
+                has_pos = (!am.declined && strcmp(verdict, "SUPPORTS") == 0);
+                has_neg = (!am.declined && strcmp(verdict, "REFUTES") == 0);
+            } else {
             pat[0] = arg1;
             pat[1] = arg2;
-            n_args = (strcmp(arg2, "-") == 0) ? 1 : 2;
 
             /* REFUTES path 1: explicitly negated claim fact present. */
             {
@@ -2127,6 +2184,7 @@ int main(int argc, char **argv) {
                               : has_neg ? "explicit negation witness"
                               : has_pos ? "evidence asserts the claimed tuple"
                               : "no record decides";
+            }
 
             /* (E2 semantic matching — the analogical fallback — moved AFTER
              * the findings→verdict derivation: the derivation decides whether
@@ -2199,6 +2257,20 @@ int main(int argc, char **argv) {
             basis_str = vd.basis;
             demoted = vd.changed;
             if (vd.findings_judged) n_findings_driven++;
+            /* A word-level atom decline is a named miss, not a falsehood:
+             * keep UNKNOWN and do not let findings or fallback flip it. */
+            if (atom_declined) {
+                snprintf(vd.verdict, sizeof(vd.verdict), "UNKNOWN");
+                snprintf(vd.basis, sizeof(vd.basis), "structural_absent");
+                snprintf(vd.detail, sizeof(vd.detail), "%.170s",
+                         structural_reason);
+                vd.changed = 1;
+                verdict = vd.verdict;
+                basis_str = vd.basis;
+                demoted = 1;
+                if (n_findings_driven > 0 && vd.findings_judged)
+                    n_findings_driven--;
+            }
 
             /* E2 semantic matching v1: analogical fallback on UNKNOWN — but
              * NEVER over a verdict the findings layer decided as conclusive.
@@ -2212,7 +2284,7 @@ int main(int argc, char **argv) {
              * basis=no_record_decides) means the claim is undecided — the
              * analogical fallback may still fire. The verdict=="UNKNOWN"
              * check already excludes Falsehood/Contrary Facts (verdict=REFUTES). */
-            if (strcmp(verdict, "UNKNOWN") == 0 && !claim.negated &&
+            if (!atom_mode && strcmp(verdict, "UNKNOWN") == 0 && !claim.negated &&
                 strcmp(basis_str, "attestation_gap_support") != 0) {
                 int bq = (strcmp(arg2, "-") != 0);
                 sem_scored = 1;
@@ -2248,7 +2320,7 @@ int main(int argc, char **argv) {
              * Honest-decline: no MentionText declarations, no match >=
              * threshold, or an ambiguous top score → no bridge, verdict stays.
              * Bridges never fire on already-minted-id surfaces. */
-            if (strcmp(verdict, "UNKNOWN") == 0) {
+            if (!atom_mode && strcmp(verdict, "UNKNOWN") == 0) {
                 TruthEntityMatch bridges[8];
                 int n_bridged = truth_claim_bridge(&kb, &claim, bridges, 8, 0.85f);
                 if (n_bridged > 0) {
@@ -2758,6 +2830,12 @@ int main(int argc, char **argv) {
         for (int i = 0; i < N_BASIS; i++) {
             if (basis_n[i] == 0) continue;
             fprintf(out, "    %-24s %d\n", BASIS_NAMES[i], basis_n[i]);
+        }
+        if (atom_rows > 0) {
+            fprintf(out, "  atom matching: %d row(s), %d decline(s) "
+                    "(time absent %d, time conflict %d, no sense %d)\n",
+                    atom_rows, atom_declines, atom_time_absent,
+                    atom_time_conflict, atom_no_sense);
         }
         fprintf(out, "  rule 1 (attested support) demotions: %d\n", n_demoted);
         for (int i = 0; i < n_demoted && i < DEMOTED_CAP; i++)

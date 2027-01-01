@@ -1,0 +1,128 @@
+[
+  {
+    "id": "h001",
+    "parquet_row": 5,
+    "answer": "Some people are drinking.",
+    "documents": [
+      "A woman is standing behind a table",
+      "Handsome.",
+      "A little girl playing the guitar, some flowers to the left.",
+      "It was accepted by the popes only in 1014 , and is rejected by the Eastern Orthodox Church and Oriental Orthodox Churches .",
+      "Older men at bar drinking alcohol",
+      "A woman in a fancy skirt belly dancing."
+    ]
+  },
+  {
+    "id": "h002",
+    "parquet_row": 9,
+    "answer": "Tumby Bay is in the District Council of Tumby Bay local government area . The current mayor is Laurie Collins .",
+    "documents": [
+      "A man wearing a black vest and a girl in an orange uniform are waiting at a bus stop.",
+      "Likewise , the 2 `` p `` z orbital is seen to have the symmetry of the A1 irreducible representation , 2 `` p `` y B2 , and the 3 `` d `` xy orbital A2 .",
+      "Flavio Roma ( born 21 June 1974 ) is an Italian former footballer who played as a goalkeeper .",
+      "Netball is a ball sport played by two teams of seven players .",
+      "Tumby Bay is encompassed in the District Council of Tumby Bay local government area with the current mayor being Laurie Collins .",
+      "Two cowboys riding horses attempt to rope a small cow."
+    ]
+  },
+  {
+    "id": "h003",
+    "parquet_row": 35,
+    "answer": "Quite inventive and popular with the younger crowd.",
+    "documents": [
+      "Street musicians playing a accordion, violin and a guitar.",
+      "Who's he?\"",
+      "A person speeding through a heavily wooded trail on a bicycle.",
+      "A group of people and a headless, legless mannequin are in a park.",
+      "Two women walk arm in arm down a busy street.",
+      "quite creative and appealing to the younger crowd"
+    ]
+  },
+  {
+    "id": "h004",
+    "parquet_row": 36,
+    "answer": "He was the father of the British novelist Martin Amis .",
+    "documents": [
+      "An african american boy is standing in a caged area with his hand up to his face.",
+      "He was the father of British novelist Martin Amis .",
+      "Saxton's statement is partisan but monotonously real, and Reich's complaint is not that he was attacked but that he had no real chance of getting a hearing at this hearing.",
+      "A man in a hat and a plaid, blue shirt is preparing an item of food.",
+      "There's no question.",
+      "If health benefits were taxed as income, people would promptly demand that the cash be paid directly to them and that they be allowed to choose their own insurance."
+    ]
+  },
+  {
+    "id": "h005",
+    "parquet_row": 75,
+    "answer": "Everett criticised the introduction of same-sex marriage , claiming , `` I find it personally beyond tragic that we want to ape this institution that is so clearly a disaster '' .",
+    "documents": [
+      "A biennial plant is a flowering plant that takes two years to complete its biological lifecycle .",
+      "Knight 's work also found its way to the Carnegie Museums in Pittsburgh the Smithsonian Institution , and Yale 's Peabody Museum of Natural History , among others .",
+      "In lead if he wanted it that way. ",
+      "I is a Norwegian heavy metal supergroup formed in 2006 .",
+      "Everett criticised the introduction of same-sex marriage , claiming , ' I find it personally beyond tragic that we want to ape this institution that is so clearly a disaster . '",
+      "A silhouette of a man about to hit a volleyball on the beach at sunset."
+    ]
+  },
+  {
+    "id": "h006",
+    "parquet_row": 102,
+    "answer": "A person is holding a tool.",
+    "documents": [
+      "A man in a straw hat, and a man in a striped shirt are each drinking out of their own styrofoam cups and making strange faces.",
+      "A woman on a city street waving at a bus.",
+      "In contrast , the brotherhood wanted a return to the abundant detail , intense colors and complex compositions of Quattrocento Italian art .",
+      "A man is using a sledgehammer to hammer a ring onto a barrel.",
+      "A person in an orange jacket walking in front of a building with glass doors.",
+      "A crowd of people have gathered near a blue truck with safety cones in the back."
+    ]
+  },
+  {
+    "id": "h007",
+    "parquet_row": 2,
+    "answer": "They were exhausted from battle.",
+    "documents": [
+      "Both he and Adrin breathed heavy and smiled."
+    ]
+  },
+  {
+    "id": "h008",
+    "parquet_row": 3,
+    "answer": "The man wants the fire to continue burning.",
+    "documents": [
+      "A man desperately tries to put out a fire."
+    ]
+  },
+  {
+    "id": "h009",
+    "parquet_row": 7,
+    "answer": "The road is best traveled in groups and not alone.",
+    "documents": [
+      "Driving yourself on the narrow winding road with frequent back-ups imposed by trucks in a hurry could be a hazardous business."
+    ]
+  },
+  {
+    "id": "h010",
+    "parquet_row": 10,
+    "answer": "SEC costs have tripled in the last 20 years.",
+    "documents": [
+      "Prior GAO reports and testimonies discuss SEC resource issues and the need for the SEC to improve its strategic planning to more effectively manage its operations and limited resources."
+    ]
+  },
+  {
+    "id": "h011",
+    "parquet_row": 11,
+    "answer": "The young blond woman is sleeping.",
+    "documents": [
+      "A young blond woman is sitting on a bench, reading a magazine."
+    ]
+  },
+  {
+    "id": "h012",
+    "parquet_row": 14,
+    "answer": "Bradley never ran a campaign for president.",
+    "documents": [
+      "Even four decades later, Bradley's appeal as a presidential candidate-contrary to some of his own campaign slogans-is not that he was ever the epitome of effortless cerebral and athletic superiority but that he has made the most of his talents."
+    ]
+  }
+]

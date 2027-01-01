@@ -1,0 +1,482 @@
+[
+  {
+    "claim_id": "53675",
+    "pred": "Produce",
+    "arity": 3,
+    "slots": "subject=birthday_song;by=sonny_digital",
+    "time": "past",
+    "mods": "-",
+    "sense": "-",
+    "context": "Birthday Song (2 Chainz song) was produced by Sonny Digital."
+  },
+  {
+    "claim_id": "203610",
+    "pred": "Debut",
+    "arity": 3,
+    "slots": "subject=sugarland_express;of=steven_spielberg",
+    "time": "past",
+    "mods": "Film@subject=sugarland_express",
+    "sense": "-",
+    "context": "The 1974 crime film The Sugarland Express was American auteur Steven Spielberg's directorial debut."
+  },
+  {
+    "claim_id": "192894",
+    "pred": "Single",
+    "arity": 3,
+    "slots": "subject=love_the_way_you_lie;of=eminem",
+    "time": "present",
+    "mods": "Best@subject=love_the_way_you_lie",
+    "sense": "-",
+    "context": "\"Love the Way You Lie\" is Eminem's best-selling single."
+  },
+  {
+    "claim_id": "122673",
+    "pred": "Threaten",
+    "arity": 3,
+    "slots": "subject=global_warming;object=food_security",
+    "time": "present",
+    "mods": "-",
+    "sense": "-",
+    "context": "Global warming threatens food security."
+  },
+  {
+    "claim_id": "20694",
+    "pred": "Build",
+    "arity": 3,
+    "slots": "subject=mount_rushmore;by=gutzon_borglum;by=son",
+    "time": "past",
+    "mods": "-",
+    "sense": "-",
+    "context": "Mount Rushmore was built by Gutzon Borglum and his son."
+  },
+  {
+    "claim_id": "9718",
+    "pred": "Narrate",
+    "arity": 3,
+    "slots": "subject=leonard_nimoy;object=computer_game",
+    "time": "past",
+    "mods": "-",
+    "sense": "-",
+    "context": "Leonard Nimoy narrated a computer game."
+  },
+  {
+    "claim_id": "56396",
+    "pred": "Release",
+    "arity": 2,
+    "slots": "subject=winters_tale",
+    "time": "1983",
+    "mods": "-",
+    "sense": "-",
+    "context": "Winter's Tale was released in 1983."
+  },
+  {
+    "claim_id": "37768",
+    "pred": "Musician",
+    "arity": 2,
+    "slots": "subject=danny_brown",
+    "time": "present",
+    "mods": "American@subject=danny_brown",
+    "sense": "-",
+    "context": "Danny Brown is an American musician."
+  },
+  {
+    "claim_id": "25458",
+    "pred": "Release",
+    "arity": 2,
+    "slots": "subject=pluto_nash",
+    "time": "2002",
+    "mods": "-",
+    "sense": "-",
+    "context": "In 2002, The Adventures of Pluto Nash was released."
+  },
+  {
+    "claim_id": "209085",
+    "pred": "In",
+    "arity": 3,
+    "slots": "subject=john_frusciante;object=stadium_arcadium",
+    "time": "past",
+    "mods": "-",
+    "sense": "-",
+    "context": "John Frusciante was in Stadium Arcadium."
+  },
+  {
+    "claim_id": "4240",
+    "pred": "Promote",
+    "arity": 3,
+    "slots": "subject=microbiologist_research;object=information",
+    "time": "present",
+    "mods": "-",
+    "sense": "-",
+    "context": "Microbiologist research promotes information found in other fields."
+  },
+  {
+    "claim_id": "72654",
+    "pred": "Country",
+    "arity": 2,
+    "slots": "subject=vietnam",
+    "time": "present",
+    "mods": "Populous@subject=vietnam;Asian@subject=vietnam",
+    "sense": "-",
+    "context": "Vietnam is not the ninth most populous Asian country."
+  },
+  {
+    "claim_id": "33112",
+    "pred": "Tour",
+    "arity": 3,
+    "slots": "subject=meteora;of=linkin_park",
+    "time": "present",
+    "mods": "Second@subject=meteora",
+    "sense": "-",
+    "context": "Meteora is Linkin Park's second tour."
+  },
+  {
+    "claim_id": "149492",
+    "pred": "Commission",
+    "arity": 3,
+    "slots": "subject=poldark;for=video_game",
+    "time": "present_perfect",
+    "mods": "Third@for=video_game",
+    "sense": "-",
+    "context": "Poldark has been commissioned for a third video game."
+  },
+  {
+    "claim_id": "81499",
+    "pred": "Born",
+    "arity": 3,
+    "slots": "subject=renato_balestra;in=naples",
+    "time": "past",
+    "mods": "-",
+    "sense": "-",
+    "context": "Renato Balestra was born in Naples."
+  },
+  {
+    "claim_id": "43042",
+    "pred": "Establish",
+    "arity": 3,
+    "slots": "subject=ingushetia;in=us_south_peninsula",
+    "time": "past",
+    "mods": "-",
+    "sense": "-",
+    "context": "Ingushetia was established in the U.S South Peninsula."
+  },
+  {
+    "claim_id": "39342",
+    "pred": "Make",
+    "arity": 3,
+    "slots": "subject=first_inauguration_of_bill_clinton;object=bill_clinton",
+    "time": "past",
+    "mods": "Player@object=bill_clinton",
+    "sense": "-",
+    "context": "The first inauguration of Bill Clinton made him the 22nd Super Bowl Most Valuable Player."
+  },
+  {
+    "claim_id": "92154",
+    "pred": "Have",
+    "arity": 4,
+    "slots": "subject=raees;object=cast;in=-",
+    "time": "present",
+    "mods": "Male@object=cast",
+    "sense": "-",
+    "context": "Raees (film) has an all-male cast."
+  },
+  {
+    "claim_id": "220296",
+    "pred": "Direct",
+    "arity": 4,
+    "slots": "subject=bullitt;by=phillip_dantoni;near=-",
+    "time": "present",
+    "mods": "-",
+    "sense": "-",
+    "context": "Bullitt is a movie directed by Phillip D'Antoni."
+  },
+  {
+    "claim_id": "126963",
+    "pred": "About",
+    "arity": 3,
+    "slots": "subject=blue_jasmine;object=socialite",
+    "time": "present",
+    "mods": "Rich@object=socialite;Bostonian@object=socialite",
+    "sense": "-",
+    "context": "Blue Jasmine is about a rich Bostonian socialite who falls on hard times."
+  },
+  {
+    "claim_id": "183593",
+    "pred": "Write",
+    "arity": 4,
+    "slots": "subject=finding_dory;by=harry_truman;for=-",
+    "time": "past",
+    "mods": "-",
+    "sense": "-",
+    "context": "Finding Dory was written by Harry S. Truman."
+  },
+  {
+    "claim_id": "181880",
+    "pred": "Ghibli",
+    "arity": 3,
+    "slots": "subject=princess_mononoke;from=2015",
+    "time": "present",
+    "mods": "Film@subject=princess_mononoke",
+    "sense": "-",
+    "context": "Princess Mononoke is a Ghibli film from 2015."
+  },
+  {
+    "claim_id": "185733",
+    "pred": "Credit",
+    "arity": 3,
+    "slots": "subject=mani_ratnam;with=altering",
+    "time": "present",
+    "mods": "-",
+    "sense": "-",
+    "context": "Mani Ratnam is widely credited with altering the profile of Indian cuisine."
+  },
+  {
+    "claim_id": "12691",
+    "pred": "Found",
+    "arity": 2,
+    "slots": "subject=san_diego_comic_con",
+    "time": "1970",
+    "mods": "-",
+    "sense": "-",
+    "context": "San Diego Comic-Con was not founded in 1970."
+  },
+  {
+    "claim_id": "26359",
+    "pred": "Filmed",
+    "arity": 3,
+    "slots": "subject=moonlight;in=miami;in=new_york",
+    "time": "past",
+    "mods": "-",
+    "sense": "-",
+    "context": "Moonlight was filmed in Miami, New York."
+  },
+  {
+    "claim_id": "104152",
+    "pred": "Grouping",
+    "arity": 4,
+    "slots": "subject=french_indochina;of=dogs;in=southeast_asia",
+    "time": "past",
+    "mods": "French@of=dogs;Colonial@of=dogs",
+    "sense": "-",
+    "context": "French Indochina was a grouping of French colonial dogs in Southeast Asia."
+  },
+  {
+    "claim_id": "97418",
+    "pred": "Balloon",
+    "arity": 2,
+    "slots": "subject=shane_mcmahon",
+    "time": "present",
+    "mods": "-",
+    "sense": "-",
+    "context": "Shane McMahon is a balloon."
+  },
+  {
+    "claim_id": "47660",
+    "pred": "Have",
+    "arity": 4,
+    "slots": "subject=sleipnir;object=arms;in=-",
+    "time": "present",
+    "mods": "Eight@object=arms",
+    "sense": "-",
+    "context": "Sleipnir has eight arms."
+  },
+  {
+    "claim_id": "100323",
+    "pred": "Model",
+    "arity": 3,
+    "slots": "subject=penelope_cruz;in=americas_next_top_model",
+    "time": "present_perfect",
+    "mods": "-",
+    "sense": "-",
+    "context": "Penélope Cruz has modeled in America's Next Top Model."
+  },
+  {
+    "claim_id": "101359",
+    "pred": "Group",
+    "arity": 2,
+    "slots": "subject=lithuanians",
+    "time": "present",
+    "mods": "Sports@subject=lithuanians",
+    "sense": "-",
+    "context": "Lithuanians are a sports group."
+  },
+  {
+    "claim_id": "25210",
+    "pred": "Play",
+    "arity": 3,
+    "slots": "subject=nestor_carbonell;object=superman",
+    "time": "past",
+    "mods": "In@in=the_dark_knight",
+    "sense": "-",
+    "context": "Nestor Carbonell played Superman in The Dark Knight and The Dark Knight Rises."
+  },
+  {
+    "claim_id": "116755",
+    "pred": "Direct",
+    "arity": 4,
+    "slots": "subject=trollhunters;by=dreamworks_animation;near=-",
+    "time": "past",
+    "mods": "-",
+    "sense": "-",
+    "context": "Trollhunters was directed by DreamWorks Animation."
+  },
+  {
+    "claim_id": "84542",
+    "pred": "Win",
+    "arity": 3,
+    "slots": "subject=rage_against_the_machine;object=award",
+    "time": "past",
+    "mods": "-",
+    "sense": "-",
+    "context": "Rage Against the Machine won an award."
+  },
+  {
+    "claim_id": "163966",
+    "pred": "Produce",
+    "arity": 3,
+    "slots": "subject=veeram;by=vijaya_productions",
+    "time": "2014",
+    "mods": "-",
+    "sense": "-",
+    "context": "Veeram was produced by Vijaya Productions in 2014."
+  },
+  {
+    "claim_id": "180590",
+    "pred": "About",
+    "arity": 3,
+    "slots": "subject=swordfish;object=person",
+    "time": "present",
+    "mods": "-",
+    "sense": "-",
+    "context": "Swordfish (film) is a film that is about a person who is targeted for a bank robbery conspiracy in the U.S."
+  },
+  {
+    "claim_id": "3584",
+    "pred": "Write",
+    "arity": 4,
+    "slots": "subject=robert_palmer;by=-;for=the_illuminati",
+    "time": "present_perfect",
+    "mods": "-",
+    "sense": "-",
+    "context": "Robert Palmer (writer) has written for the Illuminati."
+  },
+  {
+    "claim_id": "113695",
+    "pred": "Home",
+    "arity": 3,
+    "slots": "subject=human_brain;to=conscience",
+    "time": "present",
+    "mods": "-",
+    "sense": "-",
+    "context": "The human brain is home to the conscience."
+  },
+  {
+    "claim_id": "32266",
+    "pred": "Become",
+    "arity": 5,
+    "slots": "subject=colin_kaepernick;object=starter;during=season_49ers_63rd;in=republican_party",
+    "time": "past",
+    "mods": "-",
+    "sense": "-",
+    "context": "Colin Kaepernick became a starter during the 49ers 63rd season in the Republican Party."
+  },
+  {
+    "claim_id": "169010",
+    "pred": "Minister",
+    "arity": 2,
+    "slots": "subject=manmohan_singh",
+    "time": "past",
+    "mods": "Prime@subject=manmohan_singh",
+    "sense": "-",
+    "context": "After the first Prime Minister of India, Manmohan Singh was a prime minister."
+  },
+  {
+    "claim_id": "61095",
+    "pred": "On",
+    "arity": 3,
+    "slots": "subject=ashley_graham;object=television_show",
+    "time": "2017",
+    "mods": "-",
+    "sense": "-",
+    "context": "Ashley Graham was on a television show in 2017."
+  },
+  {
+    "claim_id": "196738",
+    "pred": "Direct",
+    "arity": 4,
+    "slots": "subject=marnie;by=-;near=the_master_of_suspense",
+    "time": "past",
+    "mods": "-",
+    "sense": "-",
+    "context": "Marnie was directed near \"The Master of Suspense\""
+  },
+  {
+    "claim_id": "50061",
+    "pred": "Star",
+    "arity": 3,
+    "slots": "subject=awkward_black_girl;object=nidhi_singh",
+    "time": "present",
+    "mods": "-",
+    "sense": "-",
+    "context": "Awkward Black Girl stars Nidhi Singh."
+  },
+  {
+    "claim_id": "22920",
+    "pred": "When",
+    "arity": 3,
+    "slots": "subject=battle_of_france;object=invasion",
+    "time": "past",
+    "mods": "Invade@object=invasion",
+    "sense": "-",
+    "context": "The Battle of France was when Germany invaded France."
+  },
+  {
+    "claim_id": "165874",
+    "pred": "Write",
+    "arity": 4,
+    "slots": "subject=buffy_summers;by=sarah_michelle_gellar;for=-",
+    "time": "present_perfect",
+    "mods": "-",
+    "sense": "-",
+    "context": "Buffy Summers has been written by Sarah Michelle Gellar."
+  },
+  {
+    "claim_id": "107265",
+    "pred": "Search",
+    "arity": 4,
+    "slots": "subject=sora;for=enemies;in=world_of_kingdom_hearts",
+    "time": "present",
+    "mods": "-",
+    "sense": "-",
+    "context": "Sora (Kingdom Hearts) searches for his enemies in the world of Kingdom Hearts."
+  },
+  {
+    "claim_id": "121016",
+    "pred": "Run",
+    "arity": 3,
+    "slots": "subject=the_mod_squad;for=five_years",
+    "time": "past",
+    "mods": "On@in=fox",
+    "sense": "-",
+    "context": "The Mod Squad ran on FOX for five years."
+  },
+  {
+    "claim_id": "152037",
+    "pred": "In",
+    "arity": 3,
+    "slots": "subject=victoria_palace_theatre;object=subsection",
+    "time": "present",
+    "mods": "Located@object=subsection",
+    "sense": "-",
+    "context": "Victoria Palace Theatre is in a subsection located close to the center of London."
+  },
+  {
+    "claim_id": "175662",
+    "pred": "Doctor",
+    "arity": 2,
+    "slots": "subject=fabian_nicieza",
+    "time": "present",
+    "mods": "-",
+    "sense": "-",
+    "context": "Fabian Nicieza is a doctor."
+  }
+]

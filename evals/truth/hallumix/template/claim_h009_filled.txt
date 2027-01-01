@@ -1,0 +1,19 @@
+META:
+source_file: claim_h009_source.txt
+extractor: LLM template fill (fresh HalluMix extraction 2027-01-01)
+date: 2027-01-01
+overall_confidence: medium
+
+ENTITIES:
+driving alone
+road
+trucks
+
+TIMES:
+
+SOURCES:
+HalluMix_h009
+
+CLAIMS:
+Hazardous | driving alone | road | - | 0 | n | high
+HasTraffic | road | trucks | - | 0 | n | high

@@ -1,7 +1,7 @@
 # TruthEngine Evaluation — Target 11 Detector Marginal Contribution (2027-01-01)
 
 **Date:** 2027-01-01  
-**Program:** docs/memory/program_sonnet_critique_20261214.md — Target 11 (Marginal contribution per detector)  
+**Program:** archive/programs/program_sonnet_critique_20261214.md — Target 11 (Marginal contribution per detector)  
 **Status:** COMPLETE — each of the 14 outpoint detectors (plus 3 auxiliary detectors) measured on real data (FEVER + HalluMix); zero-finding detectors are **parked, not cut**, with reason and path recorded.
 
 ---

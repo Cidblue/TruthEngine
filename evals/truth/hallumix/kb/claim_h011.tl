@@ -2,7 +2,8 @@
 # (docs/TruthEngine_Design.md section 4). Do not edit by hand; regenerate.
 # HalluMix claim h011 (gold: 1)
 # claim text: The young blond woman is sleeping.
-# query: Sleeping(YoungBlondWoman) functional=False
+# query: Sleeping(young blond woman) functional=False
+# declarations: 9 from auto-generated
 
 # Assertions (natural fact + provenance rows)
 Sitting(E00, E01).
@@ -35,24 +36,20 @@ EntityClass(E00, entity).
 EntityClass(E01, entity).
 EntityClass(E02, entity).
 EntityClass(S1, source).
-# Domain rules (LLM-extracted general world knowledge)
-!Sleeping(x) <- Reading(x).
 
-
-# Declared conventions (Phase 2 intake) — declarations, not assertions
+# Declared conventions (Phase 2 intake) â€” declarations, not assertions
 SourceRank(S1, L3).
+RelReq(Mention, L3).
 RelReq(Reading, L3).
 RelReq(Sitting, L3).
-Target(Reading, E01).
-Target(Sitting, E01).
-
-# SlotClass declarations (design 4.18) - declarations, not assertions
+SlotClass(Mention, Arg1, entity).
 SlotClass(Reading, Arg1, entity).
 SlotClass(Reading, Arg2, entity).
 SlotClass(Sitting, Arg1, entity).
 SlotClass(Sitting, Arg2, entity).
-SlotClass(Sleeping, Arg1, entity).
+
 # Acquisition floor (design 4.1a, memo section 2, Oct 6 2026)
 EntityClass(AcqHalluMix, source).
 EntityClass(T2025_05, time).
 SourceTime(AcqHalluMix, T2025_05).
+

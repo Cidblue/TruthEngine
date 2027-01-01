@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-05  
 **Created:** 2026-12-05  
-**Revised:** 2027-01-01  
+**Revised:** 2027-01-01 (Target 5 atom matcher API)  
 
 ## Purpose
 
@@ -12,7 +12,7 @@ Contains the Tensor Logic (TL) framework headers and Truth Engine rule library h
 
 - `tensor_logic.h` — Dense/sparse tensor store, bilinear joins, TlDB3 engine, TlSparseRel (Layer 1)
 - `tl_lang.h` — TL language: tokenizer, parser, Datalog KB (forward/backward chaining), AD engine (Layer 1)
-- `truth_engine.h` — Outpoint rule library, audit API, per-finding confidence, pluspoint layer, verdict derivation, evaluation-only detector disable mask (Target 11) (Layer 2)
+- `truth_engine.h` — Outpoint rule library, audit API, per-finding confidence, pluspoint layer, verdict derivation, evaluation-only detector disable mask (Target 11), word-level lexicon loader/lookup (Target 2), claim atom canonical key `truth_atom_key()` (Target 3), word-level atom parse/match API `TruthAtom`/`truth_atom_parse_fields()`/`truth_atom_match()` (Target 5) (Layer 2)
 - `sem_synonymy.h` — Semantic-synonymy service (Layer 2, stdlib-only)
 
 ## Local Contracts
@@ -31,7 +31,7 @@ Contains the Tensor Logic (TL) framework headers and Truth Engine rule library h
 ## Verification
 
 - `build.bat` must produce all four binaries without errors after any header change
-- `bin_truth_engine_test.exe` must pass 340/340 after any header change
+- `bin_truth_engine_test.exe` must pass 372/372 after any header change
 
 ## Child DOX Index
 

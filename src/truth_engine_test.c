@@ -3,7 +3,7 @@
  *
  * Date: 2026-12-04
  * Created: 2026-12-04
- * Revised: 2026-12-04
+ * Revised: 2027-01-01
  *
  * Builds small targeted TL knowledge bases (one per outpoint type), runs the
  * truth engine audit, and verifies detection. Also verifies the clean corpus
@@ -3154,6 +3154,267 @@ static void test_cross_vocab_bridge_low_sim(void) {
     tl_program_free(&prog);
 }
 
+static void test_lexicon_sample_words(void) {
+    printf("Test: lexicon TL data — lemma, class, frame for sample words\n");
+    TlKB lex;
+    char err[256];
+    TruthLexEntry e;
+
+    int ok = truth_lexicon_load("resources/data/lexicon.tl", &lex,
+                                err, sizeof(err));
+    CHECK("lexicon loads through TL parser", ok == 1);
+    if (!ok) {
+        printf("  lexicon load error: %s\n", err);
+        return;
+    }
+
+    CHECK("worked resolves to lemma WORK class VERB",
+          truth_lexicon_lookup(&lex, "worked", &e) == 1 &&
+          strcmp(e.lemma, "WORK") == 0 &&
+          strcmp(e.word_class, "VERB") == 0);
+    CHECK("worked frame: WORK arity 3 with time slot",
+          strcmp(e.pred, "WORK") == 0 && e.arity == 3 && e.has_time == 1 &&
+          e.n_slots == 3);
+    CHECK("worked slots: subject, with, time",
+          strcmp(e.slots[0], "subject") == 0 &&
+          strcmp(e.slots[1], "with") == 0 &&
+          strcmp(e.slots[2], "time") == 0);
+
+    CHECK("was resolves to lemma BE class COPULA with no frame",
+          truth_lexicon_lookup(&lex, "was", &e) == 1 &&
+          strcmp(e.lemma, "BE") == 0 &&
+          strcmp(e.word_class, "COPULA") == 0 &&
+          e.pred[0] == '\0' && e.arity == 0);
+
+    CHECK("actress resolves to lemma ACTRESS class NOUN",
+          truth_lexicon_lookup(&lex, "actress", &e) == 1 &&
+          strcmp(e.lemma, "ACTRESS") == 0 &&
+          strcmp(e.word_class, "NOUN") == 0);
+    CHECK("actress frame: ACTRESS arity 2 slots subject, time",
+          strcmp(e.pred, "ACTRESS") == 0 && e.arity == 2 &&
+          e.has_time == 1 && e.n_slots == 2 &&
+          strcmp(e.slots[0], "subject") == 0 &&
+          strcmp(e.slots[1], "time") == 0);
+
+    CHECK("artists resolves to lemma ARTIST frame arity 2",
+          truth_lexicon_lookup(&lex, "artists", &e) == 1 &&
+          strcmp(e.lemma, "ARTIST") == 0 &&
+          strcmp(e.pred, "ARTIST") == 0 && e.arity == 2);
+
+    CHECK("totaled frame: TOTAL arity 3 slots subject, at, time",
+          truth_lexicon_lookup(&lex, "totaled", &e) == 1 &&
+          strcmp(e.pred, "TOTAL") == 0 && e.arity == 3 &&
+          strcmp(e.slots[1], "at") == 0 &&
+          strcmp(e.slots[2], "time") == 0);
+
+    CHECK("has frame: HAVE arity 4 slots subject, object, in, time",
+          truth_lexicon_lookup(&lex, "has", &e) == 1 &&
+          strcmp(e.pred, "HAVE") == 0 && e.arity == 4 &&
+          e.n_slots == 4 &&
+          strcmp(e.slots[1], "object") == 0 &&
+          strcmp(e.slots[2], "in") == 0 &&
+          strcmp(e.slots[3], "time") == 0);
+
+    CHECK("speakers resolves to lemma SPEAKER class NOUN with no frame",
+          truth_lexicon_lookup(&lex, "speakers", &e) == 1 &&
+          strcmp(e.lemma, "SPEAKER") == 0 &&
+          strcmp(e.word_class, "NOUN") == 0 && e.pred[0] == '\0');
+
+    CHECK("unknown word is not found",
+          truth_lexicon_lookup(&lex, "notaword", &e) == 0 &&
+          e.lemma[0] == '\0');
+
+    tl_kb_free(&lex);
+}
+
+/* Program Target 5 — word-level atom matching. */
+static int atom_test_load(const char *tl, TlKB *kb) {
+    TlProgram prog = tl_parse(tl);
+    if (!tl_program_ok(&prog)) { tl_program_free(&prog); return 0; }
+    tl_kb_init(kb);
+    tl_kb_load(kb, &prog);
+    tl_program_free(&prog);
+    if (!kb->ok) { tl_kb_free(kb); return 0; }
+    (void)tl_kb_forward(kb);
+    return 1;
+}
+
+static void test_atom_word_level_matching(void) {
+    TlKB lex, kb;
+    TruthAtom atom;
+    TruthAtomResult res;
+    char err[128];
+    int ok;
+    const char *born_kb =
+        "Born__in(E00, E01).\n"
+        "Prov(P1). ProvRel(P1, Born__in). ProvArg1(P1, E00).\n"
+        "ProvArg2(P1, E01). ProvTime(P1, T00).\n"
+        "MentionText(E00, nyc). MentionText(E01, paris).\n";
+    const char *compete_kb =
+        "Competes__in(E00, E01).\n"
+        "Prov(P1). ProvRel(P1, Competes__in). ProvArg1(P1, E00).\n"
+        "ProvArg2(P1, E01). ProvTime(P1, T00).\n"
+        "MentionText(E00, new_york_knicks). MentionText(E01, eastern_conference).\n"
+        "MentionText(E01, atlantic_division).\n";
+    const char *dancer_kb =
+        "Dancer(E00). MentionText(E00, magic_johnson).\n";
+    const char *actor_kb =
+        "Actor(E00). Film(E00).\n"
+        "Prov(P1). ProvRel(P1, Actor). ProvArg1(P1, E00). ProvTime(P1, T00).\n"
+        "MentionText(E00, sean_penn).\n";
+    const char *minute_kb =
+        "Minute(E00).\n"
+        "Prov(P1). ProvRel(P1, Minute). ProvArg1(P1, E00). ProvTime(P1, T00).\n"
+        "MentionText(E00, wait).\n";
+    const char *time_kb =
+        "Born__in(E00, E01).\n"
+        "Prov(P1). ProvRel(P1, Born__in). ProvArg1(P1, E00).\n"
+        "ProvArg2(P1, E01). ProvTime(P1, T00).\n"
+        "MentionText(E00, nyc). MentionText(E01, paris).\n"
+        "Before(T00, T01). ExpectedWindow(Born__in, W1, W1).\n";
+    const char *born_wild_kb =
+        "Born__in(E00, T00).\n"
+        "Prov(P1). ProvRel(P1, Born__in). ProvArg1(P1, E00).\n"
+        "ProvArg2(P1, T00). ProvTime(P1, T00).\n"
+        "MentionText(E00, nyc). MentionText(T00, past).\n";
+
+    printf("Test: Target 5 word-level atom matching\n");
+    memset(&lex, 0, sizeof(lex));
+    if (!truth_lexicon_load("resources/data/lexicon.tl", &lex, err, sizeof(err))) {
+        CHECK("lexicon loads for atom matching", 0);
+        return;
+    }
+    CHECK("lexicon loads for atom matching", 1);
+
+    ok = atom_test_load(born_kb, &kb);
+    CHECK("Born in NYC atom matches Born__in fact", ok &&
+          truth_atom_parse_fields(&atom, "Born", "3", "subject=nyc;in=paris",
+                                  "past", "-", "-", err, sizeof(err)) &&
+          truth_atom_match(&kb, &lex, &atom, 0, 0, &res) &&
+          strcmp(res.verdict, "SUPPORTS") == 0);
+    CHECK("Born at NYC does not match the in fact and does not flip", ok &&
+          truth_atom_parse_fields(&atom, "Born", "3", "subject=nyc;at=paris",
+                                  "past", "-", "-", err, sizeof(err)) &&
+          truth_atom_match(&kb, &lex, &atom, 0, 0, &res) &&
+          res.declined == 1 && strcmp(res.verdict, "UNKNOWN") == 0);
+    CHECK("absent slot value in the claim is unconstrained and matches", ok &&
+          truth_atom_parse_fields(&atom, "Born", "3", "subject=nyc;in=-",
+                                  "past", "-", "-", err, sizeof(err)) &&
+          truth_atom_match(&kb, &lex, &atom, 0, 0, &res) &&
+          strcmp(res.verdict, "SUPPORTS") == 0);
+    CHECK("absent slot value still checks the named subject", ok &&
+          truth_atom_parse_fields(&atom, "Born", "3", "subject=paris;in=-",
+                                  "past", "-", "-", err, sizeof(err)) &&
+          truth_atom_match(&kb, &lex, &atom, 0, 0, &res) &&
+          res.declined == 1 && strcmp(res.verdict, "UNKNOWN") == 0);
+    CHECK("arity mismatch declines no frame fit", ok &&
+          truth_atom_parse_fields(&atom, "Born", "4", "subject=nyc;in=paris",
+                                  "past", "-", "-", err, sizeof(err)) &&
+          truth_atom_match(&kb, &lex, &atom, 0, 0, &res) &&
+          strcmp(res.reason, "no frame fit") == 0 && res.declined == 1);
+    tl_kb_free(&kb);
+
+    ok = atom_test_load(compete_kb, &kb);
+    CHECK("Competes in conference matches at the conference constant", ok &&
+          truth_atom_parse_fields(&atom, "Competes", "3",
+                                  "subject=new_york_knicks;in=eastern_conference",
+                                  "present", "-", "-", err, sizeof(err)) &&
+          truth_atom_match(&kb, &lex, &atom, 0, 0, &res) &&
+          strcmp(res.verdict, "SUPPORTS") == 0);
+    CHECK("Competes in another conference does not match", ok &&
+          truth_atom_parse_fields(&atom, "Competes", "3",
+                                  "subject=new_york_knicks;in=unknown_conference",
+                                  "present", "-", "-", err, sizeof(err)) &&
+          truth_atom_match(&kb, &lex, &atom, 0, 0, &res) &&
+          strcmp(res.verdict, "UNKNOWN") == 0 && res.declined == 1);
+    tl_kb_free(&kb);
+
+    ok = atom_test_load(dancer_kb, &kb);
+    CHECK("WasTapDancer fact with no record time declines time absent UNKNOWN", ok &&
+          truth_atom_parse_fields(&atom, "Dancer", "2",
+                                  "subject=magic_johnson", "past", "-", "-",
+                                  err, sizeof(err)) &&
+          truth_atom_match(&kb, &lex, &atom, 0, 0, &res) &&
+          strcmp(res.reason, "time absent") == 0 &&
+          strcmp(res.verdict, "UNKNOWN") == 0 && res.declined == 1);
+    CHECK("fused name WasTapDancer is rejected, not split",
+          !truth_atom_parse_fields(&atom, "WasTapDancer", "2",
+                                   "subject=magic_johnson", "past", "-", "-",
+                                   err, sizeof(err)) &&
+          strstr(err, "fused name rejected") != NULL);
+    tl_kb_free(&kb);
+
+    ok = atom_test_load(actor_kb, &kb);
+    CHECK("modifier Film@subject validates as its own predicate", ok &&
+          truth_atom_parse_fields(&atom, "Actor", "2", "subject=sean_penn",
+                                  "present", "Film@subject=sean_penn", "-",
+                                  err, sizeof(err)) &&
+          truth_atom_match(&kb, &lex, &atom, 0, 0, &res) &&
+          strcmp(res.verdict, "SUPPORTS") == 0);
+    CHECK("missing modifier fact declines modifier absent", ok &&
+          truth_atom_parse_fields(&atom, "Actor", "2", "subject=sean_penn",
+                                  "present", "Child@subject=sean_penn", "-",
+                                  err, sizeof(err)) &&
+          truth_atom_match(&kb, &lex, &atom, 0, 0, &res) &&
+          strcmp(res.reason, "modifier absent") == 0);
+    tl_kb_free(&kb);
+
+    ok = atom_test_load(born_wild_kb, &kb);
+    CHECK("wildcard slot matches a fact with one fewer non-time arg", ok &&
+          truth_atom_parse_fields(&atom, "Born", "3", "subject=nyc;in=-",
+                                  "past", "-", "-", err, sizeof(err)) &&
+          truth_atom_match(&kb, &lex, &atom, 0, 0, &res) &&
+          strcmp(res.verdict, "SUPPORTS") == 0);
+    tl_kb_free(&kb);
+
+    ok = atom_test_load(time_kb, &kb);
+    CHECK("claim time outside ExpectedWindow declines time conflict", ok &&
+          truth_atom_parse_fields(&atom, "Born", "3", "subject=nyc;in=paris",
+                                  "T02", "-", "-", err, sizeof(err)) &&
+          truth_atom_match(&kb, &lex, &atom, 0, 0, &res) &&
+          strcmp(res.reason, "time conflict") == 0 && res.declined == 1);
+    CHECK("claim time within ExpectedWindow matches through Before", ok &&
+          truth_atom_parse_fields(&atom, "Born", "3", "subject=nyc;in=paris",
+                                  "T01", "-", "-", err, sizeof(err)) &&
+          truth_atom_match(&kb, &lex, &atom, 0, 0, &res) &&
+          strcmp(res.verdict, "SUPPORTS") == 0);
+    tl_kb_free(&kb);
+
+    ok = atom_test_load(minute_kb, &kb);
+    CHECK("Minute with declared sense SENSE_MINUTE_01 matches", ok &&
+          truth_atom_parse_fields(&atom, "Minute", "2", "subject=wait",
+                                  "past", "-", "SENSE_MINUTE_01",
+                                  err, sizeof(err)) &&
+          truth_atom_match(&kb, &lex, &atom, 0, 0, &res) &&
+          strcmp(res.verdict, "SUPPORTS") == 0);
+    CHECK("Minute with no sense declines no sense", ok &&
+          truth_atom_parse_fields(&atom, "Minute", "2", "subject=wait",
+                                  "past", "-", "-", err, sizeof(err)) &&
+          truth_atom_match(&kb, &lex, &atom, 0, 0, &res) &&
+          strcmp(res.reason, "no sense") == 0 && res.declined == 1);
+    CHECK("Minute with wrong sense declines no sense", ok &&
+          truth_atom_parse_fields(&atom, "Minute", "2", "subject=wait",
+                                  "past", "-", "SENSE_READ_01",
+                                  err, sizeof(err)) &&
+          truth_atom_match(&kb, &lex, &atom, 0, 0, &res) &&
+          strcmp(res.reason, "no sense") == 0 && res.declined == 1);
+    tl_kb_free(&kb);
+
+    ok = atom_test_load(born_kb, &kb);
+    CHECK("unknown word declines unknown word", ok &&
+          truth_atom_parse_fields(&atom, "Notaword", "2", "subject=nyc",
+                                  "past", "-", "-", err, sizeof(err)) &&
+          truth_atom_match(&kb, &lex, &atom, 0, 0, &res) &&
+          strcmp(res.reason, "unknown word") == 0 && res.declined == 1);
+    CHECK("lexicon word with no frame declines predicate absent", ok &&
+          truth_atom_parse_fields(&atom, "Speaker", "2", "subject=nyc",
+                                  "past", "-", "-", err, sizeof(err)) &&
+          truth_atom_match(&kb, &lex, &atom, 0, 0, &res) &&
+          strcmp(res.reason, "predicate absent") == 0 && res.declined == 1);
+    tl_kb_free(&kb);
+    tl_kb_free(&lex);
+}
+
 int main(void) {
     printf("TruthEngine Phase B3 — per-outpoint unit tests\n");
     printf("==============================================\n");
@@ -3200,6 +3461,12 @@ int main(void) {
     test_pluspoint_grounding_marks();
     test_pluspoint_claim_adequate_data();
     test_pluspoint_differences_pairs();
+
+    /* Program Target 2 — word-level lexicon TL data */
+    test_lexicon_sample_words();
+
+    /* Program Target 5 — word-level atom matching */
+    test_atom_word_level_matching();
 
     printf("==============================================\n");
     printf("%d passed, %d failed\n", g_pass, g_fail);

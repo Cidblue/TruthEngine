@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Date: 2026-12-04
 # Created: 2026-12-04
-# Revised: 2026-12-04
+# Revised: 2027-01-01 (Target 3 claim atom schema)
 """
 truth_ingest.py — TruthEngine Phase C1: CSV/JSON -> .tl ingestion.
 
@@ -180,7 +180,7 @@ PREPOSITION_TOKENS = {
     "through", "under", "over", "against", "as", "per", "since", "until",
     "within", "without", "near",
 }
-_CAMEL_RE = re.compile(r"[A-Z]+(?=[A-Z][a-z]|[0-9]|$)|[A-Z]?[a-z]+|[0-9]+")
+_CAMEL_RE = re.compile(r"[A-Z]+(?=[A-Z][a-z]|$)|[A-Z]?[a-z]+|[0-9]+")
 
 
 def modifier_atom(modifier):
@@ -218,6 +218,446 @@ def resolve_pair(rel_raw, mod_raw=None):
     if mod_raw is not None and str(mod_raw).strip():
         return str(rel_raw).strip(), str(mod_raw).strip().lower()
     return split_relation(rel_raw)
+
+
+# --- Claim atom schema (program Target 3, 2027-01-01) -------------------
+# Atom record/manifest fields: `pred` (one predicate word), `arity` (integer,
+# includes the time slot when the frame has one), `slots` (ordered named
+# slots as label=value pairs joined by ';', non-time slots), `time` (the
+# time-slot value/tense or date), `mods` (modifier conditions as
+# PRED@slot=value joined by ';'). A repeated slot label is coordination
+# (each value is still one word). The `time` field is the atom time value
+# when atom fields are present; legacy records keep their ISO record time.
+ATOM_CORE_SLOTS = ("subject", "object", "time")
+_SLOT_LABEL_RE = re.compile(r"^[a-z][a-z0-9_]*$")
+_CONST_RE = re.compile(r"^[A-Za-z0-9_]+$")
+_LEXICON_PATH = os.path.join(os.path.dirname(os.path.dirname(
+    os.path.abspath(__file__))), "resources", "data", "lexicon.tl")
+_LEX_FRAME_RE = re.compile(
+    r"^\s*LexFrame\(\s*([A-Za-z0-9_]+)\s*,\s*A(\d+)\s*,\s*(TIME|TIMELESS)\)",
+    re.M)
+_LEX_SLOT_RE = re.compile(
+    r"^\s*LexSlot\(\s*([A-Za-z0-9_]+)\s*,\s*P(\d+)\s*,\s*([a-z][a-z0-9_]*)\s*\)",
+    re.M)
+_ATOM_FRAME_CACHE = None
+
+
+def is_fused_camel(raw):
+    """True when a name fuses two CamelCase humps (BornIn, IsActress)."""
+    s = str(raw).strip()
+    if not s or "_" in s:
+        return False
+    return len(_CAMEL_RE.findall(s)) > 1
+
+
+def normalize_atom_predicate(raw):
+    """Normalize a single-word predicate; reject fused CamelCase names."""
+    s = re.sub(r"[^A-Za-z0-9_]", "_", str(raw).strip())
+    if not s or not IDENT_RE.match(s):
+        raise IngestError(f"predicate {raw!r} is not a single identifier")
+    if is_fused_camel(s):
+        raise IngestError(f"predicate {raw!r} is a fused CamelCase name "
+                          f"(use one predicate word and named slots)")
+    if s in RESERVED_RELATIONS:
+        raise IngestError(f"predicate {raw!r} is reserved")
+    return s[0].upper() + s[1:]
+
+
+SENSE_ID_RE = re.compile(r"^[A-Za-z][A-Za-z0-9_]*$")
+
+
+def parse_sense_entry(raw):
+    """Parse one SENSES row `WORD | SENSE_ID | GLOSS`.
+
+    Returns {"word": normalized one-word lemma, "sense_id": identifier,
+    "gloss": nonempty short meaning note}. Any word can be declared; there
+    is no fixed homonym list.
+    """
+    parts = [p.strip() for p in str(raw).split("|", 2)]
+    if len(parts) != 3:
+        raise IngestError("sense row must be 'WORD | SENSE_ID | GLOSS'")
+    word_raw, sense_id, gloss = parts
+    if not word_raw:
+        raise IngestError("sense row needs a word")
+    word = normalize_atom_constant(word_raw)
+    if not SENSE_ID_RE.match(sense_id):
+        raise IngestError(f"sense id {sense_id!r} must be an identifier")
+    if not gloss:
+        raise IngestError("sense gloss is required")
+    return {"word": word, "sense_id": sense_id, "gloss": gloss}
+
+
+def normalize_atom_constant(raw, allow_absent=False):
+    """Normalize a single-word constant; reject fused CamelCase and spaces."""
+    if allow_absent and (raw is None or str(raw).strip() in ("", "-")):
+        return None
+    s = str(raw).strip()
+    if not s:
+        raise IngestError(f"constant {raw!r} is empty")
+    if re.search(r"\s", s):
+        raise IngestError(f"constant {raw!r} is multi-word "
+                          f"(slot values are one word)")
+    if not _CONST_RE.match(s):
+        raise IngestError(f"constant {raw!r} is not a single word token")
+    if is_fused_camel(s):
+        raise IngestError(f"constant {raw!r} is a fused CamelCase name")
+    return s.lower()
+
+
+def _atom_pairs(raw, kind):
+    """Normalize slot/mod input to raw (label, value) pairs.
+
+    Accepts the canonical `label=value;...` string, a mapping, a list of
+    `label=value` strings or two-item pairs, or single-entry objects.
+    """
+    if raw is None or (isinstance(raw, str) and raw.strip() in ("", "-")):
+        return []
+    if isinstance(raw, dict):
+        return list(raw.items())
+    if isinstance(raw, str):
+        items = []
+        for part in raw.split(";"):
+            if not part.strip():
+                continue
+            if "=" not in part:
+                raise IngestError(f"{kind} {part!r} must be label=value")
+            items.append(tuple(part.split("=", 1)))
+        return items
+    if isinstance(raw, (list, tuple)):
+        items = []
+        for part in raw:
+            if isinstance(part, dict):
+                if "label" in part and "value" in part:
+                    items.append((part["label"], part["value"]))
+                elif len(part) == 1:
+                    items.append(next(iter(part.items())))
+                else:
+                    raise IngestError(f"{kind} object {part!r} is not label=value")
+            elif isinstance(part, (list, tuple)) and len(part) == 2:
+                items.append((part[0], part[1]))
+            elif isinstance(part, str) and "=" in part:
+                items.append(tuple(part.split("=", 1)))
+            else:
+                raise IngestError(f"{kind} item {part!r} must be label=value")
+        return items
+    raise IngestError(f"{kind} must be a string, mapping, or list of pairs")
+
+
+def parse_atom_slots(raw):
+    """Parse slots (label=value;...) into ordered [(label, value)] pairs."""
+    slots = []
+    for label_raw, value_raw in _atom_pairs(raw, "slot"):
+        label = str(label_raw).strip()
+        if not _SLOT_LABEL_RE.match(label):
+            raise IngestError(f"slot label {label!r} is not a lowercase identifier")
+        if label == "time":
+            raise IngestError("time belongs in the `time` field, not in `slots`")
+        value = str(value_raw).strip()
+        slots.append((label, "-" if value in ("", "-")
+                      else normalize_atom_constant(value)))
+    return slots
+
+
+def parse_atom_mods(raw):
+    """Parse mods (PRED@slot=value;...) into [(pred, slot, value)] triples."""
+    if raw is None or (isinstance(raw, str) and raw.strip() in ("", "-")):
+        return []
+    if isinstance(raw, dict):
+        pairs = list(raw.items())
+    elif isinstance(raw, str):
+        pairs = []
+        for part in raw.split(";"):
+            if part.strip():
+                if "@" not in part or "=" not in part:
+                    raise IngestError(f"modifier {part!r} must be PRED@slot=value")
+                key, value = part.split("=", 1)
+                pairs.append((key, value))
+    elif isinstance(raw, (list, tuple)):
+        pairs = []
+        for part in raw:
+            if isinstance(part, dict):
+                if "pred" in part and "slot" in part and "value" in part:
+                    pred = normalize_atom_predicate(part["pred"])
+                    slot = str(part["slot"]).strip()
+                    if not _SLOT_LABEL_RE.match(slot):
+                        raise IngestError(f"modifier slot label {slot!r} is not a lowercase identifier")
+                    pairs.append((f"{pred}@{slot}", part["value"]))
+                    continue
+                if len(part) != 1:
+                    raise IngestError(f"modifier object {part!r} is not PRED@slot=value")
+                key, value = next(iter(part.items()))
+            elif isinstance(part, (list, tuple)) and len(part) == 3:
+                pred = normalize_atom_predicate(part[0])
+                slot = str(part[1]).strip()
+                if not _SLOT_LABEL_RE.match(slot):
+                    raise IngestError(f"modifier slot label {slot!r} is not a lowercase identifier")
+                pairs.append((f"{pred}@{slot}", part[2]))
+                continue
+            elif isinstance(part, str) and "@" in part and "=" in part:
+                key, value = part.split("=", 1)
+            else:
+                raise IngestError(f"modifier item {part!r} must be PRED@slot=value")
+            pairs.append((key, value))
+    else:
+        raise IngestError("mods must be a string, mapping, or list")
+    mods = []
+    for key, value in pairs:
+        key = str(key)
+        if "@" not in key:
+            raise IngestError(f"modifier {key!r} must be PRED@slot=value")
+        pred_raw, slot_raw = key.split("@", 1)
+        slot = slot_raw.strip()
+        if not _SLOT_LABEL_RE.match(slot):
+            raise IngestError(f"modifier slot label {slot!r} is not a lowercase identifier")
+        mods.append((normalize_atom_predicate(pred_raw), slot,
+                     normalize_atom_constant(value)))
+    return mods
+
+
+def parse_atom_time(raw):
+    """Parse the atom time value; absent (- or empty) returns None.
+
+    Accepts a one-word token (tense word, month, ...) or an ISO date string
+    (evidence record times may be ISO dates).
+    """
+    if raw is None or str(raw).strip() in ("", "-"):
+        return None
+    s = str(raw).strip()
+    if parse_iso(s):
+        return s
+    return normalize_atom_constant(raw)
+
+
+def lexicon_frames():
+    """Read LexFrame + LexSlot facts from resources/data/lexicon.tl.
+
+    Each frame is {arity, has_time, slots} where slots is the frame's label
+    list in position order (LexSlot rows). stdlib only.
+    """
+    global _ATOM_FRAME_CACHE
+    if _ATOM_FRAME_CACHE is not None:
+        return _ATOM_FRAME_CACHE
+    frames = {}
+    try:
+        with open(_LEXICON_PATH, encoding="utf-8") as f:
+            text = f.read()
+    except OSError:
+        _ATOM_FRAME_CACHE = frames
+        return frames
+    for m in _LEX_FRAME_RE.finditer(text):
+        frames[m.group(1)] = {"arity": int(m.group(2)),
+                              "has_time": m.group(3) == "TIME", "slots": []}
+    slot_rows = []
+    for m in _LEX_SLOT_RE.finditer(text):
+        slot_rows.append((m.group(1), int(m.group(2)), m.group(3)))
+    for pred, pos, label in sorted(slot_rows, key=lambda r: (r[0], r[1])):
+        if pred in frames:
+            frames[pred]["slots"].append(label)
+    _ATOM_FRAME_CACHE = frames
+    return frames
+
+
+def atom_key(pred, slot_labels):
+    """Canonical key for a claim atom: pred + '__' + first non-core slot.
+
+    Identical to C truth_atom_key() (include/truth_engine.h). No non-core
+    slot -> the predicate alone. Born + slot in -> Born__in.
+    """
+    for label in slot_labels:
+        if label not in ATOM_CORE_SLOTS:
+            return relation_key(pred, label)
+    return relation_key(pred, None)
+
+
+def pair_key_to_atom(pair_key):
+    """Map a Target 13 pair key (Base__slot_phrase) to atom fields.
+
+    Born__in -> pred Born, slot label in, no slot value (the value comes from
+    the row's argument). Studied__at_school -> slot at, value school. Nothing
+    is dropped; a legacy key without '__' maps to the predicate alone.
+    """
+    base, sep, rest = str(pair_key).partition(REL_MOD_SEP)
+    if not sep or not rest:
+        return {"pred": base, "slot_label": None, "slot_value": None}
+    parts = rest.split("_", 1)
+    return {"pred": base, "slot_label": parts[0],
+            "slot_value": parts[1] if len(parts) > 1 and parts[1] else None}
+
+
+def validate_atom_record(rec):
+    """Validate optional atom fields on a record. Returns list of errors.
+
+    Fills rec['pred_norm'], rec['arity_int'], rec['slots_parsed'],
+    rec['time_norm'], rec['mods_parsed'], rec['atom_key'] on success.
+    Empty list when the record has no atom fields (legacy record).
+    """
+    if not any(rec.get(k) not in (None, "")
+               for k in ("pred", "arity", "slots", "mods")):
+        return []
+    errors = []
+    try:
+        pred = normalize_atom_predicate(rec.get("pred"))
+    except IngestError as e:
+        return [str(e)]
+    arity = None
+    if rec.get("arity") is None or str(rec.get("arity")).strip() == "":
+        errors.append("arity is required for an atom record")
+    else:
+        try:
+            arity = int(str(rec.get("arity")).strip())
+            if arity < 0:
+                raise ValueError
+        except ValueError:
+            errors.append(f"arity {rec.get('arity')!r} must be a non-negative integer")
+    try:
+        slots = parse_atom_slots(rec.get("slots"))
+    except IngestError as e:
+        errors.append(str(e)); slots = []
+    try:
+        time_v = parse_atom_time(rec.get("time"))
+    except IngestError as e:
+        errors.append(str(e)); time_v = None
+    try:
+        mods = parse_atom_mods(rec.get("mods"))
+    except IngestError as e:
+        errors.append(str(e)); mods = []
+    if arity is not None:
+        labels = {lab for lab, _ in slots}
+        slot_count = len(labels) + (1 if time_v is not None else 0)
+        if slot_count != arity:
+            errors.append(f"slot count {slot_count} does not match arity {arity}")
+        frame = lexicon_frames().get(pred.upper())
+        if frame:
+            if frame["arity"] != arity:
+                errors.append(f"arity {arity} does not match frame arity "
+                              f"{frame['arity']} for {pred}")
+            if frame["has_time"] and time_v is None:
+                errors.append(f"frame for {pred} needs a time slot but time is empty")
+            frame_non_time = [lab for lab in frame.get("slots", [])
+                              if lab != "time"]
+            if frame_non_time:
+                given = []
+                for lab, _ in slots:
+                    if lab not in given:
+                        given.append(lab)
+                bad = [lab for lab in given if lab not in frame_non_time]
+                if bad:
+                    errors.append(
+                        f"slot label {bad[0]!r} is not in the frame for {pred} "
+                        f"(slots: {', '.join(frame_non_time)})")
+                else:
+                    order = [frame_non_time.index(lab) for lab in given]
+                    if order != sorted(order):
+                        errors.append(
+                            f"slot order {';'.join(given)} does not match frame "
+                            f"order for {pred} ({', '.join(frame_non_time)})")
+    if errors:
+        return errors
+    rec["pred_norm"] = pred
+    rec["arity_int"] = arity
+    rec["slots_parsed"] = slots
+    rec["time_norm"] = time_v
+    rec["mods_parsed"] = mods
+    rec["atom_key"] = atom_key(pred, [lab for lab, _ in slots] +
+                               (["time"] if time_v is not None else []))
+    return []
+
+
+def has_atom_fields(rec):
+    """True when a record carries any atom field (pred/arity/slots/mods)."""
+    return any(rec.get(k) not in (None, "")
+               for k in ("pred", "arity", "slots", "mods"))
+
+
+def map_atom_record(rec, value_resolver=None, require_values=False):
+    """Map atom fields on a record to the shared emitter record shape.
+
+    The ONE atom-to-record mapper used by every intake (direct CSV/JSON,
+    template ATOMS, FEVER emit, HalluMix emit). Validates through
+    validate_atom_record, then sets:
+      rel_raw = predicate, mod_raw = first non-core slot label,
+      args = frame-ordered non-time slot values, time = atom time,
+      atom_record = True (the emitter adds time MentionText for these).
+
+    A '-' slot value is absent; it is skipped from args (and rejected when
+    require_values is True: evidence records must state every frame slot).
+    value_resolver(label, value) maps a normalized slot constant to the raw
+    argument surface (the template uses it to resolve ENTITIES names).
+    Raises IngestError on any validation failure.
+    """
+    errs = validate_atom_record(rec)
+    if errs:
+        raise IngestError(errs[0])
+    slots = rec["slots_parsed"]
+    args = []
+    for lab, val in slots:
+        if val == "-":
+            if require_values:
+                raise IngestError(f"slot {lab} has no value "
+                                  f"(evidence atom records need one)")
+            continue
+        raw = value_resolver(lab, val) if value_resolver else val
+        if raw is None:
+            raise IngestError(f"slot {lab} value {val!r} could not be resolved")
+        args.append(str(raw))
+    noncore = [lab for lab, _ in slots if lab not in ATOM_CORE_SLOTS]
+    rec["rel_raw"] = rec["pred_norm"]
+    rec["mod_raw"] = noncore[0] if noncore else None
+    rec["args"] = args
+    rec["time"] = rec["time_norm"]
+    rec["atom_record"] = True
+    return rec
+
+
+def _format_atom_slots(slots):
+    return ";".join(f"{lab}={val}" for lab, val in slots) if slots else "-"
+
+
+def _format_atom_mods(mods):
+    return ";".join(f"{p}@{s}={v}" for p, s, v in mods) if mods else "-"
+
+
+def emit_atom_manifest_file(in_json, out_tsv):
+    """Emit an extended manifest (atom schema columns) from a JSON row list."""
+    with open(in_json, encoding="utf-8") as f:
+        data = json.load(f)
+    if not isinstance(data, list):
+        raise IngestError("atom manifest JSON root must be a list")
+    header = ("claim_id\tkb_path\trel\tmodifier\targ1\targ2\tfunctional"
+              "\tneg\tgold\tclaim_text\tpred\tarity\tslots\ttime\tmods\tsense\n")
+    rows = []
+    for i, item in enumerate(data, start=1):
+        if not isinstance(item, dict):
+            raise IngestError(f"atom row {i}: not an object")
+        errs = validate_atom_record(item)
+        if errs:
+            raise IngestError(f"atom row {i}: {errs[0]}")
+        slots = item["slots_parsed"]
+        labels = [lab for lab, _ in slots]
+        noncore = [lab for lab in labels if lab not in ATOM_CORE_SLOTS]
+        rel = str(item.get("rel") or item["pred_norm"])
+        modifier = str(item.get("modifier") if item.get("modifier") is not None
+                       else (noncore[0] if noncore else ""))
+        arg1 = str(item.get("arg1") if item.get("arg1") is not None
+                   else (slots[0][1] if slots else "-"))
+        arg2 = str(item.get("arg2") if item.get("arg2") is not None
+                   else (slots[1][1] if len(slots) > 1 else "-"))
+        rows.append("\t".join([
+            str(item.get("claim_id", "")), str(item.get("kb_path", "-")),
+            rel, modifier, arg1, arg2,
+            str(item.get("functional", 0)), str(item.get("neg", 0)),
+            str(item.get("gold", "")), str(item.get("claim_text", "")),
+            item["pred_norm"], str(item["arity_int"]),
+            _format_atom_slots(slots),
+            item["time_norm"] if item["time_norm"] is not None else "-",
+            _format_atom_mods(item["mods_parsed"]),
+            str(item.get("sense") or "-"),
+        ]) + "\n")
+    with open(out_tsv, "w", encoding="utf-8", newline="") as f:
+        f.write(header)
+        f.writelines(rows)
+    print(f"atom manifest -> {out_tsv} ({len(rows)} rows)")
+    return len(rows)
 
 
 def normalize_modifier(mod_raw):
@@ -296,20 +736,38 @@ def load_csv(path):
         if not reader.fieldnames:
             raise IngestError("CSV has no header row")
         fields = [fn.strip().lower() for fn in reader.fieldnames]
-        for required in ("relation", "arg1"):
-            if required not in fields:
-                raise IngestError(f"CSV missing required column {required!r} (header: {fields})")
+        atom_cols = "pred" in fields
+        has_legacy = all(c in fields for c in ("relation", "arg1"))
+        if not has_legacy and not atom_cols:
+            raise IngestError("CSV needs either legacy columns (relation,arg1) "
+                              f"or atom columns (pred,arity,slots,time); header: {fields}")
         for ln, row in enumerate(reader, start=2):
             get = lambda k: (row.get(k) or "").strip() if k in row else ""
             rel_raw = get("relation")
-            if not rel_raw:
+            atom_raw = get("pred")
+            if not rel_raw and not atom_raw:
                 continue  # blank line
+            if rel_raw and atom_raw:
+                raise IngestError(f"line {ln}: row mixes atom fields (pred) "
+                                  "with legacy fields (relation)")
+            if atom_raw and (get("arg1") or get("arg2")):
+                raise IngestError(f"line {ln}: row mixes atom fields (pred) "
+                                  "with legacy fields (arg1/arg2)")
+            if rel_raw and (get("slots") or get("arity") or get("mods")):
+                raise IngestError(f"line {ln}: row mixes legacy fields "
+                                  "(relation) with atom fields (slots/arity/mods)")
             rec = {
                 "line": ln,
-                "rel_raw": rel_raw,
+                "rel_raw": rel_raw or atom_raw,
                 "mod_raw": get("modifier") or None,
-                "args": [a for a in (get("arg1"), get("arg2")) if a],
+                "args": ([a for a in (get("arg1"), get("arg2")) if a]
+                         if rel_raw else []),
                 "time": get("time") or None,
+                "pred": get("pred") or None,
+                "arity": get("arity") or None,
+                "slots": get("slots") or None,
+                "mods": get("mods") or None,
+                "sense": get("sense") or None,
                 "end": get("end") or None,
                 "source": get("source") or None,
                 "neg": get("neg").lower() in TRUTHY,
@@ -330,14 +788,19 @@ def load_json(path):
         if not isinstance(item, dict):
             raise IngestError(f"JSON record {i} is not an object")
         rel_raw = item.get("relation")
-        if not rel_raw:
-            raise IngestError(f"JSON record {i} missing 'relation'")
-        args = item.get("args", [])
+        has_atom = has_atom_fields(item)
+        if rel_raw and has_atom:
+            raise IngestError(f"JSON record {i}: mixes atom fields "
+                              "(pred/arity/slots/mods) with legacy 'relation'")
+        if not rel_raw and not has_atom:
+            raise IngestError(f"JSON record {i} missing 'relation' or atom "
+                              "fields (pred/arity/slots)")
+        args = item.get("args", []) if rel_raw else []
         if not isinstance(args, list):
             raise IngestError(f"JSON record {i}: 'args' must be a list")
         records.append({
             "line": i + 1,
-            "rel_raw": str(rel_raw),
+            "rel_raw": str(rel_raw) if rel_raw else str(item.get("pred") or ""),
             "mod_raw": item.get("modifier"),
             "args": [str(a) for a in args],
             "time": item.get("time"),
@@ -345,6 +808,12 @@ def load_json(path):
             "source": item.get("source"),
             "neg": bool(item.get("neg", False)),
             "time_prov_only": bool(item.get("time_prov_only", False)),
+            "pred": item.get("pred"),
+            "arity": item.get("arity"),
+            "slots": item.get("slots"),
+            "mods": item.get("mods"),
+            "sense": item.get("sense"),
+            "context": item.get("context"),
         })
     return records
 
@@ -354,10 +823,21 @@ def validate_records(records):
     rejects = []
     for rec in records:
         err = None
-        if len(rec["args"]) < 1:
+        atom = has_atom_fields(rec)
+        if atom and not rec.get("atom_record"):
+            try:
+                map_atom_record(rec)
+            except IngestError as e:
+                rejects.append((rec, str(e)))
+                continue
+        if len(rec.get("args") or []) < 1:
             err = "needs at least 1 argument"
         elif len(rec["args"]) > 2:
-            err = f"too many arguments ({len(rec['args'])}); max is arg1,arg2 + time"
+            if atom:
+                err = (f"atom evidence arity > 2 not yet producible "
+                       f"({len(rec['args'])} non-time slot values; max is 2)")
+            else:
+                err = f"too many arguments ({len(rec['args'])}); max is arg1,arg2 + time"
         elif rec.get("end") and not rec.get("time"):
             err = "end time given without a start time (a window needs both)"
         elif rec.get("time_prov_only") and not rec.get("time"):
@@ -536,6 +1016,8 @@ def emit_tl(records, times, sources, header_lines=None, doc_texts=None,
         # matching it.
         if rec.get("time_id") and not rec.get("time_prov_only"):
             args.append(rec["time_id"])
+        if rec.get("comment"):
+            out.append(f"# {rec['comment']}")
         neg = "!" if rec.get("neg") else ""
         out.append(f"{neg}{rec['rel']}({', '.join(args)}).")
 
@@ -572,6 +1054,16 @@ def emit_tl(records, times, sources, header_lines=None, doc_texts=None,
             m = mangle_text(raw)
             if m:
                 surfaces.setdefault(eid, set()).add(m)
+        # Atom records: link each minted time to its token so a date/month
+        # claim token matches the record time through the documented rule.
+        if rec.get("atom_record"):
+            for tv, tid in ((rec.get("time"), rec.get("time_id")),
+                            (rec.get("end"), rec.get("end_id"))):
+                if not tid or tv is None:
+                    continue
+                m = mangle_text(tv)
+                if m:
+                    surfaces.setdefault(tid, set()).add(m)
     for eid in sorted(surfaces):
         for m in sorted(surfaces[eid]):
             text_rows.append(f"MentionText({eid}, {m}).")
@@ -1314,6 +1806,19 @@ def _merge_main(argv):
 # ------------------------------------------------------------------ #
 
 def main(argv):
+    # --- atom manifest mode (program Target 3): JSON rows -> extended TSV ---
+    if "--atom-manifest" in argv:
+        if len(argv) != 4:
+            print("ERROR: --atom-manifest <claims.json> <manifest.tsv>",
+                  file=sys.stderr)
+            return 2
+        try:
+            emit_atom_manifest_file(argv[2], argv[3])
+        except (IngestError, OSError) as e:
+            print(f"ERROR: {e}", file=sys.stderr)
+            return 1
+        return 0
+
     # --- merge mode: multiple namespaced KBs + ;-list manifest ---
     if "--merge-dir" in argv:
         return _merge_main(argv)

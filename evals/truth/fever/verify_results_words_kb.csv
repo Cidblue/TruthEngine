@@ -1,0 +1,64 @@
+claim_id,gold,verdict,correct,n_findings,findings,fallback,sim,tlq,matched_rel,demoted,confidence,basis
+22195,SUPPORTS,UNKNOWN,0,1,"Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+179029,SUPPORTS,UNKNOWN,0,2,"Assumed Differences Not Different; Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+53675,SUPPORTS,UNKNOWN,0,1,"Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+100038,SUPPORTS,UNKNOWN,0,1,"Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+203610,SUPPORTS,UNKNOWN,0,3,"Added Inapplicable Data; Assumed Differences Not Different; Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+55444,SUPPORTS,UNKNOWN,0,5,"Provenance Chain; Provenance Chain; Provenance Chain; Provenance Chain; Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+54164,SUPPORTS,UNKNOWN,0,4,"Assumed Differences Not Different; Provenance Chain; Provenance Chain; Omitted Data",0,0.0000,0.0000,-,1,LOW,no_record_decides
+192894,SUPPORTS,UNKNOWN,0,1,"Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+53320,SUPPORTS,UNKNOWN,0,8,"Added Inapplicable Data; Added Inapplicable Data; Assumed Differences Not Different; Provenance Chain; Provenance Chain; Provenance Chain; Provenance Chain; Omitted Data",0,0.0000,0.0000,-,1,LOW,no_record_decides
+119875,SUPPORTS,UNKNOWN,0,1,"Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+122673,SUPPORTS,UNKNOWN,0,1,"Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+32958,SUPPORTS,UNKNOWN,0,3,"Assumed Differences Not Different; Assumed Differences Not Different; Omitted Data",0,0.0000,0.0000,-,1,LOW,no_record_decides
+20694,SUPPORTS,UNKNOWN,0,4,"Added Inapplicable Data; Assumed Differences Not Different; Assumed Differences Not Different; Omitted Data",0,0.0000,0.0000,-,1,LOW,no_record_decides
+20694,SUPPORTS,UNKNOWN,0,4,"Added Inapplicable Data; Assumed Differences Not Different; Assumed Differences Not Different; Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+9718,SUPPORTS,UNKNOWN,0,3,"Provenance Chain; Provenance Chain; Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+72578,SUPPORTS,UNKNOWN,0,2,"Added Inapplicable Data; Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+56396,SUPPORTS,UNKNOWN,0,1,"Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+37768,SUPPORTS,UNKNOWN,0,3,"Assumed Differences Not Different; Provenance Chain; Omitted Data",0,0.0000,0.0000,-,1,LOW,no_record_decides
+25458,SUPPORTS,UNKNOWN,0,3,"Provenance Chain; Provenance Chain; Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+209085,SUPPORTS,UNKNOWN,0,1,"Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+4240,SUPPORTS,UNKNOWN,0,1,"Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+72654,REFUTES,UNKNOWN,0,5,"Added Inapplicable Data; Added Inapplicable Data; Added Inapplicable Data; Assumed Differences Not Different; Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+33112,REFUTES,UNKNOWN,0,1,"Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+149492,REFUTES,UNKNOWN,0,1,"Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+81499,REFUTES,UNKNOWN,0,1,"Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+43608,REFUTES,UNKNOWN,0,1,"Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+43042,REFUTES,UNKNOWN,0,1,"Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+90589,REFUTES,UNKNOWN,0,1,"Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+39342,REFUTES,UNKNOWN,0,1,"Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+92154,REFUTES,UNKNOWN,0,1,"Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+220296,REFUTES,UNKNOWN,0,2,"Assumed Differences Not Different; Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+126963,REFUTES,UNKNOWN,0,4,"Dropped Time; Added Inapplicable Data; Assumed Differences Not Different; Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+183593,REFUTES,UNKNOWN,0,1,"Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+212317,REFUTES,UNKNOWN,0,1,"Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+212317,REFUTES,UNKNOWN,0,1,"Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+181880,REFUTES,UNKNOWN,0,2,"Assumed Differences Not Different; Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+185733,REFUTES,UNKNOWN,0,1,"Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+12691,REFUTES,UNKNOWN,0,2,"Assumed Differences Not Different; Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+26359,REFUTES,UNKNOWN,0,1,"Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+26359,REFUTES,UNKNOWN,0,1,"Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+104152,REFUTES,UNKNOWN,0,1,"Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+97418,REFUTES,UNKNOWN,0,1,"Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+47660,REFUTES,UNKNOWN,0,1,"Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+100323,NOT ENOUGH INFO,UNKNOWN,1,1,"Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+101359,NOT ENOUGH INFO,UNKNOWN,1,1,"Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+25210,NOT ENOUGH INFO,UNKNOWN,1,1,"Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+116755,NOT ENOUGH INFO,UNKNOWN,1,1,"Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+84542,NOT ENOUGH INFO,UNKNOWN,1,1,"Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+163966,NOT ENOUGH INFO,UNKNOWN,1,1,"Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+180590,NOT ENOUGH INFO,UNKNOWN,1,1,"Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+3584,NOT ENOUGH INFO,UNKNOWN,1,1,"Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+113695,NOT ENOUGH INFO,UNKNOWN,1,3,"Provenance Chain; Provenance Chain; Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+32266,NOT ENOUGH INFO,UNKNOWN,1,1,"Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+169010,NOT ENOUGH INFO,UNKNOWN,1,1,"Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+61095,NOT ENOUGH INFO,UNKNOWN,1,1,"Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+196738,NOT ENOUGH INFO,UNKNOWN,1,1,"Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+50061,NOT ENOUGH INFO,UNKNOWN,1,1,"Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+22920,NOT ENOUGH INFO,UNKNOWN,1,1,"Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+165874,NOT ENOUGH INFO,UNKNOWN,1,1,"Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+107265,NOT ENOUGH INFO,UNKNOWN,1,1,"Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+121016,NOT ENOUGH INFO,UNKNOWN,1,1,"Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+152037,NOT ENOUGH INFO,UNKNOWN,1,1,"Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+175662,NOT ENOUGH INFO,UNKNOWN,1,1,"Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent

@@ -3,7 +3,7 @@
  *
  * Date: 2026-12-04
  * Created: 2026-12-04
- * Revised: 2026-12-04
+ * Revised: 2027-01-01 (Target 3: truth_atom_key)
  *
  * Moved from include/truth_engine.h (the TRUTH_ENGINE_IMPLEMENTATION block).
  * All outpoint detectors, claim-side detectors, provenance-chain detectors,
@@ -3619,6 +3619,658 @@ int truth_claim_bridge(const TlKB *kb, const TruthClaim *claim,
         }
     }
     return n_resolved;
+}
+
+/* ------------------------------------------------------------------ */
+/* Word-level lexicon (program Target 2)                                */
+/* ------------------------------------------------------------------ */
+
+/* Claim atom canonical key (program Target 3, 2027-01-01). Predicate plus
+ * "__" plus the first named slot label that is not a core slot
+ * (subject/object/time). Same atomizer as Python truth_ingest.atom_key().
+ * No non-core slot -> the predicate alone (Target 13 pair key Born__in =
+ * atom Born with slot in). */
+void truth_atom_key(const char *pred, const char *const *slot_labels,
+                    int n_slots, char *out, size_t cap) {
+    char atom[64];
+    size_t n = 0;
+    int prev_us = 1;
+    const char *label = NULL;
+    if (!out || cap == 0) return;
+    if (!pred) pred = "";
+    for (int i = 0; i < n_slots; i++) {
+        const char *s = slot_labels ? slot_labels[i] : NULL;
+        if (!s || !s[0]) continue;
+        if (strcmp(s, "subject") == 0 || strcmp(s, "object") == 0 ||
+            strcmp(s, "time") == 0) continue;
+        label = s;
+        break;
+    }
+    if (!label) { snprintf(out, cap, "%s", pred); return; }
+    for (const char *p = label; *p && n < sizeof(atom) - 1; p++) {
+        unsigned char c = (unsigned char)*p;
+        if (isalnum(c)) { atom[n++] = (char)tolower(c); prev_us = 0; }
+        else if (!prev_us) { atom[n++] = '_'; prev_us = 1; }
+    }
+    while (n > 0 && atom[n - 1] == '_') n--;
+    atom[n] = '\0';
+    if (n == 0) snprintf(out, cap, "%s", pred);
+    else snprintf(out, cap, "%s__%s", pred, atom);
+}
+
+static void lex_upper(const char *in, char *out, size_t cap) {
+    size_t i = 0;
+    if (cap == 0) return;
+    if (!in) in = "";
+    for (; in[i] && i + 1 < cap; i++)
+        out[i] = (char)toupper((unsigned char)in[i]);
+    out[i] = '\0';
+}
+
+/* Parse an N-token such as A3 or P2 into its integer value. Returns 0 on a
+ * malformed token. */
+static int lex_ntoken(const char *s) {
+    return (s && s[0]) ? atoi(s + 1) : 0;
+}
+
+int truth_lexicon_load(const char *path, TlKB *lex, char *err, size_t err_cap) {
+    char *src;
+    TlProgram prog;
+
+    if (err && err_cap) err[0] = '\0';
+    if (!path || !lex) {
+        if (err && err_cap) snprintf(err, err_cap, "lexicon: null path or KB");
+        return 0;
+    }
+    src = tl_file_read_all(path);
+    if (!src) {
+        if (err && err_cap)
+            snprintf(err, err_cap, "lexicon: cannot read %s", path);
+        return 0;
+    }
+    prog = tl_parse(src);
+    free(src);
+    if (!tl_program_ok(&prog)) {
+        if (err && err_cap)
+            snprintf(err, err_cap, "lexicon parse error line %zu: %s",
+                     tl_program_error_line(&prog), tl_program_error(&prog));
+        tl_program_free(&prog);
+        return 0;
+    }
+    tl_kb_init(lex);
+    tl_kb_load(lex, &prog);
+    tl_program_free(&prog);
+    if (!lex->ok) {
+        if (err && err_cap)
+            snprintf(err, err_cap, "lexicon load error: %s", lex->err);
+        tl_kb_free(lex);
+        return 0;
+    }
+    return 1;
+}
+
+int truth_lexicon_lookup(const TlKB *lex, const char *word, TruthLexEntry *out) {
+    char upper[64];
+    const char *pat[3];
+    const TlFact **f;
+    size_t n = 0;
+
+    if (!out) return 0;
+    memset(out, 0, sizeof(*out));
+    if (!lex || !word || !word[0]) return 0;
+    lex_upper(word, upper, sizeof(upper));
+
+    /* Word form -> lemma and class. tl_kb_match needs the full arity
+     * pattern with NULL wildcards. */
+    pat[0] = upper; pat[1] = NULL; pat[2] = NULL;
+    f = tl_kb_match(lex, "LexWord", pat, 3, &n);
+    if (!f || n == 0 || f[0]->n_args < 3) { free(f); return 0; }
+    snprintf(out->lemma, sizeof(out->lemma), "%.31s", f[0]->args[1]);
+    snprintf(out->word_class, sizeof(out->word_class), "%.15s", f[0]->args[2]);
+    free(f);
+
+    /* Lemma -> predicate frame (predicate symbol is the uppercase lemma). */
+    pat[0] = out->lemma; pat[1] = NULL; pat[2] = NULL;
+    f = tl_kb_match(lex, "LexFrame", pat, 3, &n);
+    if (f && n > 0 && f[0]->n_args >= 3) {
+        snprintf(out->pred, sizeof(out->pred), "%.31s", f[0]->args[0]);
+        out->arity = lex_ntoken(f[0]->args[1]);
+        out->has_time = strcmp(f[0]->args[2], "TIME") == 0;
+    }
+    free(f);
+
+    /* Frame slots, placed at their 1-based positions. */
+    if (out->pred[0]) {
+        pat[0] = out->pred; pat[1] = NULL; pat[2] = NULL;
+        f = tl_kb_match(lex, "LexSlot", pat, 3, &n);
+        for (size_t i = 0; f && i < n; i++) {
+            int pos;
+            if (f[i]->n_args < 3) continue;
+            pos = lex_ntoken(f[i]->args[1]);
+            if (pos < 1 || pos > TRUTH_LEX_SLOT_MAX) continue;
+            snprintf(out->slots[pos - 1], sizeof(out->slots[pos - 1]),
+                     "%.*s", TRUTH_LEX_SLOT_LABEL_CAP - 1, f[i]->args[2]);
+            if (pos > out->n_slots) out->n_slots = pos;
+        }
+        free(f);
+    }
+    return 1;
+}
+
+/* ------------------------------------------------------------------ */
+/* Word-level atom matching (program Target 5, 2027-01-01)              */
+/* ------------------------------------------------------------------ */
+
+static int atom_ci_eq(const char *a, const char *b) {
+    if (!a || !b) return 0;
+    while (*a && *b) {
+        if (tolower((unsigned char)*a) != tolower((unsigned char)*b)) return 0;
+        a++; b++;
+    }
+    return *a == '\0' && *b == '\0';
+}
+
+static int atom_is_fused(const char *s) {
+    int humps = 0;
+    if (!s || !s[0] || strchr(s, '_')) return 0;
+    for (const char *p = s; *p; ) {
+        unsigned char c = (unsigned char)*p;
+        if (isupper(c)) {
+            humps++;
+            while (isupper((unsigned char)*p)) p++;
+            while (islower((unsigned char)*p)) p++;
+        } else if (islower(c)) {
+            humps++;
+            while (islower((unsigned char)*p)) p++;
+        } else if (isdigit(c)) {
+            while (isdigit((unsigned char)*p)) p++;
+        } else {
+            return 0;
+        }
+    }
+    return humps > 1;
+}
+
+static int atom_ident_ok(const char *s) {
+    if (!s || !s[0]) return 0;
+    if (!(isalpha((unsigned char)s[0]) || s[0] == '_')) return 0;
+    for (const char *p = s; *p; p++)
+        if (!(isalnum((unsigned char)*p) || *p == '_')) return 0;
+    return 1;
+}
+
+static int atom_const_ok(const char *s) {
+    if (!s || !s[0] || atom_is_fused(s)) return 0;
+    for (const char *p = s; *p; p++)
+        if (!(isalnum((unsigned char)*p) || *p == '_')) return 0;
+    return 1;
+}
+
+static char *atom_trim(char *s) {
+    while (*s && isspace((unsigned char)*s)) s++;
+    size_t n = strlen(s);
+    while (n > 0 && isspace((unsigned char)s[n-1])) s[--n] = '\0';
+    return s;
+}
+
+static int atom_parse_slots(TruthAtom *out, const char *raw, char *err, size_t cap) {
+    char buf[512];
+    char *p;
+    if (!raw || !raw[0] || strcmp(raw, "-") == 0) return 1;
+    snprintf(buf, sizeof(buf), "%s", raw);
+    p = buf;
+    while (p && *p) {
+        char *semi = strchr(p, ';');
+        char *eq, *lab, *val;
+        if (semi) *semi = '\0';
+        p = atom_trim(p);
+        if (*p) {
+            eq = strchr(p, '=');
+            if (!eq) { if (err) snprintf(err, cap, "slot %s is not label=value", p); return 0; }
+            *eq = '\0';
+            lab = atom_trim(p); val = atom_trim(eq + 1);
+            if (!atom_ident_ok(lab)) { if (err) snprintf(err, cap, "bad slot label %s", lab); return 0; }
+            if (strcmp(val, "-") != 0 && !atom_const_ok(val)) {
+                if (err) snprintf(err, cap, atom_is_fused(val) ? "fused name rejected" : "bad slot value %s", val);
+                return 0;
+            }
+            if (out->n_slots >= TRUTH_ATOM_MAX_SLOTS) { if (err) snprintf(err, cap, "too many slots"); return 0; }
+            snprintf(out->slots[out->n_slots].label, TRUTH_ATOM_LABEL_CAP, "%s", lab);
+            snprintf(out->slots[out->n_slots].value, TRUTH_ATOM_VALUE_CAP, "%s", val);
+            out->n_slots++;
+        }
+        p = semi ? semi + 1 : NULL;
+    }
+    return 1;
+}
+
+static int atom_parse_mods(TruthAtom *out, const char *raw, char *err, size_t cap) {
+    char buf[512];
+    char *p;
+    if (!raw || !raw[0] || strcmp(raw, "-") == 0) return 1;
+    snprintf(buf, sizeof(buf), "%s", raw);
+    p = buf;
+    while (p && *p) {
+        char *semi = strchr(p, ';');
+        char *at, *eq, *pred, *slot, *val;
+        if (semi) *semi = '\0';
+        p = atom_trim(p);
+        if (*p) {
+            at = strchr(p, '@'); eq = strchr(p, '=');
+            if (!at || !eq || at > eq) { if (err) snprintf(err, cap, "modifier %s is not PRED@slot=value", p); return 0; }
+            *at = '\0'; *eq = '\0';
+            pred = atom_trim(p); slot = atom_trim(at + 1); val = atom_trim(eq + 1);
+            if (!atom_ident_ok(pred) || atom_is_fused(pred)) { if (err) snprintf(err, cap, "fused name rejected"); return 0; }
+            if (!atom_ident_ok(slot)) { if (err) snprintf(err, cap, "bad modifier slot %s", slot); return 0; }
+            if (strcmp(val, "-") != 0 && !atom_const_ok(val)) {
+                if (err) snprintf(err, cap, atom_is_fused(val) ? "fused name rejected" : "bad modifier value %s", val);
+                return 0;
+            }
+            if (out->n_mods >= TRUTH_ATOM_MAX_MODS) { if (err) snprintf(err, cap, "too many modifiers"); return 0; }
+            snprintf(out->mods[out->n_mods].pred, sizeof(out->mods[out->n_mods].pred), "%s", pred);
+            snprintf(out->mods[out->n_mods].slot, TRUTH_ATOM_LABEL_CAP, "%s", slot);
+            snprintf(out->mods[out->n_mods].value, TRUTH_ATOM_VALUE_CAP, "%s", val);
+            out->n_mods++;
+        }
+        p = semi ? semi + 1 : NULL;
+    }
+    return 1;
+}
+
+int truth_atom_parse_fields(TruthAtom *out, const char *pred, const char *arity,
+                            const char *slots, const char *time,
+                            const char *mods, const char *sense,
+                            char *err, size_t err_cap) {
+    int a;
+    if (err && err_cap) err[0] = '\0';
+    if (!out) return 0;
+    memset(out, 0, sizeof(*out));
+    if (!pred || !pred[0]) { if (err) snprintf(err, err_cap, "predicate absent"); return 0; }
+    if (atom_is_fused(pred)) { if (err) snprintf(err, err_cap, "fused name rejected"); return 0; }
+    if (!atom_ident_ok(pred)) { if (err) snprintf(err, err_cap, "unknown word"); return 0; }
+    if (!arity || !arity[0]) { if (err) snprintf(err, err_cap, "no frame fit"); return 0; }
+    a = atoi(arity);
+    if (a < 1) { if (err) snprintf(err, err_cap, "no frame fit"); return 0; }
+    snprintf(out->pred, sizeof(out->pred), "%s", pred);
+    out->arity = a;
+    if (!atom_parse_slots(out, slots, err, err_cap)) return 0;
+    if (!atom_parse_mods(out, mods, err, err_cap)) return 0;
+    if (time && time[0] && strcmp(time, "-") != 0) {
+        if (!atom_const_ok(time)) { if (err) snprintf(err, err_cap, atom_is_fused(time) ? "fused name rejected" : "bad time value"); return 0; }
+        snprintf(out->time, sizeof(out->time), "%s", time);
+    }
+    if (sense && sense[0] && strcmp(sense, "-") != 0) {
+        if (!atom_ident_ok(sense)) { if (err) snprintf(err, err_cap, "no sense"); return 0; }
+        snprintf(out->sense, sizeof(out->sense), "%s", sense);
+    }
+    return 1;
+}
+
+static int atom_value_matches(const TlKB *kb, const char *claim, const char *factarg) {
+    size_t n = 0;
+    const TlFact **f;
+    const char *pat[2];
+    if (!claim || !factarg) return 0;
+    if (strcmp(claim, factarg) == 0 || atom_ci_eq(claim, factarg)) return 1;
+    if (!kb) return 0;
+    pat[0] = (char *)claim; pat[1] = (char *)factarg;
+    f = tl_kb_match(kb, "SameAs", pat, 2, &n);
+    if (n > 0) { free(f); return 1; }
+    if (f) free(f);
+    pat[0] = (char *)factarg; pat[1] = (char *)claim;
+    f = tl_kb_match(kb, "SameAs", pat, 2, &n);
+    if (n > 0) { free(f); return 1; }
+    if (f) free(f);
+    pat[0] = (char *)factarg; pat[1] = NULL;
+    f = tl_kb_match(kb, "MentionText", pat, 2, &n);
+    for (size_t i = 0; f && i < n; i++) {
+        if (f[i] && f[i]->n_args >= 2 && f[i]->args[1] &&
+            (atom_ci_eq(claim, f[i]->args[1]) ||
+             mention_sim_dice(claim, f[i]->args[1]) >= 0.85f)) {
+            free(f); return 1;
+        }
+    }
+    if (f) free(f);
+    return 0;
+}
+
+static int atom_lex_sense_count(const TlKB *lex, const char *lemma, const char *sense) {
+    const char *pat[3];
+    size_t n = 0;
+    const TlFact **f;
+    if (!lex) return -1;
+    pat[0] = sense ? sense : NULL;
+    pat[1] = lemma;
+    pat[2] = NULL;
+    f = tl_kb_match(lex, "LexSense", pat, 3, &n);
+    if (f) free(f);
+    return (int)n;
+}
+
+static void atom_key_candidates(const TruthAtom *atom, const TruthLexEntry *le,
+                                char keys[3][96], int *nkeys) {
+    char labels[TRUTH_ATOM_MAX_SLOTS][TRUTH_ATOM_LABEL_CAP];
+    const char *labs[TRUTH_ATOM_MAX_SLOTS];
+    int nl = 0, i;
+    char canon[32];
+    *nkeys = 0;
+    for (i = 0; i < atom->n_slots && nl < TRUTH_ATOM_MAX_SLOTS; i++) {
+        snprintf(labels[nl], TRUTH_ATOM_LABEL_CAP, "%s", atom->slots[i].label);
+        labs[nl] = labels[nl];
+        nl++;
+    }
+    truth_atom_key(atom->pred, labs, nl, keys[(*nkeys)++], 96);
+    if (le && le->pred[0]) {
+        size_t k;
+        for (k = 0; le->pred[k] && k + 1 < sizeof(canon); k++)
+            canon[k] = (k == 0) ? (char)toupper((unsigned char)le->pred[k])
+                                : (char)tolower((unsigned char)le->pred[k]);
+        canon[k] = '\0';
+        if (*nkeys < 3) {
+            char k2[96];
+            truth_atom_key(canon, labs, nl, k2, sizeof(k2));
+            if (strcmp(k2, keys[0]) != 0 && *nkeys < 3) snprintf(keys[(*nkeys)++], 96, "%s", k2);
+            if (*nkeys < 3) {
+                char k3[96];
+                truth_atom_key(le->pred, labs, nl, k3, sizeof(k3));
+                if (strcmp(k3, keys[0]) != 0 &&
+                    (*nkeys < 2 || strcmp(k3, keys[1]) != 0)) snprintf(keys[(*nkeys)++], 96, "%s", k3);
+            }
+        }
+    }
+}
+
+static int atom_relation_exists(const TlKB *kb, const char *key) {
+    size_t n = 0;
+    const TlFact **f;
+    if (!kb || !key || !key[0]) return 0;
+    f = tl_kb_match(kb, key, NULL, 0, &n);
+    if (f) free(f);
+    if (n > 0) return 1;
+    n = 0;
+    f = tl_kb_match_neg(kb, key, NULL, 0, 1, &n);
+    if (f) free(f);
+    return n > 0;
+}
+
+static int atom_find_record_time(const TlKB *kb, const char *relkey,
+                                 const TlFact *fact, char *out, size_t cap) {
+    size_t n = 0, i;
+    const TlFact **prov = tl_kb_match(kb, "Prov", NULL, 0, &n);
+    int found = 0;
+    for (i = 0; prov && i < n; i++) {
+        char pid[64], pr[64], a1[64], a2[64], tv[64];
+        if (!prov[i] || prov[i]->n_args < 1) continue;
+        snprintf(pid, sizeof(pid), "%s", prov[i]->args[0]);
+        if (prov_is_neg(kb, pid)) continue;
+        if (!prov_val(kb, "ProvRel", pid, pr, sizeof(pr))) continue;
+        if (strcmp(pr, relkey) != 0) continue;
+        if (fact->n_args >= 1 && (!prov_val(kb, "ProvArg1", pid, a1, sizeof(a1)) ||
+            !atom_value_matches(kb, fact->args[0], a1))) continue;
+        if (fact->n_args >= 2 && (!prov_val(kb, "ProvArg2", pid, a2, sizeof(a2)) ||
+            !atom_value_matches(kb, fact->args[1], a2))) continue;
+        if (prov_val(kb, "ProvTime", pid, tv, sizeof(tv))) {
+            snprintf(out, cap, "%s", tv);
+            found = 1;
+            break;
+        }
+    }
+    if (prov) free(prov);
+    return found;
+}
+
+static int atom_time_compatible(const TlKB *kb, const TruthAtom *atom,
+                                const char *relkey, const char *record_time,
+                                char *reason, size_t rcap) {
+    const char *t = atom->time;
+    TimeLine tl;
+    long lo = 0, hi = 0;
+    int declared = 0, o1, o2;
+    if (!record_time || !record_time[0]) { snprintf(reason, rcap, "time absent"); return 0; }
+    if (!t || !t[0] || strcmp(t, "-") == 0) { snprintf(reason, rcap, "time absent"); return 0; }
+    if (atom_ci_eq(t, record_time)) return 1;
+    if (atom_ci_eq(t, "past") || atom_ci_eq(t, "present") ||
+        atom_ci_eq(t, "present_perfect") || atom_ci_eq(t, "future")) return 1;
+    if (atom_value_matches(kb, t, record_time)) return 1;
+    timeline_build(kb, &tl);
+    {
+        size_t ne = 0, k;
+        const TlFact **ef = tl_kb_match(kb, "ExpectedWindow", NULL, 0, &ne);
+        for (k = 0; ef && k < ne; k++) {
+            if (ef[k] && ef[k]->n_args == 3 && ef[k]->args[0] &&
+                strcmp(ef[k]->args[0], relkey) == 0) {
+                int ok1, ok2;
+                long a = tok_window_int(ef[k]->args[1], &ok1);
+                long b = tok_window_int(ef[k]->args[2], &ok2);
+                if (ok1 && ok2) { lo = a; hi = b; declared = 1; break; }
+            }
+        }
+        if (ef) free(ef);
+    }
+    o1 = (int)timeline_ordinal(&tl, t);
+    o2 = (int)timeline_ordinal(&tl, record_time);
+    if (declared && o1 >= 0 && o2 >= 0) {
+        long span = o1 > o2 ? o1 - o2 : o2 - o1;
+        if (span >= lo && span <= hi) return 1;
+    }
+    snprintf(reason, rcap, "time conflict");
+    return 0;
+}
+
+static int atom_modifier_present(const TlKB *kb, const TruthAtomMod *mod) {
+    const char *keys[2];
+    char k2[96];
+    int nk = 0, ki;
+    if (!kb || !mod || !mod->pred[0]) return 0;
+    if (strcmp(mod->value, "-") == 0) return 1;
+    if (strcmp(mod->slot, "time") == 0) return 1;
+    keys[nk++] = mod->pred;
+    snprintf(k2, sizeof(k2), "%s__%s", mod->pred, mod->slot);
+    keys[nk++] = k2;
+    for (ki = 0; ki < nk; ki++) {
+        size_t n = 0, i;
+        const TlFact **f = tl_kb_match_neg(kb, keys[ki], NULL, 0, 0, &n);
+        for (i = 0; f && i < n; i++) {
+            if (f[i] && f[i]->n_args >= 1 && f[i]->args[0] &&
+                atom_value_matches(kb, mod->value, f[i]->args[0])) {
+                free(f); return 1;
+            }
+        }
+        if (f) free(f);
+    }
+    return 0;
+}
+
+int truth_atom_match(const TlKB *kb, const TlKB *lex, const TruthAtom *atom,
+                     int functional, int negated, TruthAtomResult *out) {
+    TruthLexEntry le;
+    int has_lex = 0, non_time = 0, has_time = 0;
+    char frame_lab[TRUTH_ATOM_MAX_SLOTS][TRUTH_ATOM_LABEL_CAP];
+    const char *frame_val[TRUTH_ATOM_MAX_SLOTS];
+    char keys[3][96];
+    int nkeys = 0, ki, ai;
+    int saw_rel = 0, saw_tuple = 0, time_absent = 0, time_conflict = 0;
+    int has_pos = 0, has_neg = 0, has_conflict = 0;
+    char why[128] = "slot absent";
+    if (!kb || !atom || !out) return 0;
+    memset(out, 0, sizeof(*out));
+    memset(&le, 0, sizeof(le));
+    if (lex) {
+        if (!truth_lexicon_lookup(lex, atom->pred, &le)) {
+            snprintf(out->verdict, sizeof(out->verdict), "UNKNOWN");
+            snprintf(out->reason, sizeof(out->reason), "unknown word");
+            out->declined = 1; return 1;
+        }
+        if (!le.pred[0]) {
+            snprintf(out->verdict, sizeof(out->verdict), "UNKNOWN");
+            snprintf(out->reason, sizeof(out->reason), "predicate absent");
+            out->declined = 1; return 1;
+        }
+        has_lex = 1;
+        if (le.arity != atom->arity) {
+            snprintf(out->verdict, sizeof(out->verdict), "UNKNOWN");
+            snprintf(out->reason, sizeof(out->reason), "no frame fit");
+            out->declined = 1; return 1;
+        }
+    }
+    has_time = atom->time[0] ? 1 : 0;
+    if (has_lex) {
+        int senses = atom_lex_sense_count(lex, le.lemma, NULL);
+        if (atom->sense[0]) {
+            if (atom_lex_sense_count(lex, le.lemma, atom->sense) < 1) {
+                snprintf(out->verdict, sizeof(out->verdict), "UNKNOWN");
+                snprintf(out->reason, sizeof(out->reason), "no sense");
+                out->declined = 1; return 1;
+            }
+        } else if (senses > 1) {
+            snprintf(out->verdict, sizeof(out->verdict), "UNKNOWN");
+            snprintf(out->reason, sizeof(out->reason), "no sense");
+            out->declined = 1; return 1;
+        }
+        has_time = has_time || le.has_time;
+        for (int i = 0; i < le.n_slots && non_time < TRUTH_ATOM_MAX_SLOTS; i++) {
+            if (strcmp(le.slots[i], "time") == 0) continue;
+            snprintf(frame_lab[non_time], TRUTH_ATOM_LABEL_CAP, "%s", le.slots[i]);
+            non_time++;
+        }
+    } else {
+        for (int i = 0; i < atom->n_slots && non_time < TRUTH_ATOM_MAX_SLOTS; i++) {
+            snprintf(frame_lab[non_time], TRUTH_ATOM_LABEL_CAP, "%s", atom->slots[i].label);
+            non_time++;
+        }
+    }
+    if (non_time == 0) {
+        snprintf(out->verdict, sizeof(out->verdict), "UNKNOWN");
+        snprintf(out->reason, sizeof(out->reason), "slot absent");
+        out->declined = 1; return 1;
+    }
+    for (int i = 0; i < non_time; i++) {
+        int label_present = 0;
+        frame_val[i] = NULL;
+        for (int j = 0; j < atom->n_slots; j++) {
+            if (strcmp(atom->slots[j].label, frame_lab[i]) == 0) {
+                label_present = 1;
+                if (strcmp(atom->slots[j].value, "-") != 0) {
+                    frame_val[i] = atom->slots[j].value;
+                    break;
+                }
+            }
+        }
+        /* A slot label with value "-" is UNCONSTRAINED (wildcard): the
+         * claim does not fix that frame slot. A frame slot the claim does
+         * not name at all is still absent. */
+        if (!label_present) {
+            snprintf(out->verdict, sizeof(out->verdict), "UNKNOWN");
+            snprintf(out->reason, sizeof(out->reason), "slot absent");
+            out->declined = 1; return 1;
+        }
+    }
+    for (int i = 0; i < atom->n_slots; i++) {
+        int known = 0;
+        for (int j = 0; j < non_time; j++)
+            if (strcmp(atom->slots[i].label, frame_lab[j]) == 0) known = 1;
+        if (!known) {
+            snprintf(out->verdict, sizeof(out->verdict), "UNKNOWN");
+            snprintf(out->reason, sizeof(out->reason), "no frame fit");
+            out->declined = 1; return 1;
+        }
+    }
+    atom_key_candidates(atom, has_lex ? &le : NULL, keys, &nkeys);
+    for (ki = 0; ki < nkeys; ki++) {
+        int arities[2], n_ar = 0;
+        arities[n_ar++] = non_time;
+        if (has_time && non_time + 1 <= TRUTH_ATOM_MAX_SLOTS) arities[n_ar++] = non_time + 1;
+        if (atom_relation_exists(kb, keys[ki])) saw_rel = 1;
+        for (ai = 0; ai < n_ar; ai++) {
+            int want_neg;
+            for (want_neg = 0; want_neg <= 1; want_neg++) {
+                const char *pat[TRUTH_ATOM_MAX_SLOTS + 1];
+                const TlFact **f;
+                size_t n = 0, fi;
+                int fa = arities[ai];
+                if (fa <= 0 || fa > TRUTH_ATOM_MAX_SLOTS + 1) continue;
+                for (int q = 0; q < fa; q++) pat[q] = NULL;
+                f = tl_kb_match_neg(kb, keys[ki], pat, (size_t)fa, want_neg, &n);
+                for (fi = 0; f && fi < n; fi++) {
+                    const TlFact *fact = f[fi];
+                    int ok = 1;
+                    char rt[64], why_t[64];
+                    if (!fact || (int)fact->n_args < non_time) continue;
+                    for (int s = 0; s < non_time; s++) {
+                        const char *farg = fact->args[s];
+                        if (!frame_val[s]) continue;  /* unconstrained slot */
+                        if (!farg || !atom_value_matches(kb, frame_val[s], farg)) { ok = 0; break; }
+                    }
+                    if (!ok) continue;
+                    saw_tuple = 1;
+                    if (has_time) {
+                        if (!atom_find_record_time(kb, keys[ki], fact, rt, sizeof(rt))) {
+                            time_absent = 1; continue;
+                        }
+                        if (!atom_time_compatible(kb, atom, keys[ki], rt, why_t, sizeof(why_t))) {
+                            if (strcmp(why_t, "time absent") == 0) time_absent = 1;
+                            else time_conflict = 1;
+                            continue;
+                        }
+                    }
+                    if (want_neg) has_neg = 1; else has_pos = 1;
+                }
+                if (f) free(f);
+            }
+        }
+        if (functional && !has_pos && non_time >= 2 &&
+            frame_val[0] && frame_val[1]) {
+            int want_neg = 0;
+            const char *pat[TRUTH_ATOM_MAX_SLOTS + 1];
+            const TlFact **f;
+            size_t n = 0, fi;
+            for (int q = 0; q < non_time; q++) pat[q] = NULL;
+            f = tl_kb_match_neg(kb, keys[ki], pat, (size_t)non_time, want_neg, &n);
+            for (fi = 0; f && fi < n; fi++) {
+                if (!f[fi] || f[fi]->n_args < 2 || !f[fi]->args[0]) continue;
+                if (atom_value_matches(kb, frame_val[0], f[fi]->args[0]) &&
+                    !atom_value_matches(kb, frame_val[1], f[fi]->args[1])) {
+                    has_conflict = 1; break;
+                }
+            }
+            if (f) free(f);
+        }
+    }
+    if (!saw_rel) {
+        snprintf(out->reason, sizeof(out->reason), "predicate absent");
+        snprintf(out->verdict, sizeof(out->verdict), "UNKNOWN");
+        out->declined = 1; return 1;
+    }
+    if (!saw_tuple) {
+        snprintf(out->reason, sizeof(out->reason), "slot absent");
+        snprintf(out->verdict, sizeof(out->verdict), "UNKNOWN");
+        out->declined = 1; return 1;
+    }
+    if (!has_pos && !has_neg && !has_conflict) {
+        if (time_conflict) snprintf(why, sizeof(why), "time conflict");
+        else if (time_absent) snprintf(why, sizeof(why), "time absent");
+        else snprintf(why, sizeof(why), "slot absent");
+        snprintf(out->reason, sizeof(out->reason), "%s", why);
+        snprintf(out->verdict, sizeof(out->verdict), "UNKNOWN");
+        out->declined = 1; return 1;
+    }
+    for (int mi = 0; mi < atom->n_mods; mi++) {
+        if (!atom_modifier_present(kb, &atom->mods[mi])) {
+            snprintf(out->reason, sizeof(out->reason), "modifier absent");
+            snprintf(out->verdict, sizeof(out->verdict), "UNKNOWN");
+            out->declined = 1; return 1;
+        }
+    }
+    if (negated) {
+        if (has_neg) { snprintf(out->verdict, sizeof(out->verdict), "SUPPORTS"); snprintf(out->reason, sizeof(out->reason), "explicit negation witness"); }
+        else if (has_pos) { snprintf(out->verdict, sizeof(out->verdict), "REFUTES"); snprintf(out->reason, sizeof(out->reason), "evidence asserts the claimed tuple"); }
+        else { snprintf(out->verdict, sizeof(out->verdict), "UNKNOWN"); snprintf(out->reason, sizeof(out->reason), "no record decides"); out->declined = 1; }
+    } else {
+        if (has_neg || has_conflict) { snprintf(out->verdict, sizeof(out->verdict), "REFUTES"); snprintf(out->reason, sizeof(out->reason), has_conflict ? "functional value conflict (claim-side detectors declined)" : "explicit negation witness"); }
+        else if (has_pos) { snprintf(out->verdict, sizeof(out->verdict), "SUPPORTS"); snprintf(out->reason, sizeof(out->reason), "evidence asserts the claimed tuple"); }
+        else { snprintf(out->verdict, sizeof(out->verdict), "UNKNOWN"); snprintf(out->reason, sizeof(out->reason), "no record decides"); out->declined = 1; }
+    }
+    return 1;
 }
 
 #endif TRUTH_ENGINE_IMPLEMENTATION 

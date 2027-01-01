@@ -1,0 +1,18 @@
+META:
+source_file: claim_h008_source.txt
+extractor: LLM template fill (fresh HalluMix extraction 2027-01-01)
+date: 2027-01-01
+overall_confidence: medium
+
+ENTITIES:
+man
+fire
+
+TIMES:
+
+SOURCES:
+HalluMix_h008
+
+CLAIMS:
+TryingToExtinguish | man | - | - | 0 | n | high
+PutOut | man | fire | - | 0 | n | high

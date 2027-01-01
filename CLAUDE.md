@@ -27,7 +27,7 @@ Before starting work:
 3. **Activate Skill 19** — Re-derive 1-2 most load-bearing claims from their artifacts (not handoff summary).
 4. **Activate Skill 20** — Sweep session work for uncaptured outpoints; append to `docs/memory/outpoint_exemplars.md`.
 5. **Verify build** — `build.bat` produces all four binaries without errors.
-6. **Verify engine tests** — `bin_truth_engine_test.exe` passes (target: 340/340).
+6. **Verify engine tests** — `bin_truth_engine_test.exe` passes (target: 372/372).
 
 ## Which Pipeline When
 
@@ -52,6 +52,7 @@ Before starting work:
 | `skills/AGENTS.md` | Data Series skills 01–23 index |
 | `skills/23_checklist_program.md` | Skill 23: turn approved plans into updated checklists |
 | `resources/data/DataSeries(mostly cleaned).txt` | Canonical Data Series source — never altered |
+| `resources/data/lexicon.tl` | Word-level lexicon (lemmas, classes, frames, slots, prepositions, hypernyms) |
 
 ## Dependency Contract
 

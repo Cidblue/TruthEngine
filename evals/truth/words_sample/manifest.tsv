@@ -1,0 +1,13 @@
+claim_id	kb_path	rel	modifier	arg1	arg2	functional	neg	gold	claim_text	pred	arity	slots	time	mods
+22195	-	Work	with	snoop_dogg	jewell	0	0	SUPPORTS	Snoop Dogg worked with Jewell.	Work	3	subject=snoop_dogg;with=jewell	past	-
+179029	-	Study	at	steve_ditko	school	0	0	SUPPORTS	Steve Ditko studied at school.	Study	3	subject=steve_ditko;at=school	past	-
+90589	-	Born	in	francis_i	-	1	0	REFUTES	Francis I of France was born in December.	Born	3	subject=francis_i;in=-	december	-
+54164	-	Actress		janet_leigh	-	0	0	SUPPORTS	Janet Leigh was an actress.	Actress	2	subject=janet_leigh	past	-
+53320	-	Actor		sean_penn	-	0	0	SUPPORTS	Sean Penn is a film actor.	Actor	2	subject=sean_penn	present	Film@subject=sean_penn
+212317	-	Artist		mary_kate_olsen	ashley_olsen	0	0	REFUTES	Mary-Kate Olsen and Ashley Olsen are former child artists.	Artist	2	subject=mary_kate_olsen;subject=ashley_olsen	present	Child@subject=mary_kate_olsen;Child@subject=ashley_olsen;Former@time=past_not_now
+43608	-	Dancer		magic_johnson	-	0	0	REFUTES	Magic Johnson was a tap dancer.	Dancer	2	subject=magic_johnson	past	TAP_DANCER@subject=magic_johnson
+100038	-	Total	at	ripon_student_number	840	1	0	SUPPORTS	Ripon College's student number totaled in at around 840.	Total	3	subject=ripon_student_number;at=840	past	Around@at=840;Student@subject=ripon_student_number;Possessive@subject=ripon_college
+72578	-	Have	in	greek_language	speaker	0	0	SUPPORTS	The Greek language has speakers in Albania.	Have	4	subject=greek_language;object=speaker;in=albania	present	-
+55444	-	Sell		topman	clothing	0	0	SUPPORTS	Topman sells clothing.	Sell	3	subject=topman;object=clothing	present	-
+119875	-	Nominate	for	liam_neeson	golden_globe_award	0	0	SUPPORTS	Liam Neeson has been nominated for a Golden Globe Award.	Nominate	3	subject=liam_neeson;for=golden_globe_award	present_perfect	-
+32958	-	Compete	in	new_york_knicks	eastern_conference	0	0	SUPPORTS	The New York Knicks compete in the Eastern Conference of the National Basketball Association.	Compete	3	subject=new_york_knicks;in=eastern_conference	present	-

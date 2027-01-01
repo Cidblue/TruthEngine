@@ -1,96 +1,79 @@
 TruthEngine claim verification (Target D)
-manifest: d:\C\Dev\TruthEngine\evals\truth\hallumix\manifest.tsv
+manifest: evals/truth/hallumix/manifest.tsv
 
 claims: 12  correct: 11  accuracy: 0.9167
 
 Per gold label (n, correct, accuracy, verdict distribution):
   faithful        n=  6 correct=  5 acc=0.8333  [SUPPORTS=5 REFUTES=0 UNKNOWN=1]
-  hallucinated    n=  6 correct=  6 acc=1.0000  [SUPPORTS=0 REFUTES=2 UNKNOWN=4]
+  hallucinated    n=  6 correct=  6 acc=1.0000  [SUPPORTS=0 REFUTES=0 UNKNOWN=6]
 
 Outpoint findings across claim KBs:
-  Wrong Target                 findings=37 claims_with=11
-  Added Inapplicable Data      findings=6 claims_with=4
-  Assumed Differences Not Different findings=1 claims_with=1
-  Omitted Data                 findings=4 claims_with=4
-  Falsehood                    findings=2 claims_with=2
+  Omitted Data                 findings=7 claims_with=7
+  Added Inapplicable Data      findings=1 claims_with=1
 
 Findings -> verdict derivation (design doc 4.7):
-  verdicts decided by the findings layer: 9 of 12
-  verdicts resting on evidence geometry (claim-side detectors declined): 3
+  verdicts decided by the findings layer: 12 of 12
+  verdicts resting on evidence geometry (claim-side detectors declined): 0
   basis distribution:
-    claim_falsehood          2
-    no_record_decides        4
-    attestation_gap_support  1
-    attested_support         2
-    structural_support       3
-  rule 1 (attested support) demotions: 1
-    DEMOTED h009: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    no_record_decides        7
+    attested_support         5
+  rule 1 (attested support) demotions: 0
 
 E2 semantic fallback (v2):
   tsyn=0.3000 objw=0.8000 kernel=bigram-Dice+SemSynonymy TlDB3 D=128 seed=20260901
-  semantic-synonymy: 1871 terms
-  UNKNOWN claims scored: 3  fallback flips: 0
+  semantic-synonymy: 202 terms
+  UNKNOWN claims scored: 6  fallback flips: 0
   Flips (every flip logged with its similarity):
     (none)
   Best candidates on non-firing UNKNOWN claims (threshold analysis, KU3):
-    h006 (gold 0): matched_rel=Using sim=0.9985 tlq=0.0279 score=0.7988 mass=0.0233
+    h006 (gold 0): matched_rel=Using sim=0.9988 tlq=0.0913 score=0.7990 mass=0.0297
+    h007 (gold 1): matched_rel=Smiled sim=0.1538 tlq=1.0000 score=0.1538 mass=0.3946
+    h009 (gold 1): matched_rel=HasTraffic sim=0.3000 tlq=-0.0045 score=0.2400 mass=0.0409
 
 E5 source track records (per claim KB, label-free):
-  sources: 28  attributed assertions: 45  flagged: 43 (95.6%)
-  sources with >=1 flagged assertion: 26
+  sources: 12  attributed assertions: 26  flagged: 1 (3.8%)
+  sources with >=1 flagged assertion: 1
   flagged (claim, source, flagged/assessed, types) [cap 16]:
-    h001 S1  1/2  Wrong Target
-    h001 S2  1/1  Wrong Target
-    h001 S3  1/1  Wrong Target
-    h001 S4  1/1  Wrong Target
-    h002 S1  3/3  Wrong Target; Wrong Target; Wrong Target
-    h002 S2  1/1  Wrong Target
-    h002 S3  1/1  Wrong Target
-    h003 S1  2/2  Wrong Target; Wrong Target
-    h003 S2  2/2  Wrong Target; Wrong Target
-    h003 S3  2/1  Added Inapplicable Data; Wrong Target
-    h004 S1  1/1  Wrong Target
-    h004 S2  1/1  Wrong Target
-    h004 S3  2/2  Wrong Target; Wrong Target
-    h005 S1  2/2  Wrong Target; Wrong Target
-    h005 S2  1/1  Wrong Target
-    h005 S3  1/1  Wrong Target
+    h010 S1  1/3  Added Inapplicable Data
 
 Calibrated confidence (Skill 12):
-  rubric: LOW = UNKNOWN verdict, a rule-1 demotion, or an evidence-integrity outpoint (Falsehood, Contrary Facts,
-          Omitted Data, Added Inapplicable Data, Wrong Source, Incorrectly Included Datum, Altered Sequence, Added Time);
-          MEDIUM = minor findings (mention/importance/time-gap families) or a semantic-fallback flip, or clean
-          structural verdict with a metadata gap (untimed or single-source corroboration);
-          HIGH = clean structural verdict, zero findings, >=2 distinct sources, provenance dating present
+  rubric: LOW = demoted verdict, Contrary Facts finding, or UNKNOWN
+          verdict with zero findings (vacuous), or semantic-fallback flip.
+          MEDIUM = any other evidence-integrity finding (Omitted Data,
+          Added Inapplicable Data, Wrong Source, Incorrectly Included Datum,
+          Altered Sequence, Added Time) with no concrete evidence.
+          HIGH = Falsehood finding (claim found false), attested support
+          (evidence-backed verdict), or clean structural verdict with zero
+          findings, >=2 distinct sources, provenance dating present.
   tier      n    correct  acc
-  HIGH       0        0  0.0000
-  MEDIUM     4        4  1.0000
-  LOW        8        7  0.8750
+  HIGH       5        5  1.0000
+  MEDIUM     7        6  0.8571
+  LOW        0        0  0.0000
   tier x gold (counts):
-    HIGH   faithful=0 hallucinated=0
-    MEDIUM faithful=4 hallucinated=0
-    LOW    faithful=2 hallucinated=6
+    HIGH   faithful=5 hallucinated=0
+    MEDIUM faithful=1 hallucinated=6
+    LOW    faithful=0 hallucinated=0
 
 Pluspoints (P5 dual-of-decline):
-  judged marks: 382 over 12 claim(s)  satisfied: 326  violated: 56  mean per-claim density: 0.8214  (dropped: 0)
-  pluspoints present: 2 of 14   (judged >= 1 datum, 0 violations, corpus-level)
+  judged marks: 180 over 12 claim(s)  satisfied: 171  violated: 9  mean per-claim density: 0.9444  (dropped: 0)
+  pluspoints present: 5 of 14   (judged >= 1 datum, 0 violations, corpus-level)
   n  pluspoint                         judged   sat   vio  present
-   1 Related Facts Known                  38    38     0  yes
-   2 Adequate Data                        12     8     4  no
-   5 Data Proven Factual                  30    22     8  no
-   9 Differences Are Different           184   183     1  no
-  10 Correct Target                       45     8    37  no
-  11 Correct Source                       45    45     0  yes
-  13 Applicable Data                      28    22     6  no
-  not judged (7) — prerequisite structure absent from this corpus, so NO pluspoint is claimed:
+   1 Related Facts Known                  19    19     0  yes
+   2 Adequate Data                        12     5     7  no
+   5 Data Proven Factual                  26    25     1  no
+   8 Similarities Are Similar             19    19     0  yes
+   9 Differences Are Different            33    33     0  yes
+  11 Correct Source                       26    26     0  yes
+  13 Applicable Data                      26    25     1  no
+  14 Data in Same Classification          19    19     0  yes
+  not judged (6) — prerequisite structure absent from this corpus, so NO pluspoint is claimed:
     - Events in Correct Sequence
     - Time Noted
     - Correct Relative Importance
     - Identities Are Identical
-    - Similarities Are Similar
+    - Correct Target
     - Expected Time Period
-    - Data in Same Classification
   pluspoint density by confidence tier (calibration context; the tiers above are UNCHANGED by P5):
-    HIGH   claims=0  mean density=0.0000
-    MEDIUM claims=4  mean density=0.8886
-    LOW    claims=8  mean density=0.7878
+    HIGH   claims=5  mean density=1.0000
+    MEDIUM claims=7  mean density=0.9047
+    LOW    claims=0  mean density=0.0000

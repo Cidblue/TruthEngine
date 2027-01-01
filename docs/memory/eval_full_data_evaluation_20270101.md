@@ -6,7 +6,7 @@
 **Evaluation Skills Applied:** Skills 3–8 (full eval cycle), Skills 9–13 (self-audit, source, temporal, confidence, pattern), Skill 19 (adversarial re-derivation), Skill 20 (case capture)  
 **Evaluation Basis:** docs/memory/Ideal_Scene.md, 13 points (point 13 added this session)  
 **Outpoint Cases Captured:** docs/memory/outpoint_exemplars.md (OC-ORG-38 through OC-ORG-43 appended this session)  
-**Program Created:** docs/memory/program_predicate_calculus_claims_20270101.md (PROPOSED at evaluation; APPROVED 2027-01-01)  
+**Program Created:** archive/programs/program_predicate_calculus_claims_20270101.md (PROPOSED at evaluation; APPROVED 2027-01-01; subsequent Targets 1–8 complete; CLOSED and archived 2027-01-01)  
 **Work Branch:** `feature/predicate-calculus-claims` (created from `main` at `aed9c5a` after Target 13 was committed and pushed)  
 **Verification Basis:** every stat below re-checked on 2027-01-01 against binary output or files on disk. No stat is cited without a receipt.
 
@@ -205,7 +205,7 @@ The project Ideal Scene is maintained at `docs/memory/Ideal_Scene.md` (13 points
 
 ## HANDLING / PROGRAM
 
-Per Skill 7 (DS 23/24/31/43/48), the program is `docs/memory/program_predicate_calculus_claims_20270101.md`. **Status: PROPOSED at evaluation; APPROVED by the user 2027-01-01. No target started.** First target is production (DS 43). Nothing in the program violates the Layer 1/2/3 dependency rule or a DOX contract.
+Per Skill 7 (DS 23/24/31/43/48), the program is `archive/programs/program_predicate_calculus_claims_20270101.md`. **Status: PROPOSED at evaluation; APPROVED by the user 2027-01-01. No target started.** First target is production (DS 43). Nothing in the program violates the Layer 1/2/3 dependency rule or a DOX contract.
 
 Target list (full text and acceptance criteria in the program file):
 
@@ -245,7 +245,7 @@ Bright idea: prove the structure on 12 hand-written atoms before touching the lo
 
 **Outpoint:** #1 Omitted Data — the acceptance says single words, but the artifact still holds fused compounds and multi-word modifier strings. The word-level structure is missing from the design and the schema.
 
-**Correction:** Not yet applied — program Targets 1–5 in `docs/memory/program_predicate_calculus_claims_20270101.md`.
+**Correction:** Not yet applied — program Targets 1–5 in `archive/programs/program_predicate_calculus_claims_20270101.md`.
 
 **Catch:** An acceptance that says "single word" must be checked by counting multi-word names in the output file, not by checking one example pair (`BornIn`/`BornAt`).
 
@@ -311,7 +311,7 @@ Bright idea: prove the structure on 12 hand-written atoms before touching the lo
 
 **Outpoint:** #1 Omitted Data — the closing steps required by the project's own skill (DS 31) are missing for a completed program.
 
-**Correction:** Not yet applied — program Target 7 (`docs/memory/program_predicate_calculus_claims_20270101.md`).
+**Correction:** Not yet applied — program Target 7 (`archive/programs/program_predicate_calculus_claims_20270101.md`).
 
 **Catch:** "PRODUCTION TARGETS COMPLETE" is not "program closed"; check for a DS 31 result line and archive entry.
 

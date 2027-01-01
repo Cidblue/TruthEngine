@@ -226,7 +226,7 @@ sem_synonymy.c
 3. **Update `build.bat`**: Add `src/truth_engine.c` to the compile lines for `truth_bench.exe`, `truth_engine_test.exe`, `truth_verify.exe`. Remove `TRUTH_ENGINE_IMPLEMENTATION` defines from those `.c` files.
 4. **Fix const-correctness gaps**: Add `const` to read-only parameters in `truth_engine.c`.
 5. **Fix memory-safety gaps**: Add NULL checks after `strdup()`/`malloc()` in `truth_verify.c`.
-6. **Rebuild + rerun tests**: Verify `340/340` engine tests and `0` sem_synonymy failures still pass, with zero new warnings.
+6. **Rebuild + rerun tests**: Verify `352/352` engine tests and `0` sem_synonymy failures still pass, with zero new warnings.
 
 ---
 

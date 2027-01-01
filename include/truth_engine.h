@@ -3,7 +3,7 @@
  *
  * Date: 2026-12-04
  * Created: 2026-12-04
- * Revised: 2026-12-04
+ * Revised: 2027-01-01 (lexicon review; Target 3 atom key declaration)
  *
  * Implements the Data Series outpoint checks (skills/01) over a TL fact KB
  * with provenance, per docs/TruthEngine_Design.md section 4.4.
@@ -174,6 +174,78 @@ typedef struct {
 
 int truth_claim_bridge(const TlKB *kb, const TruthClaim *claim,
                        TruthEntityMatch *bridges, int cap, float min_sim);
+
+/* Word-level lexicon (program Target 2): loaded from resources/data/lexicon.tl
+ * through the existing TL parser into its own TlKB (separate from the world
+ * KB). truth_lexicon_lookup() returns 1 and fills lemma, word class, and the
+ * frame of the lemma's predicate (if the lemma has one); it returns 0 for an
+ * unknown word. Extra lexicon relations (sense, prep, modifier, temporal,
+ * hypernym, compound) are plain Lex* facts read with tl_kb_match; add a
+ * helper only when a target needs it. */
+#define TRUTH_LEX_SLOT_MAX        8
+#define TRUTH_LEX_SLOT_LABEL_CAP  24
+
+typedef struct {
+    char lemma[32];
+    char word_class[16];
+    char pred[32];
+    int  arity;
+    int  has_time;
+    int  n_slots;
+    char slots[TRUTH_LEX_SLOT_MAX][TRUTH_LEX_SLOT_LABEL_CAP];
+} TruthLexEntry;
+
+int truth_lexicon_load(const char *path, TlKB *lex, char *err, size_t err_cap);
+int truth_lexicon_lookup(const TlKB *lex, const char *word, TruthLexEntry *out);
+
+/* Claim atom canonical key (program Target 3; identical to Python
+ * tools/truth_ingest.py atom_key()): predicate + "__" + first non-core slot
+ * label (subject/object/time are core). With no non-core slot the key is the
+ * predicate alone, so Target 13's Born__in == atom Born with slot in. */
+void truth_atom_key(const char *pred, const char *const *slot_labels,
+                    int n_slots, char *out, size_t cap);
+
+/* Word-level atom matching (program Target 5, 2027-01-01). */
+#define TRUTH_ATOM_MAX_SLOTS 8
+#define TRUTH_ATOM_MAX_MODS  8
+#define TRUTH_ATOM_LABEL_CAP 24
+#define TRUTH_ATOM_VALUE_CAP 64
+
+typedef struct {
+    char label[TRUTH_ATOM_LABEL_CAP];
+    char value[TRUTH_ATOM_VALUE_CAP];
+} TruthAtomSlot;
+
+typedef struct {
+    char pred[32];
+    char slot[TRUTH_ATOM_LABEL_CAP];
+    char value[TRUTH_ATOM_VALUE_CAP];
+} TruthAtomMod;
+
+typedef struct {
+    char pred[32];
+    int  arity;
+    TruthAtomSlot slots[TRUTH_ATOM_MAX_SLOTS];
+    int  n_slots;
+    char time[TRUTH_ATOM_VALUE_CAP];
+    TruthAtomMod mods[TRUTH_ATOM_MAX_MODS];
+    int  n_mods;
+    char sense[TRUTH_ATOM_VALUE_CAP];
+} TruthAtom;
+
+typedef struct {
+    char verdict[16];
+    char reason[128];
+    int  declined;
+} TruthAtomResult;
+
+int truth_atom_parse_fields(TruthAtom *out, const char *pred,
+                            const char *arity, const char *slots,
+                            const char *time, const char *mods,
+                            const char *sense, char *err, size_t err_cap);
+int truth_atom_match(const TlKB *kb, const TlKB *lex,
+                     const TruthAtom *atom, int functional, int negated,
+                     TruthAtomResult *out);
 
 int prov_val(const TlKB *kb, const char *rel, const char *pid, char *out, size_t cap);
 void truth_engine_set_tok_sim(TruthTokSim fn, void *ctx, float threshold);

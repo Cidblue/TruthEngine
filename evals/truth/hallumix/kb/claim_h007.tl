@@ -3,6 +3,7 @@
 # HalluMix claim h007 (gold: 1)
 # claim text: They were exhausted from battle.
 # query: Exhausted(Adrin) functional=False
+# declarations: 7 from auto-generated
 
 # Assertions (natural fact + provenance rows)
 Smiled(E00).
@@ -27,22 +28,18 @@ MentionText(E00, adrin).
 # Schema conventions (E3.5 scope c) — declarations, not assertions
 EntityClass(E00, entity).
 EntityClass(S1, source).
-# Domain rules (LLM-extracted general world knowledge)
-!Exhausted(x) <- Smiled(x).
 
-
-# Declared conventions (Phase 2 intake) � declarations, not assertions
+# Declared conventions (Phase 2 intake) — declarations, not assertions
 SourceRank(S1, L3).
 RelReq(BreathedHeavy, L3).
+RelReq(Mention, L3).
 RelReq(Smiled, L3).
-Target(BreathedHeavy, E00).
-Target(Smiled, E00).
-
-# SlotClass declarations (design 4.18) - declarations, not assertions
 SlotClass(BreathedHeavy, Arg1, entity).
-SlotClass(Exhausted, Arg1, entity).
+SlotClass(Mention, Arg1, entity).
 SlotClass(Smiled, Arg1, entity).
+
 # Acquisition floor (design 4.1a, memo section 2, Oct 6 2026)
 EntityClass(AcqHalluMix, source).
 EntityClass(T2025_05, time).
 SourceTime(AcqHalluMix, T2025_05).
+

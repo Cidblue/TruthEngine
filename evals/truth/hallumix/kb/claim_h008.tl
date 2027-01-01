@@ -2,67 +2,49 @@
 # (docs/TruthEngine_Design.md section 4). Do not edit by hand; regenerate.
 # HalluMix claim h008 (gold: 1)
 # claim text: The man wants the fire to continue burning.
-# query: WantsFire(Man) functional=False
+# query: WantsFire(man) functional=False
+# declarations: 8 from auto-generated
 
 # Assertions (natural fact + provenance rows)
-TryingToExtinguish(E00).
+Trying__to_extinguish(E00).
 Prov(P0001).
 ProvSrc(P0001, S1).
-ProvRel(P0001, TryingToExtinguish).
+ProvRel(P0001, Trying__to_extinguish).
 ProvArg1(P0001, E00).
-Has(E00, E01).
+PutOut(E00, E01).
 Prov(P0002).
-ProvSrc(P0002, S2).
-ProvRel(P0002, Has).
+ProvSrc(P0002, S1).
+ProvRel(P0002, PutOut).
 ProvArg1(P0002, E00).
 ProvArg2(P0002, E01).
-Action(E00, E02).
-Prov(P0003).
-ProvSrc(P0003, S2).
-ProvRel(P0003, Action).
-ProvArg1(P0003, E00).
-ProvArg2(P0003, E02).
 Mention(E00).
-Prov(P0004).
-ProvRel(P0004, Mention).
-ProvArg1(P0004, E00).
+Prov(P0003).
+ProvRel(P0003, Mention).
+ProvArg1(P0003, E00).
 
 # Corpus text (E3.5 scope f) — declarations, not assertions
 DocText(D00, a_man_desperately_tries_to_put_out_a_fire).
 MentionText(E00, man).
-MentionText(E01, flaming_whip).
-MentionText(E02, performance).
+MentionText(E01, fire).
 
 # Schema conventions (E3.5 scope c) — declarations, not assertions
-SchemaArg2(Action).
-SchemaArg2(Has).
+SchemaArg2(PutOut).
 EntityClass(E00, entity).
 EntityClass(E01, entity).
-EntityClass(E02, entity).
 EntityClass(S1, source).
-EntityClass(S2, source).
-# Domain rules (LLM-extracted general world knowledge)
-!WantsFire(x) <- TryingToExtinguish(x).
 
-
-# Declared conventions (Phase 2 intake) � declarations, not assertions
+# Declared conventions (Phase 2 intake) — declarations, not assertions
 SourceRank(S1, L3).
-SourceRank(S2, L3).
-RelReq(Action, L3).
-RelReq(Has, L3).
-RelReq(TryingToExtinguish, L3).
-Target(Action, E01).
-Target(Has, E01).
-Target(TryingToExtinguish, E00).
+RelReq(Mention, L3).
+RelReq(PutOut, L3).
+RelReq(Trying__to_extinguish, L3).
+SlotClass(Mention, Arg1, entity).
+SlotClass(PutOut, Arg1, entity).
+SlotClass(PutOut, Arg2, entity).
+SlotClass(Trying__to_extinguish, Arg1, entity).
 
-# SlotClass declarations (design 4.18) - declarations, not assertions
-SlotClass(Action, Arg1, entity).
-SlotClass(Action, Arg2, entity).
-SlotClass(Has, Arg1, entity).
-SlotClass(Has, Arg2, entity).
-SlotClass(TryingToExtinguish, Arg1, entity).
-SlotClass(WantsFire, Arg1, entity).
 # Acquisition floor (design 4.1a, memo section 2, Oct 6 2026)
 EntityClass(AcqHalluMix, source).
 EntityClass(T2025_05, time).
 SourceTime(AcqHalluMix, T2025_05).
+

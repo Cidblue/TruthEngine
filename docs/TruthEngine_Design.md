@@ -2,7 +2,7 @@
 
 **Date:** 2026-11-30
 **Created:** 2026-11-30
-**Revised:** 2026-11-30
+**Revised:** 2027-01-01 (Target 3 claim atom schema; Target 4 extraction template v2; Target 5 C atom matching; Target 6 word re-baseline)
 
 
 _Aug 28, 2026. Design doc for the Truth Algorithm program (Phase 0). Feasibility
@@ -269,6 +269,97 @@ snapshot-side only, proven by test, live files never carried it —
 **OC-056**); grade checks **5177/0** with the belt parsing 24 meta names
 incl. `SourceTime` (`_SR_belt.txt`, `_SR_gc.txt`); engine **282/282**;
 build warnings identical modulo line numbers (`_warnnorm.txt`).
+
+### 4.1b Claim atom schema and interpretation triple (program Target 3, 2027-01-01)
+
+A claim is a ground predicate atom `P(t1, ..., tn)` plus optional modifier
+conditions. This is the word-level claim structure of Ideal Scene point 13.
+
+**Atom shape.**
+
+- **Predicate `P`** is one word (its lemma), for example `Born`, `Work`,
+  `Actress`. `P` is one predicate symbol with a fixed arity; a fused
+  CamelCase name (`IsActress`, `BornIn`, `StudentNumber`) is rejected.
+- **Arity `n`** is the number of named slots in the predicate's frame. A
+  frame's arity equals its slot count; an arity mismatch is declined.
+- **Named slots** are the ordered argument positions with labels: `subject`,
+  `object`, and preposition labels (`in`, `at`, `with`, `for`, `of`, `on`).
+  A preposition labels a slot or relation; it is not part of a predicate name.
+- **`time` slot**: a time-varying predicate has a fixed arity that includes a
+  final slot labelled `time`; a timeless predicate declares no `time` slot.
+  Time is an argument, not a tense operator and not part of the predicate
+  name. A time point is an entity in `D` (`T00..Tnn` in the KB). The claim's
+  `time` value (a tense word such as `past`/`present`, or a time entity such
+  as `december`) fills the `time` slot. The fact's record time is `ProvTime`;
+  the verifier compares the claim time with the record time through `Before`
+  and `ExpectedWindow`. A frame that needs a `time` slot and has no time
+  value gives the named decline `time absent` and UNKNOWN, not false; a
+  mismatch gives `time conflict`.
+- **Modifier conditions** are separate predicates conjoined to the main atom
+  (for example `Film(subject)` for "film actor"). A modifier word becomes
+  its own single-word predicate with its own arity. `former` is a temporal
+  condition (`past_not_now`): the property held at some past time `t'` and
+  does not hold at the claim reference time. Modifiers stay in the claim
+  structure, not in the KB.
+- **Copula and tense rule**: `is`, `are`, `was`, `were`, `be`, `been` are
+  copula/auxiliary words and add no predicate. The content word gives the
+  predicate (`Janet Leigh was an actress` -> `Actress(subject, time)`); the
+  tense fills the `time` slot. Auxiliary/perfect aspect is noted as a KU
+  where it needs an interval (`has been nominated`).
+
+**Interpretation triple `I = <D, phi, pi>`.**
+
+- `D` is the domain of entities (things in the world, or the output of a
+  perceptual system).
+- `phi` maps name words to entities in `D`, many-to-one (synonyms and
+  co-reference map to the same entity; `phi` is non-injective). `phi` also
+  fixes, for each predicate word, the single-word predicate symbol and its
+  arity.
+- `pi` is the predicate mapping. For each n-ary predicate `P`, `pi(P)` is a
+  relation on `D^n` (equivalently a truth function `D^n -> {true, false}`).
+  Arity must match. A 0-ary predicate is a proposition. `pi(P)` evaluates on
+  entities (through `phi`), not on the constant symbols themselves.
+- **Three-valued logic (open world)**: the KB records only part of `pi`. A
+  present tuple supports the claim; an absent tuple gives UNKNOWN, not
+  false. The lecture's closed-world rule is not the verdict rule here.
+
+**Ingest and manifest schema.** A claim record and manifest row carry:
+
+| Field | Meaning |
+|-------|---------|
+| `pred` | single-word predicate symbol (lemma), e.g. `Born` |
+| `arity` | integer slot count, including `time` when the frame has one |
+| `slots` | ordered named non-time slots as `label=value` pairs joined by `;`; `-` value = explicitly absent slot; a repeated label lists coordinated constants |
+| `time` | time-slot value/tense/date; `-` = absent |
+| `mods` | modifier conditions as `PRED@slot=value` joined by `;`; `-` = none |
+
+The Python intake also accepts equivalent mapping/list forms for `slots` and `mods`; the
+manifest always stores the canonical string. The existing `rel`, `modifier`, `arg1`, `arg2` manifest columns remain for
+backward compatibility with the Target 13 flow. The new columns sit after
+`claim_text`; Target 5 extends the C manifest with `pred`, `arity`, `slots`, `time`, `mods`, `sense` (optional; legacy rows omit them and keep the old path)
+(legacy manifests stay readable). In an atom record the `time` field is the atom
+time value; legacy records keep their ISO record time. Validators reject: a predicate or constant that is a fused CamelCase
+name; a slot count that does not match `arity` (distinct slot labels plus
+the time slot); a `TIME` frame row with no `time` value (and an `arity` that
+does not match the lexicon frame); a `time` entry inside `slots`; a multi-word
+slot value. Implemented in `tools/truth_ingest.py`
+(`normalize_atom_predicate`, `normalize_atom_constant`, `parse_atom_slots`,
+`parse_atom_mods`, `validate_atom_record`, `emit_atom_manifest_file`, CLI
+`--atom-manifest`). The sample manifest for the 12 Target 1 claims is
+`evals/truth/words_sample/manifest.tsv` (source `claims.json`).
+
+**Target 13 pair key mapping.** A pair key `Base__slot_phrase` maps to the
+predicate `Base` with the slot label and value from the slot phrase:
+`Born__in` -> predicate `Born` with slot `in` (value from the row's
+argument); `Studied__at_school` -> slot `at` with value `school`. Nothing is
+dropped. The canonical atom key is the predicate plus `__` plus the first
+named slot label that is not a core slot (`subject`, `object`, `time`); with
+no non-core slot the key is the predicate alone. Thus `Born` + slot `in` ->
+`Born__in`, so Target 13's pair keys stay stable. The function is
+`atom_key()` in `tools/truth_ingest.py` and `truth_atom_key()` in
+`include/truth_engine.h` / `src/truth_engine.c` (one algorithm, same
+atomizer: lowercase, non-alphanumeric runs -> `_`; `truth_verify.c`
+delegates `rel_pair_key()` to it).
 
 ### 4.2 Temporality
 
@@ -567,7 +658,7 @@ names, relation names, provenance ids, times and sources also hold 64 chars.
 The claim participant copies claim args in full and prints a WARN when an arg
 exceeds 63 chars (no silent truncation).
 
-**Receipts (2026-12-31).** Engine tests 340/340; bench all 9 injection types
+**Historical receipts (2026-12-31; 340/340 engine tests at that time).** Bench all 9 injection types
 hit; sem_synonymy 0 failures. FEVER 23/60 unchanged, per-claim verdicts
 identical. One new finding: claim 126963 now carries "Assumed Differences Not
 Different" (E01 `rich_manhattan_socialite_who_falls_on_hard_times` vs E02
@@ -1619,6 +1710,34 @@ same pass (LIVING API contract).
   pass comparing the two records' ProvTime directly plus a row shape naming
   records; deferred until a corpus demands it. Both intakes reject
   non-entity names, so the gap is explicit, never silently accepted.
+- **C2 Target 6 — word-level FEVER re-baseline (Jan 1, 2027):** `tools/truth_fever.py words-manifest` re-emits the 60 FEVER claims to `evals/truth/fever/manifest_words.tsv`: the 12 Target 1 sample claims carry atom columns (`conversion=converted`), the 48 others stay legacy (`conversion=not_yet_converted`). Legacy FEVER is 23/60 (38.33%); the word manifest is 22/60 (36.67%) because the 12 atom rows decline on the legacy evidence KBs (11 `predicate absent`, 1 `slot absent`). Converted rows have 0 fused relation keys and 0 multi-word modifiers; 18 fused keys and 3 multi-word modifiers remain on unconverted rows. HalluMix is 11/12; the Target 12 complementary eval is unchanged. Report: `docs/memory/eval_target14_words_20270101.md`.
+- **C2 Target 5 — C verifier word-level atom matching (Jan 1, 2027):** `TruthAtom`, `truth_atom_parse_fields()` and `truth_atom_match()` in `include/truth_engine.h` / `src/truth_engine.c` match predicate lemma, arity, named slots, slot values as entities (direct constant, `MentionText`, `SameAs`), modifier predicates, and time through `ProvTime` / `Before` / `ExpectedWindow`. Named declines: `unknown word`, `no sense`, `no frame fit`, `slot absent`, `predicate absent`, `time absent`, `time conflict`, `modifier absent`, `fused name rejected`. `truth_verify.c` loads the lexicon and uses this matcher only for rows with atom columns; declined atom rows stay UNKNOWN and skip E2 / cross-vocabulary bridging; legacy rows keep the original path. Engine 370/370; legacy FEVER/HalluMix CSV receipts unchanged. The `.tl` emitter still accepts two non-time slot values per record; the matcher handles up to 8 named slots when the evidence carries them.
+- **C2 Target 4 — word-level atom template contract (Jan 1, 2027):**
+  the template gains an optional `ATOMS` section alongside legacy `CLAIMS`:
+  `PRED | ARITY | SLOTS | TIME | MODS | SENSE | SOURCE_REF | NEGATED | CONFIDENCE | CONTEXT`.
+  `PRED` is one lemma word; fused CamelCase names are rejected. `SLOTS`
+  carries preposition/role labels plus one-word values (`label=value;...`),
+  `TIME` is the atom time value/tense/date, `MODS` are modifier conditions
+  (`PRED@slot=value;...`), `SENSE` is an optional word-sense id, and
+  `CONTEXT` keeps the source sentence with the record (emitted as a comment
+  beside the assertion). The validator reuses the Target 3 atom checks
+  (`validate_atom_record`) and rejects fused predicates, multi-word slot
+  values, arity/slot-count mismatches, and missing time on `TIME` frames.
+  Legacy `CLAIMS` rows remain valid, so old templates re-validate unchanged.
+  Senses are data-driven for any word: optional `SENSES` rows
+  `WORD | SENSE_ID | GLOSS` declare one or more meanings per word, with no
+  fixed homonym list. When SENSES is present, an atom SENSE must resolve to
+  a declared sense whose WORD matches PRED; a word with more than one
+  declared sense must choose one; duplicate sense ids, unknown senses, and
+  wrong-word senses are rejected. Without SENSES, SENSE stays free-form.
+  The LLM role is lexicographer: it proposes tokens, lemmas, classes, senses,
+  and roles from context; it never outputs a verdict and never sees gold
+  labels. Worked homonym example (minute/read is one case, not a fixed list):
+  `evals/truth/atom_template/homonym_example_{source,filled}.txt` ->
+  `homonym_example.tl`; regression tests: `tools/test_atom_inputs.py`
+  (including arbitrary bank/spring senses).
+  The legacy `.tl` emitter still accepts up to two non-time slot values per
+  record; full multi-slot verifier matching is handled by Target 5 in the C matcher (the `.tl` emitter keeps the two-non-time-value record limit).
 - Free-text extraction quality is the known ceiling (feasibility doc §3);
   templates make the human/LLM loop explicit and auditable.
 

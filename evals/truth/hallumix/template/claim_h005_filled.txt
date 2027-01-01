@@ -1,0 +1,19 @@
+META:
+source_file: claim_h005_source.txt
+extractor: LLM template fill (fresh HalluMix extraction 2027-01-01)
+date: 2027-01-01
+overall_confidence: medium
+
+ENTITIES:
+Everett
+same-sex marriage
+beyond tragic
+
+TIMES:
+
+SOURCES:
+HalluMix_h005
+
+CLAIMS:
+Criticised | Everett | same-sex marriage | - | 0 | n | high
+Statement | Everett | beyond tragic | - | 0 | n | high

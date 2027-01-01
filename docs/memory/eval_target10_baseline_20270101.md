@@ -1,7 +1,7 @@
 # TruthEngine Evaluation — Target 10 Baseline Comparison Experiment (2027-01-01)
 
 **Date:** 2027-01-01  
-**Program:** docs/memory/program_sonnet_critique_20261214.md — Target 10 (Baseline comparison experiment)  
+**Program:** archive/programs/program_sonnet_critique_20261214.md — Target 10 (Baseline comparison experiment)  
 **Status:** COMPLETE — baseline scored on dev60 and on a held-out split; symbolic engine compared on the same 60 claims; confidence intervals, calibration, and abstention reported; experiment reproducible.
 
 ---

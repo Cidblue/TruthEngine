@@ -1,0 +1,98 @@
+[
+  {
+    "claim_id": "h001",
+    "pred": "Drink",
+    "arity": 2,
+    "slots": "subject=older_men",
+    "time": "present",
+    "mods": "-"
+  },
+  {
+    "claim_id": "h002",
+    "pred": "Mayor",
+    "arity": 3,
+    "slots": "subject=tumby_bay;object=laurie_collins",
+    "time": "present",
+    "mods": "-"
+  },
+  {
+    "claim_id": "h003",
+    "pred": "Popular",
+    "arity": 3,
+    "slots": "subject=street_musicians;with=younger_crowd",
+    "time": "present",
+    "mods": "-"
+  },
+  {
+    "claim_id": "h004",
+    "pred": "Father",
+    "arity": 3,
+    "slots": "subject=person;of=martin_amis",
+    "time": "past",
+    "mods": "-"
+  },
+  {
+    "claim_id": "h005",
+    "pred": "Criticise",
+    "arity": 3,
+    "slots": "subject=everett;object=same_sex_marriage",
+    "time": "past",
+    "mods": "-"
+  },
+  {
+    "claim_id": "h006",
+    "pred": "Hold",
+    "arity": 3,
+    "slots": "subject=person;object=tool",
+    "time": "present",
+    "mods": "-"
+  },
+  {
+    "claim_id": "h007",
+    "pred": "Exhaust",
+    "arity": 2,
+    "slots": "subject=adrin",
+    "time": "past",
+    "mods": "-"
+  },
+  {
+    "claim_id": "h008",
+    "pred": "Want",
+    "arity": 3,
+    "slots": "subject=man;object=fire",
+    "time": "present",
+    "mods": "-"
+  },
+  {
+    "claim_id": "h009",
+    "pred": "Travel",
+    "arity": 3,
+    "slots": "subject=road;in=groups",
+    "time": "present",
+    "mods": "-"
+  },
+  {
+    "claim_id": "h010",
+    "pred": "Triple",
+    "arity": 3,
+    "slots": "subject=sec;in=last_20_years",
+    "time": "present_perfect",
+    "mods": "-"
+  },
+  {
+    "claim_id": "h011",
+    "pred": "Sleep",
+    "arity": 2,
+    "slots": "subject=young_blond_woman",
+    "time": "present",
+    "mods": "-"
+  },
+  {
+    "claim_id": "h012",
+    "pred": "Run",
+    "arity": 3,
+    "slots": "subject=bradley;for=president",
+    "time": "past",
+    "mods": "-"
+  }
+]

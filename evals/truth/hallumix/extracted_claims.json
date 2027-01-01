@@ -1,0 +1,631 @@
+{
+  "claims": [
+    {
+      "id": "h001",
+      "claim": "Some people are drinking.",
+      "gold": 0,
+      "query": {
+        "relation": "Drinking",
+        "args": [
+          "Older men"
+        ],
+        "functional": false,
+        "neg": false
+      },
+      "evidence": [
+        {
+          "relation": "Drinking",
+          "args": [
+            "Older men"
+          ],
+          "time": null,
+          "source": "HalluMix_h001",
+          "neg": false,
+          "atom": {
+            "pred": "Drink",
+            "arity": 2,
+            "slots": "subject=older_men",
+            "time": "present",
+            "mods": "-"
+          }
+        },
+        {
+          "relation": "At",
+          "args": [
+            "Older men",
+            "bar"
+          ],
+          "time": null,
+          "source": "HalluMix_h001",
+          "neg": false,
+          "atom": {
+            "pred": "At",
+            "arity": 3,
+            "slots": "subject=older_men;place=bar",
+            "time": "present",
+            "mods": "-"
+          }
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "h002",
+      "claim": "Tumby Bay is in the District Council of Tumby Bay local government area . The current mayor is Laurie Collins .",
+      "gold": 0,
+      "query": {
+        "relation": "Mayor",
+        "args": [
+          "Tumby Bay",
+          "Laurie Collins"
+        ],
+        "functional": true,
+        "neg": false
+      },
+      "evidence": [
+        {
+          "relation": "Mayor",
+          "args": [
+            "Tumby Bay",
+            "Laurie Collins"
+          ],
+          "time": null,
+          "source": "HalluMix_h002",
+          "neg": false,
+          "atom": {
+            "pred": "Mayor",
+            "arity": 3,
+            "slots": "subject=tumby_bay;object=laurie_collins",
+            "time": "present",
+            "mods": "-"
+          }
+        },
+        {
+          "relation": "InCouncil",
+          "args": [
+            "Tumby Bay",
+            "District Council of Tumby Bay"
+          ],
+          "time": null,
+          "source": "HalluMix_h002",
+          "neg": false,
+          "atom": {
+            "pred": "In",
+            "arity": 3,
+            "slots": "subject=tumby_bay;object=district_council_of_tumby_bay",
+            "time": "present",
+            "mods": "-"
+          }
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "h003",
+      "claim": "Quite inventive and popular with the younger crowd.",
+      "gold": 0,
+      "query": {
+        "relation": "PopularWith",
+        "args": [
+          "Street musicians",
+          "younger crowd"
+        ],
+        "functional": false,
+        "neg": false
+      },
+      "evidence": [
+        {
+          "relation": "PopularWith",
+          "args": [
+            "Street musicians",
+            "younger crowd"
+          ],
+          "time": null,
+          "source": "HalluMix_h003",
+          "neg": false,
+          "atom": {
+            "pred": "Popular",
+            "arity": 3,
+            "slots": "subject=street_musicians;with=younger_crowd",
+            "time": "present",
+            "mods": "-"
+          }
+        },
+        {
+          "relation": "Playing",
+          "args": [
+            "Street musicians",
+            "guitar"
+          ],
+          "time": null,
+          "source": "HalluMix_h003",
+          "neg": false,
+          "atom": {
+            "pred": "Play",
+            "arity": 3,
+            "slots": "subject=street_musicians;object=guitar",
+            "time": "present",
+            "mods": "-"
+          }
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "h004",
+      "claim": "He was the father of the British novelist Martin Amis .",
+      "gold": 0,
+      "query": {
+        "relation": "FatherOf",
+        "args": [
+          "person",
+          "Martin Amis"
+        ],
+        "functional": false,
+        "neg": false
+      },
+      "evidence": [
+        {
+          "relation": "FatherOf",
+          "args": [
+            "person",
+            "Martin Amis"
+          ],
+          "time": null,
+          "source": "HalluMix_h004",
+          "neg": false,
+          "atom": {
+            "pred": "Father",
+            "arity": 3,
+            "slots": "subject=person;of=martin_amis",
+            "time": "past",
+            "mods": "-"
+          }
+        },
+        {
+          "relation": "IsA",
+          "args": [
+            "Martin Amis",
+            "novelist"
+          ],
+          "time": null,
+          "source": "HalluMix_h004",
+          "neg": false,
+          "atom": {
+            "pred": "Novelist",
+            "arity": 1,
+            "slots": "subject=martin_amis",
+            "time": "-",
+            "mods": "-"
+          }
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "h005",
+      "claim": "Everett criticised the introduction of same-sex marriage , claiming , `` I find it personally beyond tragic that we want to ape this institution that is so clearly a disaster '' .",
+      "gold": 0,
+      "query": {
+        "relation": "Criticised",
+        "args": [
+          "Everett",
+          "same-sex marriage"
+        ],
+        "functional": false,
+        "neg": false
+      },
+      "evidence": [
+        {
+          "relation": "Criticised",
+          "args": [
+            "Everett",
+            "same-sex marriage"
+          ],
+          "time": null,
+          "source": "HalluMix_h005",
+          "neg": false,
+          "atom": {
+            "pred": "Criticise",
+            "arity": 3,
+            "slots": "subject=everett;object=same_sex_marriage",
+            "time": "past",
+            "mods": "-"
+          }
+        },
+        {
+          "relation": "Statement",
+          "args": [
+            "Everett",
+            "beyond tragic"
+          ],
+          "time": null,
+          "source": "HalluMix_h005",
+          "neg": false,
+          "atom": {
+            "pred": "Statement",
+            "arity": 3,
+            "slots": "subject=everett;object=beyond_tragic",
+            "time": "past",
+            "mods": "-"
+          }
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "h006",
+      "claim": "A person is holding a tool.",
+      "gold": 0,
+      "query": {
+        "relation": "Holding",
+        "args": [
+          "person",
+          "tool"
+        ],
+        "functional": false,
+        "neg": false
+      },
+      "evidence": [
+        {
+          "relation": "Using",
+          "args": [
+            "person",
+            "sledgehammer"
+          ],
+          "time": null,
+          "source": "HalluMix_h006",
+          "neg": false,
+          "atom": {
+            "pred": "Use",
+            "arity": 3,
+            "slots": "subject=person;object=sledgehammer",
+            "time": "present",
+            "mods": "-"
+          }
+        },
+        {
+          "relation": "IsA",
+          "args": [
+            "sledgehammer",
+            "tool"
+          ],
+          "time": null,
+          "source": "HalluMix_h006",
+          "neg": false,
+          "atom": {
+            "pred": "Tool",
+            "arity": 1,
+            "slots": "subject=sledgehammer",
+            "time": "-",
+            "mods": "-"
+          }
+        },
+        {
+          "relation": "IsA",
+          "args": [
+            "sledgehammer",
+            "hammer"
+          ],
+          "time": null,
+          "source": "HalluMix_h006",
+          "neg": false,
+          "atom": {
+            "pred": "Hammer",
+            "arity": 1,
+            "slots": "subject=sledgehammer",
+            "time": "-",
+            "mods": "-"
+          }
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "h007",
+      "claim": "They were exhausted from battle.",
+      "gold": 1,
+      "query": {
+        "relation": "Exhausted",
+        "args": [
+          "Adrin"
+        ],
+        "functional": false,
+        "neg": false
+      },
+      "evidence": [
+        {
+          "relation": "Smiled",
+          "args": [
+            "Adrin"
+          ],
+          "time": null,
+          "source": "HalluMix_h007",
+          "neg": false,
+          "atom": {
+            "pred": "Smile",
+            "arity": 2,
+            "slots": "subject=adrin",
+            "time": "past",
+            "mods": "-"
+          }
+        },
+        {
+          "relation": "BreathedHeavy",
+          "args": [
+            "Adrin"
+          ],
+          "time": null,
+          "source": "HalluMix_h007",
+          "neg": false,
+          "atom": {
+            "pred": "Breathe",
+            "arity": 2,
+            "slots": "subject=adrin",
+            "time": "past",
+            "mods": "-"
+          }
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "h008",
+      "claim": "The man wants the fire to continue burning.",
+      "gold": 1,
+      "query": {
+        "relation": "WantsFire",
+        "args": [
+          "man"
+        ],
+        "functional": false,
+        "neg": false
+      },
+      "evidence": [
+        {
+          "relation": "TryingToExtinguish",
+          "args": [
+            "man"
+          ],
+          "time": null,
+          "source": "HalluMix_h008",
+          "neg": false,
+          "atom": {
+            "pred": "Try",
+            "arity": 2,
+            "slots": "subject=man",
+            "time": "present",
+            "mods": "-"
+          }
+        },
+        {
+          "relation": "PutOut",
+          "args": [
+            "man",
+            "fire"
+          ],
+          "time": null,
+          "source": "HalluMix_h008",
+          "neg": false,
+          "atom": {
+            "pred": "Extinguish",
+            "arity": 3,
+            "slots": "subject=man;object=fire",
+            "time": "present",
+            "mods": "-"
+          }
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "h009",
+      "claim": "The road is best traveled in groups and not alone.",
+      "gold": 1,
+      "query": {
+        "relation": "BestTraveled",
+        "args": [
+          "road",
+          "groups"
+        ],
+        "functional": false,
+        "neg": false
+      },
+      "evidence": [
+        {
+          "relation": "Hazardous",
+          "args": [
+            "driving alone",
+            "road"
+          ],
+          "time": null,
+          "source": "HalluMix_h009",
+          "neg": false,
+          "atom": {
+            "pred": "Hazardous",
+            "arity": 3,
+            "slots": "subject=driving_alone;on=road",
+            "time": "present",
+            "mods": "-"
+          }
+        },
+        {
+          "relation": "HasTraffic",
+          "args": [
+            "road",
+            "trucks"
+          ],
+          "time": null,
+          "source": "HalluMix_h009",
+          "neg": false,
+          "atom": {
+            "pred": "Traffic",
+            "arity": 3,
+            "slots": "subject=road;with=trucks",
+            "time": "present",
+            "mods": "-"
+          }
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "h010",
+      "claim": "SEC costs have tripled in the last 20 years.",
+      "gold": 1,
+      "query": {
+        "relation": "TripledCosts",
+        "args": [
+          "SEC",
+          "years20"
+        ],
+        "functional": false,
+        "neg": false
+      },
+      "evidence": [
+        {
+          "relation": "DiscussResourceIssues",
+          "args": [
+            "GAO",
+            "SEC"
+          ],
+          "time": null,
+          "source": "HalluMix_h010",
+          "neg": false,
+          "atom": {
+            "pred": "Discuss",
+            "arity": 3,
+            "slots": "subject=gao;object=sec",
+            "time": "present",
+            "mods": "-"
+          }
+        },
+        {
+          "relation": "ImprovePlanning",
+          "args": [
+            "SEC"
+          ],
+          "time": null,
+          "source": "HalluMix_h010",
+          "neg": false,
+          "atom": {
+            "pred": "Improve",
+            "arity": 2,
+            "slots": "subject=sec",
+            "time": "present",
+            "mods": "-"
+          }
+        },
+        {
+          "relation": "MentionCosts",
+          "args": [
+            "SEC"
+          ],
+          "time": null,
+          "source": "HalluMix_h010",
+          "neg": false
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "h011",
+      "claim": "The young blond woman is sleeping.",
+      "gold": 1,
+      "query": {
+        "relation": "Sleeping",
+        "args": [
+          "young blond woman"
+        ],
+        "functional": false,
+        "neg": false
+      },
+      "evidence": [
+        {
+          "relation": "Sitting",
+          "args": [
+            "young blond woman",
+            "bench"
+          ],
+          "time": null,
+          "source": "HalluMix_h011",
+          "neg": false,
+          "atom": {
+            "pred": "Sit",
+            "arity": 3,
+            "slots": "subject=young_blond_woman;on=bench",
+            "time": "present",
+            "mods": "-"
+          }
+        },
+        {
+          "relation": "Reading",
+          "args": [
+            "young blond woman",
+            "magazine"
+          ],
+          "time": null,
+          "source": "HalluMix_h011",
+          "neg": false,
+          "atom": {
+            "pred": "Read",
+            "arity": 2,
+            "slots": "subject=young_blond_woman",
+            "time": "present",
+            "mods": "-"
+          }
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": "h012",
+      "claim": "Bradley never ran a campaign for president.",
+      "gold": 1,
+      "query": {
+        "relation": "RanCampaign",
+        "args": [
+          "Bradley"
+        ],
+        "functional": false,
+        "neg": true
+      },
+      "evidence": [
+        {
+          "relation": "PresidentialCandidate",
+          "args": [
+            "Bradley"
+          ],
+          "time": null,
+          "source": "HalluMix_h012",
+          "neg": false,
+          "atom": {
+            "pred": "Candidate",
+            "arity": 1,
+            "slots": "subject=bradley",
+            "time": "-",
+            "mods": "-"
+          }
+        },
+        {
+          "relation": "HasAppeal",
+          "args": [
+            "Bradley",
+            "candidate"
+          ],
+          "time": null,
+          "source": "HalluMix_h012",
+          "neg": false,
+          "atom": {
+            "pred": "Appeal",
+            "arity": 3,
+            "slots": "subject=bradley;as=candidate",
+            "time": "present",
+            "mods": "-"
+          }
+        }
+      ],
+      "rules": []
+    }
+  ]
+}

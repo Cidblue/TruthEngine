@@ -1,7 +1,7 @@
 # TruthEngine Evaluation — Target 12 Symbolic Layer as a Complementary Layer (2027-01-01)
 
 **Date:** 2027-01-01  
-**Program:** docs/memory/program_sonnet_critique_20261214.md — Target 12 (Evaluate symbolic layer as complementary layer)  
+**Program:** archive/programs/program_sonnet_critique_20261214.md — Target 12 (Evaluate symbolic layer as complementary layer)  
 **Status:** COMPLETE — LLM raw-evidence baseline defined and scored; symbolic layer compared on the same 60 claims; precision/recall deltas, error-flag coverage, audit value documented; keep decision recorded.
 
 ---

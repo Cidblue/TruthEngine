@@ -378,5 +378,37 @@ Test: P5 Differences Are Different on the mention-pair path
   PASS  gate invariant: the duplicate pair is NOT satisfied
   PASS  pairs violate: the clean pair stays satisfied
   PASS  pairs violate: pluspoint absent (judged >= 1, violated > 0)
+Test: lexicon TL data — lemma, class, frame for sample words
+  PASS  lexicon loads through TL parser
+  PASS  worked resolves to lemma WORK class VERB
+  PASS  worked frame: WORK arity 3 with time slot
+  PASS  worked slots: subject, with, time
+  PASS  was resolves to lemma BE class COPULA with no frame
+  PASS  actress resolves to lemma ACTRESS class NOUN
+  PASS  actress frame: ACTRESS arity 2 slots subject, time
+  PASS  artists resolves to lemma ARTIST frame arity 2
+  PASS  totaled frame: TOTAL arity 3 slots subject, at, time
+  PASS  has frame: HAVE arity 4 slots subject, object, in, time
+  PASS  speakers resolves to lemma SPEAKER class NOUN with no frame
+  PASS  unknown word is not found
+Test: Target 5 word-level atom matching
+  PASS  lexicon loads for atom matching
+  PASS  Born in NYC atom matches Born__in fact
+  PASS  Born at NYC does not match the in fact and does not flip
+  PASS  explicit absent slot declines slot absent
+  PASS  arity mismatch declines no frame fit
+  PASS  Competes in conference matches at the conference constant
+  PASS  Competes in another conference does not match
+  PASS  WasTapDancer fact with no record time declines time absent UNKNOWN
+  PASS  fused name WasTapDancer is rejected, not split
+  PASS  modifier Film@subject validates as its own predicate
+  PASS  missing modifier fact declines modifier absent
+  PASS  claim time outside ExpectedWindow declines time conflict
+  PASS  claim time within ExpectedWindow matches through Before
+  PASS  Minute with declared sense SENSE_MINUTE_01 matches
+  PASS  Minute with no sense declines no sense
+  PASS  Minute with wrong sense declines no sense
+  PASS  unknown word declines unknown word
+  PASS  lexicon word with no frame declines predicate absent
 ==============================================
-340 passed, 0 failed
+370 passed, 0 failed

@@ -1,0 +1,13 @@
+claim_id	kb_path	rel	modifier	arg1	arg2	functional	neg	gold	pred	arity	slots	time	mods	sense	conversion
+h001	evals/truth/hallumix/kb_atoms\claim_h001.tl	Drink		older_men	-	0	0	0	Drink	2	subject=older_men	present	-	-	converted
+h002	evals/truth/hallumix/kb_atoms\claim_h002.tl	Mayor		tumby_bay	laurie_collins	1	0	0	Mayor	3	subject=tumby_bay;object=laurie_collins	present	-	-	converted
+h003	evals/truth/hallumix/kb_atoms\claim_h003.tl	Popular	with	street_musicians	younger_crowd	0	0	0	Popular	3	subject=street_musicians;with=younger_crowd	present	-	-	converted
+h004	evals/truth/hallumix/kb_atoms\claim_h004.tl	Father	of	person	martin_amis	0	0	0	Father	3	subject=person;of=martin_amis	past	-	-	converted
+h005	evals/truth/hallumix/kb_atoms\claim_h005.tl	Criticise		everett	same_sex_marriage	0	0	0	Criticise	3	subject=everett;object=same_sex_marriage	past	-	-	converted
+h006	evals/truth/hallumix/kb_atoms\claim_h006.tl	Hold		person	tool	0	0	0	Hold	3	subject=person;object=tool	present	-	-	converted
+h007	evals/truth/hallumix/kb_atoms\claim_h007.tl	Exhaust		adrin	-	0	0	1	Exhaust	2	subject=adrin	past	-	-	converted
+h008	evals/truth/hallumix/kb_atoms\claim_h008.tl	Want		man	fire	0	0	1	Want	3	subject=man;object=fire	present	-	-	converted
+h009	evals/truth/hallumix/kb_atoms\claim_h009.tl	Travel	in	road	groups	0	0	1	Travel	3	subject=road;in=groups	present	-	-	converted
+h010	evals/truth/hallumix/kb_atoms\claim_h010.tl	Triple	in	sec	last_20_years	0	0	1	Triple	3	subject=sec;in=last_20_years	present_perfect	-	-	converted
+h011	evals/truth/hallumix/kb_atoms\claim_h011.tl	Sleep		young_blond_woman	-	0	0	1	Sleep	2	subject=young_blond_woman	present	-	-	converted
+h012	evals/truth/hallumix/kb_atoms\claim_h012.tl	Run	for	bradley	president	0	1	1	Run	3	subject=bradley;for=president	past	-	-	converted

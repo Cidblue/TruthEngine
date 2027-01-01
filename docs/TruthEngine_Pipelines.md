@@ -2,7 +2,7 @@
 
 **Date:** 2026-11-30
 **Created:** 2026-11-30
-**Revised:** 2026-11-30
+**Revised:** 2027-01-01 (atom evidence conversion for all 60 FEVER claims; HalluMix atom corpus; blockers OC-ORG-57/58/59)
 
 
 _Aug 31, 2026; Pipeline 1 refreshed Sep 19, 2026 (P5 pluspoint layer + B1–B5
@@ -156,6 +156,20 @@ source/neg optional, empty = absent).
 
 **JSON format:** `[{"relation": "...", "args": [...], "time": "...", "source": "...", "neg": false}, ...]`
 
+**Atom record form (2027-01-01):** a CSV row or JSON object may carry the
+claim-atom fields instead of a legacy relation: `pred` (one word), `arity`,
+`slots` (`label=value;...`), `time`, optional `mods` and `sense` (optional
+`source`, `neg`, `time_prov_only`). One shared mapper
+(`truth_ingest.map_atom_record`) maps every atom record from direct CSV/JSON,
+template `ATOMS`, FEVER evidence, and HalluMix evidence to the same emitter
+shape: relation key `Pred__slot` (first non-core slot label), args in lexicon
+frame order, time `MentionText(T-id, token)` for date/month matching, and a
+named rejection `atom evidence arity > 2 not yet producible` for more than two
+non-time slot values. Frame slot labels are checked against the lexicon frame,
+including order. A record mixing atom fields with legacy `relation`/`arg1` is
+rejected. On a record that already has legacy fields, evidence atoms sit in a
+nested `"atom": {...}` block so the legacy record `time` is not overwritten.
+
 **Phase 2 — declared conventions (Sep 21, 2026).** The intake also carries the
 DECLARATIONS the detectors check against. Every declaration is emitted with NO
 Prov row (conventions are ours, evidence is the data's), and an absent
@@ -249,9 +263,43 @@ optional 10th `modifier` field after `time_prov_only`; `RELATION` is the
 single-word base (e.g. `Born`) and a legacy fused name (`BornIn`) is split at
 the first preposition token by the shared validator/emitter.
 
+**Word-level atom contract (Target 4, 2027-01-01):** the template adds an
+optional `ATOMS` section: `PRED | ARITY | SLOTS | TIME | MODS | SENSE |
+SOURCE_REF | NEGATED | CONFIDENCE | CONTEXT`. Predicates are one word; slots
+carry preposition/role labels plus one-word values; sense is optional; the
+context sentence stays with the record (emitted as a comment). Senses are
+declared for any word in optional `SENSES` rows `WORD | SENSE_ID | GLOSS`;
+with SENSES present, an atom SENSE must resolve to that PRED's declared
+sense, and a word with multiple senses must choose one. The validator reuses
+the Target 3 atom checks and rejects fused names, multi-word slot values,
+arity/slot-count mismatches, missing time on `TIME` frames, unknown/wrong-word
+senses, and duplicate sense ids. The LLM role is lexicographer: it proposes
+tokens, lemmas, classes, senses, and roles and never outputs a verdict or sees
+gold labels. Worked homonym example (minute/read):
+`evals/truth/atom_template/homonym_example_{source,filled}.txt`; regression
+tests: `tools/test_atom_inputs.py` (also tests arbitrary bank/spring senses).
+Legacy `CLAIMS` templates still validate.
+
+**Atom verification (Target 5, 2027-01-01):** manifest columns `pred`,
+`arity`, `slots`, `time`, `mods`, `sense` are read by `truth_verify.c` for
+rows that carry an atom `pred`; `sense` is optional (a dash means none).
+The verifier loads `resources/data/lexicon.tl` and calls
+`truth_atom_match()`: predicate lemma, arity, frame fit, named slots with
+entity comparison (`MentionText`, `SameAs`, direct constant), modifier
+predicates, and time via `ProvTime` / `Before` / `ExpectedWindow`. A miss
+returns a named decline (`unknown word`, `no sense`, `no frame fit`, `slot
+absent`, `predicate absent`, `time absent`, `time conflict`, `modifier
+absent`, `fused name rejected`); declined atom rows are UNKNOWN and skip E2
+semantic fallback and cross-vocabulary bridging. Rows without an atom `pred`
+keep the legacy verification path.
+
 **Known limitations / future work:**
 - Template filling is manual or LLM-dependent — no automated backend yet
-  (the `--backend` flag is designed but not implemented).
+  (the `--backend` flag is designed but not implemented). The Target 4 ATOMS
+  contract is in place, and Target 5's C matcher supports up to 8 named
+  slots; the `.tl` emitter accepts at most two non-time slot values per record
+  and rejects more with the named gate `atom evidence arity > 2 not yet
+  producible`.
 - Extraction quality depends on the LLM/human doing the filling; there's no
   semantic validation that the extracted facts are actually supported by the
   source text (that's what Pipelines 4-5 verify AFTER ingestion).
@@ -310,7 +358,7 @@ full 185k can be run by adjusting `--n-per-label`.
 | 2 | Sample | `truth_fever.py sample --n-per-label N --seed S` | `paper_dev.jsonl` | `subset.jsonl` | Seeded balanced subset (equal SUPPORTS/REFUTES/NEI). Reproducible |
 | 3 | Resolve | `truth_fever.py resolve` | `subset.jsonl` + `wiki-pages.zip` | `subset_evidence.json` | Streams the wiki dump (latin-1 encoded), attaches evidence sentence text to each claim's (page, sent) pointers. Unresolved pointers tracked |
 | 4 | Extract (LLM/human) | LLM or human | `subset_evidence.json` | `extracted_claims.json` | **The critical step.** Reads each claim's evidence sentences and writes: (a) the CLAIM as a query pattern (relation + optional modifier, args, functional flag, neg flag), (b) the EVIDENCE as structured fact records. The claim is NEVER asserted into the KB — it is the query |
-| 5 | Emit | `truth_fever.py emit --extracted <path>` | `extracted_claims.json` | per-claim `.tl` KBs + `manifest.tsv` | Uses shared `emit_tl`. Each KB has evidence facts + Mention records (force-mint query entities). Manifest: named TSV columns claim_id, kb_path, rel, modifier, arg1, arg2, functional, neg, gold, claim_text (legacy 8/9-column manifests without modifier still read); the relation predicate key is base + "__" + modifier atom (Born + in → Born__in; legacy fused names split at the first preposition token at emit) |
+| 5 | Emit | `truth_fever.py emit --extracted <path>` | `extracted_claims.json` | per-claim `.tl` KBs + `manifest.tsv` | Uses shared `emit_tl` and the shared atom mapper. Each KB has evidence facts + Mention records (force-mint query entities). Manifest: named TSV columns claim_id, kb_path, rel, modifier, arg1, arg2, functional, neg, gold, claim_text (legacy 8/9-column manifests without modifier still read); the relation predicate key is base + "__" + modifier atom (Born + in → Born__in; legacy fused names split at the first preposition token at emit). `--kb-dir` / `--manifest-out` choose the target; `--atom-evidence` maps a record's `"atom"` block through the shared mapper (default output stays byte-identical to the legacy emission) |
 | 6 | Verify | `src/truth_verify.c` | `manifest.tsv` | `verify_results.csv` + `verify_summary.txt` | Loads each KB, forward-chains, issues 3-way verdict (SUPPORTS/REFUTES/UNKNOWN), runs outpoint audit. Computes accuracy vs. gold. Since **P4 (Sep 15, 2026)** the summary adds the **E5 per-source track records** + **Skill-12 calibrated-confidence** sections and the CSV a trailing `confidence` column (label-free; gold appears only in the tier × gold calibration table). Since **P5 (Sep 17, 2026)** the summary also carries the **pluspoint pass** (dual-of-decline): judged/satisfied/violated per pluspoint, pluspoints present n/14, the not-judged list, and pluspoint density by confidence tier. P5 changes NO verdict, tier or pre-existing column (0 differing CSV rows vs the p4b receipts). Since **Findings-first v2 (Sep 20–21, 2026; design §4.9a)** the verdict is DERIVED from the audit findings (`truth_engine_derive_verdict_ex`): the summary reports the findings-decided vs geometry-carried split + the basis distribution, the CSV gains a trailing `basis` column, and the E2 fallback runs downstream of the derivation, gated (`basis != attestation_gap_support`) so it can never undo a findings-decided verdict. HalluMix r37 = 12/12 with 0 differing rows vs r35; FEVER r37 = 59/60 with verdicts identical (2 negated claims gain the correctly-polarized claim-side Falsehood finding). Since **OC-049 (Oct 4, 2026)** the runner REFUSES vacuous runs — 0 rows valid for the manifest's mode, an empty/header-only manifest, every KB load failing, or an output path equal to the manifest → ERROR + exit 1 with no receipt (pre-scan before outputs open + post-loop belt + collision guard). Since **3b (design §13, Oct 4, 2026)** a row's `kb_path` may be a `;`-separated list of KBs merged into ONE evidence pool (one forward-chain, one verdict; shared identity tokens across a row's files refuse the run unless `--merge-shared-ids` asserts the overlap). Since **OC-054 (Oct 6, 2026)** the E2 fallback's domain pool excludes every declaration relation (`is_meta_rel` re-derived — MentionText/DocText/SchemaArg1/SameAs/ProvEnd added) and `truth_grade_check.py` enforces it (fails any meta `matched_rel`); verdicts unchanged (0 non-reporting diffs across all 6 corpora) |
 
 **The extraction step (stage 4) deserves special attention:** This is where
@@ -350,9 +398,59 @@ value-contrast rule mining `!P(...)`/`ProvNeg` from the raw sentence pool,
 which flipped 149492/43608/183593 (the former non-functional value-mismatch
 errors). In that historical baseline the single remaining error was **212317** — the
 known gold-error case (OC-013). The current 23/60 receipt comes from blind
-extraction (Targets 1 and 4 of `docs/memory/program_sonnet_critique_20261214.md`):
+extraction (Targets 1 and 4 of `archive/programs/program_sonnet_critique_20261214.md`):
 extraction never sees gold labels, and NEI claims get entity-based evidence
 retrieval.
+
+**Word-level re-baseline (Target 6, 2027-01-01).** `python tools/truth_fever.py
+words-manifest` combines the Target 1 atom sample (12 claims) with the legacy
+60-row manifest and writes `evals/truth/fever/manifest_words.tsv`: 12 rows
+carry atom columns (`conversion=converted`), 48 keep legacy columns
+(`conversion=not_yet_converted`). Running `bin_truth_verify.exe` on it gives
+**22/60 (36.67%, Wilson [25.62%, 49.32%])** versus the legacy baseline
+**23/60 (38.33%, [27.09%, 50.98%])**; HalluMix stays 11/12. All 12 atom rows
+decline (11 `predicate absent`, 1 `slot absent`) because the evidence KBs
+were not re-emitted to atom predicate keys. The converted rows have 0 fused
+relation keys and 0 multi-word modifiers; the full word manifest has 18 fused
+keys and 3 multi-word modifiers left on the 48 unconverted rows. Report:
+`docs/memory/eval_target14_words_20270101.md`.
+
+**Full word-level claim conversion (2027-01-01).** The remaining 48 FEVER
+claims were annotated with the Target 4 lexicographer ATOMS contract
+(`evals/truth/words_sample/template_48_filled.txt`, validated by
+`truth_fever.py words-template` to `claims_remaining48.json`) and merged with
+`words-manifest --extra-sample`. `manifest_words.tsv` now has 60/60 atom rows,
+0 fused relation keys, and 0 multi-word modifiers. Measured on
+`bin_truth_verify.exe`: **20/60 (33.33%, Wilson [22.73%, 45.94%])**; all 60
+atom rows decline against legacy evidence KBs (`kb/` holds legacy keys, no
+atom facts for the 48 new predicates). The legacy baseline stays 23/60. Report:
+`docs/memory/eval_target15_words_full_20270101.md`.
+
+**Atom evidence corpus (2027-01-01).** `truth_fever.py emit --atom-evidence`
+writes `evals/truth/fever/kb_words/` from the nested `atom` blocks and
+atom-only evidence records in `extracted_claims.json`. The full 48 conversion
+adds 13 atom records for 9 claims; 39 claims have no atom fact in attached
+evidence. Regenerate the base manifest, the 60-row word manifest, and the
+atom target: `emit --atom-evidence --kb-dir evals/truth/fever/kb_words
+--manifest-out evals/truth/fever/manifest_words_kb.tsv` then `words-manifest
+--extra-sample evals/truth/words_sample/claims_remaining48.json --manifest
+evals/truth/fever/manifest_words_kb.tsv --out evals/truth/fever/manifest_words.tsv`
+then `words-manifest --split-coordination --extra-sample
+evals/truth/words_sample/claims_remaining48.json --manifest
+evals/truth/fever/manifest_words_kb.tsv --out
+evals/truth/fever/manifest_words_kb.tsv` (63 rows; 3 coordination splits).
+Measured on the word manifest against `kb_words/`: 20/60 (unchanged): 55
+declines, 5 matches demoted to UNKNOWN. Atom target: 20/63 (58 declines, 3
+`time conflict`, 5 matches demoted). The legacy `kb/` and `manifest.tsv`
+regenerate byte-identical; the legacy receipt stays 23/60. Open blockers:
+OC-ORG-57/58/59; report `docs/memory/eval_target16_evidence_atoms_20270101.md`.
+HalluMix has a separate atom target (`kb_atoms/`,
+`manifest_atoms.tsv`, `claims_atoms.json`), produced by `truth_hallumix.py
+emit --atom-evidence` plus `atoms-manifest`; its lexicon frames live in
+`resources/data/lexicon.tl`. Without `hallumix.parquet` emit writes no DocText.
+The legacy HalluMix baseline stays 11/12; the atom target scores 6 of 12
+correct (5 atom matches demoted, 7 declines). Plan and limits:
+`docs/memory/plan_fever_evidence_atom_20270101.md`.
 
 **Baseline comparison (Target 10, 2027-01-01).** Full report:
 `docs/memory/eval_target10_baseline_20270101.md`. On the same 60 dev claims an
@@ -366,6 +464,10 @@ extracted facts exist only for the 60 dev claims.
 **Known limitations / future work:**
 - **Extraction is manual/LLM-dependent** — no automated extraction backend.
   The 60-claim subset was hand-extracted; scaling to 185k requires automation.
+- **Word-level conversion is partial (Target 6)** — only 12 of 60 claims have
+  the Target 1 atom annotation; 48 are marked `not_yet_converted`, and the
+  evidence KBs are still legacy-schema, so the 12 atom rows decline until the
+  evidence side is converted.
 - **De-facto-functional relations under-marked** — the functional flag is 0
   for relations that are unique in practice (`Occupation`, `WrittenBy`,
   `CommissionedWork`), so a different arg2 does not REFUTE. Distinguishing
@@ -408,6 +510,8 @@ hand-extracted sample (`evals/truth/hallumix/`) is the current test; the full
 | 4 | Emit | `truth_hallumix.py emit` | `extracted_claims.json` | per-claim `.tl` KBs + `manifest.tsv` | Same emitter as FEVER. Manifest named columns: claim_id, kb_path, rel, modifier, arg1, arg2, functional, neg, gold (binary gold 0=faithful, 1=hallucinated; legacy 8-column manifests without modifier still read) |
 | 5 | Verify | `src/truth_verify.c --binary` | `manifest.tsv` | `results.csv` + `summary.txt` | Binary mode: gold 0 correct iff verdict=SUPPORTS; gold 1 correct iff verdict!=SUPPORTS. Since **P4 (Sep 15, 2026)** the summary also carries the E5 per-source track records + Skill-12 calibrated-confidence sections and the CSV the trailing `confidence` column. Since **P5 (Sep 17, 2026)** it also carries the pluspoint pass (dual-of-decline) block — judged/satisfied/violated, present n/14, not-judged list, density by tier; verdicts unchanged. Since **Findings-first v2 (Sep 20–21, 2026)** the verdict comes from `truth_engine_derive_verdict_ex` (bases recorded per claim; the CSV gains a trailing `basis` column; the E2 fallback is downstream and gated so it cannot undo a findings-decided verdict) — 12/12 preserved with 0 differing rows vs r35. Since **OC-049 (Oct 4, 2026)** the runner refuses vacuous runs (same guard set — this pipeline WAS the defect: a `--binary`-less run wrote a claims:0 receipt and exited 0). Since **3b (design §13, Oct 4, 2026)** `kb_path` may be a `;`-separated list merged into one evidence pool (identity guard + `--merge-shared-ids`). Since **OC-054 (Oct 6, 2026)** the E2 domain-pool exclusion + the grade-check belt apply here too (verdicts unchanged) |
 
+**Stored extraction artifacts (2027-01-01):** the 12-claim sample now has a reproducible extraction input at `evals/truth/hallumix/extracted_claims.json`, source rows at `hallumix_template_sources.json`, and per-claim template source/filled files under `template/`. Fresh extraction through the template path validates all 12 templates and loads all 12 emitted .tl corpora in C; the adapter path re-emits the 12 KBs and verifies **11/12 (91.67%)** with `bin_truth_verify.exe --binary` (fresh run 2027-01-01).
+
 **Binary mode (`--binary`):** In this mode, the verdict is collapsed to a
 binary decision: "supported" (verdict=SUPPORTS) vs "not supported" (verdict=
 REFUTES or UNKNOWN). This matches HalluMix's binary label. The 3-way verdict
@@ -432,8 +536,7 @@ mechanism:
   claim; the CSV records `demoted=1`.
 
 **Known limitations / future work:**
-- **Same extraction bottleneck as FEVER** — manual/LLM-dependent, no automated
-  backend. The 12-claim sample was hand-extracted.
+- **Same extraction bottleneck as FEVER** — manual/LLM-dependent, no automated backend. The 12-claim sample now has stored extraction and template artifacts (`extracted_claims.json`, `hallumix_template_sources.json`, `template/`), but extraction stays LLM/manual.
 - **Distractor sensitivity** — HalluMix deliberately mixes irrelevant document
   chunks. If a distractor happens to contain a fact matching the query, the
   verifier falsely reports SUPPORTS (the h009 case). On this sample the rule-1

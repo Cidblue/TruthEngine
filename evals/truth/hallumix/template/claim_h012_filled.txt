@@ -1,0 +1,18 @@
+META:
+source_file: claim_h012_source.txt
+extractor: LLM template fill (fresh HalluMix extraction 2027-01-01)
+date: 2027-01-01
+overall_confidence: medium
+
+ENTITIES:
+Bradley
+candidate
+
+TIMES:
+
+SOURCES:
+HalluMix_h012
+
+CLAIMS:
+PresidentialCandidate | Bradley | - | - | 0 | n | high
+HasAppeal | Bradley | candidate | - | 0 | n | high

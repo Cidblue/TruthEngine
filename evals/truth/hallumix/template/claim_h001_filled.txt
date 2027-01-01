@@ -1,0 +1,18 @@
+META:
+source_file: claim_h001_source.txt
+extractor: LLM template fill (fresh HalluMix extraction 2027-01-01)
+date: 2027-01-01
+overall_confidence: medium
+
+ENTITIES:
+Older men
+bar
+
+TIMES:
+
+SOURCES:
+HalluMix_h001
+
+CLAIMS:
+Drinking | Older men | - | - | 0 | n | high
+At | Older men | bar | - | 0 | n | high

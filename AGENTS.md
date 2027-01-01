@@ -99,7 +99,7 @@ tools/      Layer 3 Python tooling (truth_ingest.py, truth_extract_*.py, truth_f
 docs/       Design docs (TruthEngine_Design.md, Truth_Algorithm_Feasibility.md, TruthEngine_Pipelines.md, TruthEngine_Outpoint_Pluspoint_Nuance.md, TruthEngine_Manifest.md)
 evals/truth/ Program record + sem_synonymy_data.tsv training data
 skills/     Data Series evaluation skills + ai_hero_skills C adaptations
-resources/data/ Runtime assets — DataSeries(mostly cleaned).txt (canonical source document, never altered)
+resources/data/ Runtime assets — DataSeries(mostly cleaned).txt (canonical source document, never altered), lexicon.tl (word-level lexicon)
 build.bat   Direct gcc build script (no premake needed)
 ```
 
@@ -125,10 +125,11 @@ All four compile commands are in `build.bat`.
 - Layer 1 includes nothing from Layers 2–3.
 
 ## Verification
-- `bin_truth_engine_test.exe` — engine acceptance tests (target: 340/340; current run 2026-12-31; see `evals/current/TruthEngine_Program.md` for authoritative stats)
+- `bin_truth_engine_test.exe` — engine acceptance tests (target: 372/372; current run 2027-01-01; see `evals/current/TruthEngine_Program.md` for authoritative stats)
 - `bin_truth_verify.exe` — claim verification runner (Target D); FEVER accuracy authoritative source: `evals/current/TruthEngine_Program.md` (single authoritative stats source; current receipt: FEVER 23/60 (38.33%), blind extraction, run 2026-12-31; 58/60 was the superseded label-aware baseline)
 - `bin_sem_synonymy_test.exe` — semantic-synonymy service tests
 - `python tools/doc_check.py` — doc-stat drift check: prints only current-state doc lines whose numbers disagree with the real sources; exit 0 = clean (use `--no-engine` to skip the slow engine test run)
+- `python tools/test_atom_inputs.py` — persistent atom-input and Target 4 template regression tests
 
 ## Session Start Requirements
 
@@ -152,6 +153,8 @@ Before starting any work in a new session, the agent MUST:
 
 **Verdict derivation is findings-first (Sep 20–21, 2026):** `truth_engine_derive_verdict_ex()` derives every verdict from the audit’s findings. Claim-side Falsehood / Contrary Facts / Omitted Data decide REFUTES/UNKNOWN when they fire; when detectors decline, the verdict rests on evidence geometry with the decline NAMED.
 
+**Generated KBs are never hand-edited (standing rule, 2027-01-01):** `.tl` KB files are build outputs, not source files. Change the Layer 3 source (`extracted_claims.json`, a filled template, or an input CSV/JSON) or the emitter, then regenerate through the pipeline (`truth_fever.py emit`, `truth_hallumix.py emit`, `truth_ingest.py`, or `truth_extract_validate.py`). Never patch a `.tl` KB file directly, and never post-process emitted `.tl` text.
+
 Data Series Skill 9 is active during all sessions as a continuous background process.
 
 ## Skills
@@ -171,7 +174,7 @@ Source of this copy: `d:\C++\Dev\HoloVecSumMem` (files copied, not moved — ori
 | `tools/AGENTS.md` | Layer 3 Python tooling | truth_ingest.py, truth_fever.py, truth_hallumix.py, and other .py tools; .tl/CSV/JSON communication contract |
 | `docs/AGENTS.md` | Design documentation | TruthEngine_Design.md, pipelines, manifest, nuance docs; architectural decisions |
 | `evals/AGENTS.md` | Evaluation data and program record | TruthEngine_Program.md, bench results, sem_synonymy_data.tsv, label CSVs |
-| `resources/data/AGENTS.md` | Runtime assets | DataSeries(mostly cleaned).txt (canonical, never altered); Harness-Loop-Graph-Essay.md |
+| `resources/data/AGENTS.md` | Runtime assets | DataSeries(mostly cleaned).txt (canonical, never altered); Harness-Loop-Graph-Essay.md; lexicon.tl (word-level lexicon, Target 2) |
 | `skills/AGENTS.md` | Data Series evaluation skills | skills/01_ through skills/23_; evaluation methodology |
 | `skills/ai_hero_skills/AGENTS.md` | AI Hero skill adaptations | 27 skills in six groups (01-getting-started through 06-reference) |
 | `docs/memory/AGENTS.md` | Project memory manager | CURRENT_STATUS.md, Ideal_Scene.md, outpoint_exemplars.md, TruthEngine_Meta_Evaluation.md |

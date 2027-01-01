@@ -28,19 +28,32 @@ Template format (filled by an LLM or human):
     ExpectedWindow / SameAs rows and EntityClass membership — emitted as
     declarations with no Prov rows, so a free-text source is auditable on
     the same dimensions a structured export is
-  - a CLAIMS section: one claim per line,
+  - a CLAIMS section (legacy v1): one claim per line,
         RELATION | arg1 | arg2 | TIME_REF | SOURCE_REF | negated? | confidence
-                 [| END_REF [| time_prov_only]]
+                 [| END_REF [| time_prov_only [| modifier]]]
     where TIME_REF/SOURCE_REF/END_REF index the TIMES/SOURCES lists
     (0-based) and negated?/time_prov_only are y/n. Lines beginning with #
     are comments.
+  - an optional SENSES section (word meanings): `WORD | SENSE_ID | GLOSS`.
+    Any word can declare more than one meaning; ATOMS reference one declared
+    sense that matches the atom PRED. No fixed word or homonym list.
+  - an optional ATOMS section (v2 word-level claim atoms): one atom per line,
+        PRED | ARITY | SLOTS | TIME | MODS | SENSE | SOURCE_REF | NEGATED | CONFIDENCE | CONTEXT
+    where PRED is one lemma word, SLOTS is `label=value;...` (non-time slots),
+    TIME is the time-slot value/tense/date, MODS is `PRED@slot=value;...`,
+    SENSE is an optional word-sense id or `-` (required when the word has
+    multiple declared senses), and CONTEXT is the source sentence kept with
+    the record. ATOMS and CLAIMS can be mixed.
 
-The validator rejects unknown refs, arity problems, bad confidence values,
-malformed declarations, and missing sections — with clear per-line errors —
-and writes a rejection report alongside the output. The source's own text
-can be attached for the grounding check with
-`--doc-texts <file.txt>`. IDs follow first-mention order (entities and
-sources) or chronology (parseable times) — see each section's instructions.
+The LLM role is lexicographer: it proposes tokens, lemmas, classes, senses,
+and roles from context. It never outputs a verdict and never sees gold or
+evaluation labels. The validator rejects unknown refs, fused predicate names,
+arity problems, multi-word slot values, bad confidence values, malformed
+declarations, and missing sections — with clear per-line errors — and writes
+a rejection report alongside the output. The source's own text can be attached
+for the grounding check with `--doc-texts <file.txt>`. IDs follow first-mention
+order (entities and sources) or chronology (parseable times) — see each
+section's instructions.
 """
 
 import os
@@ -57,6 +70,11 @@ TEMPLATE_HEADER = """\
 # LLM-agnostic. Instructions per section are inline (lines starting
 # with ## INSTRUCTIONS). Delete the instruction blocks when done.
 # ==================================================================
+
+## LLM ROLE — LEXICOGRAPHER
+## The LLM proposes tokens, lemmas, classes, senses, and roles from context.
+## It never outputs a verdict and never sees gold or evaluation labels.
+## Use one-word predicate lemmas; put prepositions and roles in named slots.
 
 META:
 source_file: {source_file}
@@ -166,6 +184,19 @@ DECLARATIONS:
 CLASSES:
 # name | class
 
+## INSTRUCTIONS — SENSES (optional; use for every word with more than one meaning)
+## Declare each word meaning, one per line: WORD | SENSE_ID | GLOSS
+##   WORD      predicate lemma word as used in ATOMS, one word.
+##   SENSE_ID  identifier for the chosen meaning; unique across this template.
+##   GLOSS     short meaning note (one word/underscore, e.g. unit_of_time).
+## A word with more than one meaning gets one row per meaning with different
+## SENSE_IDs. Any word can be declared; there is no fixed word list. In ATOMS,
+## SENSE must name a declared row whose WORD matches PRED. If a word has more
+## than one declared sense, an atom must choose one in SENSE.
+
+SENSES:
+# WORD | SENSE_ID | GLOSS
+
 ## INSTRUCTIONS — CLAIMS
 ## One claim per line, fields separated by " | ":
 ##   RELATION | arg1 | arg2 | TIME_REF | SOURCE_REF | negated | confidence
@@ -192,6 +223,34 @@ CLASSES:
 
 CLAIMS:
 # RELATION | arg1 | arg2 | TIME_REF | SOURCE_REF | neg | confidence [| END_REF [| time_prov_only [| modifier]]]
+
+## INSTRUCTIONS — ATOMS (v2 word-level claim atoms; optional, can be mixed with CLAIMS)
+## One atom per line, fields separated by " | ":
+##   PRED | ARITY | SLOTS | TIME | MODS | SENSE | SOURCE_REF | NEGATED | CONFIDENCE | CONTEXT
+##   PRED       one predicate lemma word (e.g. Born, Work, Actress). Fused
+##              CamelCase names (IsActress, BornIn) are REJECTED.
+##   ARITY      integer slot count, including the time slot when the frame has one.
+##   SLOTS      non-time slots as label=value pairs joined by ";":
+##              "subject=janet_leigh" or "subject=steve_ditko;in=school".
+##              A slot value is ONE word (underscore allowed, e.g. new_york);
+##              a repeated label lists coordinated constants; "-" = absent.
+##   TIME       the time-slot value (tense word, date token) or "-" if absent.
+##   MODS       modifier conditions as PRED@slot=value joined by ";", or "-".
+##              Each modifier PRED is one word; slot value is one word.
+##   SENSE      optional word-sense identifier from SENSES (e.g. SENSE_MINUTE_01)
+##              or "-". Required when PRED has multiple declared senses; must
+##              belong to the PRED word.
+##   SOURCE_REF 0-based index into SOURCES, or "-".
+##   NEGATED    y (explicit negation) or n.
+##   CONFIDENCE high | medium | low.
+##   CONTEXT    the source sentence kept with the record (last field; may contain " | ").
+## The validator checks fused names, slot count vs arity, lexicon time frames,
+## multi-word slot values, and sense references against SENSES. The LLM never
+## outputs a verdict or sees gold labels.
+## Max {max_claims} claims across CLAIMS and ATOMS.
+
+ATOMS:
+# PRED | ARITY | SLOTS | TIME | MODS | SENSE | SOURCE_REF | NEGATED | CONFIDENCE | CONTEXT
 """
 
 

@@ -14,7 +14,7 @@ _Last updated: Oct 13, 2026 (**MEMO §4 PATH 5 SHIPPED: Altered Importance on th
 
 ---
 
-**Current stats (2027-01-01):** engine tests 340/340; sem_synonymy 0 failures (202 terms); FEVER 23/60 (38.33%, blind extraction — 58/60 was the superseded label-aware baseline); HalluMix 11/12.
+**Current stats (2027-01-01):** engine tests 372/372; sem_synonymy 0 failures (202 terms); FEVER 23/60 (38.33%, blind extraction — 58/60 was the superseded label-aware baseline); HalluMix 11/12.
 
 ## Core files (Layer 1 — TL Framework)
 
@@ -33,11 +33,11 @@ file set, build recipe, and dependency contract — lives in
 | ------------------------------------- | ---------------------------------------------------- | ---------------------------- |
 | `include/truth_engine.h`              | Outpoint rule library, audit API, audit-time per-finding confidence; **#9 judging logic (Sep 18, 2026)**; **pluspoint layer (P5): scope marks + `truth_engine_set_scope_mark`, `TruthPluspointId`, `TruthScopeLog`, `truth_scope_*` queries; mark-log cap 512→2048 (B2, Sep 19, 2026)**; **findings-first derivation v2: `TruthVerdictDerivation` + `truth_engine_derive_verdict_ex()` + polarity-gated claim-side Falsehood (Sep 20–21, 2026)** | Phase B2 — DONE Aug 29, 2026; **all 14 detectors implemented (P2/P3, Sep 14–15, 2026); pluspoint layer P5, Sep 17, 2026; #9 semantics Sep 18, 2026; cap raise B2 Sep 19, 2026; findings-first v2 Sep 20–21, 2026** |
 | `include/sem_synonymy.h`              | Semantic-synonymy service                          | E2 v2 — DONE Sep 8, 2026     |
-| `src/truth_engine.c`                  | TruthEngine Layer 2 implementation (outpoint detectors, claim-side detectors, pluspoint layer, verdict derivation) | Split from header per `docs/Architecture_Report.md`; current |
+| `src/truth_engine.c`                  | TruthEngine Layer 2 implementation (outpoint detectors, claim-side detectors, pluspoint layer, verdict derivation, lexicon loader/lookup, claim atom key, word-level atom parser/matcher Target 5) | Split from header per `docs/Architecture_Report.md`; current; Target 5 Jan 1, 2027 |
 | `src/truth_bench.c`                   | Outpoint-injection benchmark harness; clean-corpus pluspoint block (P5); declaration conventions `EntityClass`/`SchemaArg1` (B1) + `MentionText` (B2) | Phase A — DONE Aug 28, 2026; **9 injector scenes (P3, Sep 15, 2026); clean-corpus pluspoints (P5, Sep 17, 2026); B1 Sep 18 / B2 Sep 19, 2026** |
-| `src/truth_engine_test.c`             | Truth engine acceptance tests                        | Phase B3 — DONE Aug 29, 2026; **340/340 checks (current run 2026-12-31; earlier 293/293 Oct 11, 2026, 313/313, 326/326)** — the count is the RUN's, not a frozen total: per-section breakdown in `include/AGENTS.md` + the program record's Log |
+| `src/truth_engine_test.c`             | Truth engine acceptance tests                        | Phase B3 — DONE Aug 29, 2026; **372/372 checks (current run 2027-01-01; earlier 352/352, 326/326, 313/313, 293/293)** — the count is the RUN's, not a frozen total: per-section breakdown in `include/AGENTS.md` + the program record's Log |
 | `src/tl_lang_test.c`                  | TL Language acceptance tests (280 checks) | Complete |
-| `src/truth_verify.c`                  | Claim-verification runner (Target D): 3-way verdict, E2 semantic fallback, **findings-first verdict derivation v2 (per-claim `basis`; fallback gated so it cannot undo a findings-decided verdict)**, E5 track records + Skill-12 tiers, pluspoint pass + density-by-tier (P5) | Target D — DONE Sep 6, 2026; **P4 Sep 15 / P5 Sep 17, 2026; findings-first v2 Sep 20–21, 2026** |
+| `src/truth_verify.c`                  | Claim-verification runner (Target D): 3-way verdict, E2 semantic fallback, **findings-first verdict derivation v2 (per-claim `basis`; fallback gated so it cannot undo a findings-decided verdict)**, E5 track records + Skill-12 tiers, pluspoint pass + density-by-tier (P5); Target 5 atom manifest columns and word-level atom matching with named declines | Target D — DONE Sep 6, 2026; **P4 Sep 15 / P5 Sep 17, 2026; findings-first v2 Sep 20–21, 2026; Target 5 Jan 1, 2027** |
 | `src/sem_synonymy.c`                  | Semantic-synonymy service implementation             | E2 v2 — DONE Sep 8, 2026     |
 | `src/sem_synonymy_test.c`          | Semantic-synonymy standalone tests                   | E2 v2 — DONE Sep 8, 2026     |
 
@@ -45,10 +45,11 @@ file set, build recipe, and dependency contract — lives in
 
 | File                              | Role                               | Status                       |
 | --------------------------------- | ---------------------------------- | ---------------------------- |
-| `tools/truth_ingest.py`           | CSV/JSON → .tl (+ declared-conventions / ordering flags) | Phase C1 — DONE Aug 30, 2026; conventions Sep 21 / ordering Sep 28, 2026 |
-| `tools/truth_extract_template.py` | Text → fill-in extraction template (declarations/classes sections; END_REF / time_prov_only claim fields; ORDERING instructions state the tightened rule) | Phase C2 — DONE Aug 30, 2026; conventions Sep 23 / ordering Sep 28, 2026 |
-| `tools/truth_extract_validate.py` | Filled template → validated .tl (same declaration AND ordering resolvers as C1; `--doc-texts`) | Phase C2 — DONE Aug 30, 2026; conventions Sep 23 / ordering Sep 28, 2026 |
-| `tools/truth_fever.py`            | FEVER JSONL → .tl (download / sample / resolve / emit + E3 contradiction mining + ProvTime mining) | Phase D — DONE (Sep 2026)    |
+| `tools/truth_ingest.py`           | CSV/JSON → .tl (+ declared-conventions / ordering flags; atom schema + `--atom-manifest` with optional `sense` column) | Phase C1 — DONE Aug 30, 2026; conventions Sep 21 / ordering Sep 28, 2026; Target 3/5 Jan 1, 2027 |
+| `tools/truth_extract_template.py` | Text → fill-in extraction template (declarations/classes/ordering; legacy CLAIMS; ATOMS v2 word-level atom fields, data-driven SENSES rows, and LLM lexicographer role, Target 4) | Phase C2 — DONE Aug 30, 2026; conventions Sep 23 / ordering Sep 28, 2026; Target 4 Jan 1, 2027 |
+| `tools/truth_extract_validate.py` | Filled template → validated .tl (same declaration AND ordering resolvers as C1; `--doc-texts`; ATOMS v2 via shared atom checks and SENSES validation, Target 4) | Phase C2 — DONE Aug 30, 2026; conventions Sep 23 / ordering Sep 28, 2026; Target 4 Jan 1, 2027 |
+| `tools/test_atom_inputs.py` | Persistent regression tests for accepted atom input forms and the Target 4 template atom contract | Target 4 — Jan 1, 2027 |
+| `tools/truth_fever.py`            | FEVER JSONL → .tl (download / sample / resolve / emit + E3 contradiction mining + ProvTime mining); `words-manifest` emits the Target 6 word-level claim manifest | Phase D — DONE (Sep 2026); Target 6 Jan 1, 2027 |
 | `tools/truth_hallumix.py`         | HalluMix parquet → .tl (download / sample / emit)  | Phase D — DONE (Sep 6, 2026) |
 | `tools/gen_sem_synonymy_data.py`  | Semantic-synonymy training-TSV generator (corpus of record) | E2 v2 — DONE (Sep 8, 2026; WordNet merge Sep 11, 2026) |
 | `tools/truth_fever_mine_pairs.py` | Label-free FEVER paraphrase-pair miner (report-only) | E2 v2 — DONE (Sep 8, 2026)   |
@@ -60,6 +61,7 @@ file set, build recipe, and dependency contract — lives in
 | File                                | Role                                                                                  |
 | ----------------------------------- | ------------------------------------------------------------------------------------- |
 | `evals/truth/sem_synonymy_data.tsv` | Semantic-synonymy training pairs (`term_a\tterm_b\tlabel`) — trained IN-PROCESS by `bin_truth_verify.exe` and `bin_sem_synonymy_test.exe`; corpus of record is `tools/gen_sem_synonymy_data.py`. Without it the E2 v2 relation kernel silently degrades to bigram-Dice only |
+| `resources/data/lexicon.tl` | Word-level lexicon (program Target 2): word forms/lemmas/classes, senses, predicate frames, slots, prepositions, modifiers, noun hypernyms, compounds, temporal words; includes `MINUTE` and `READ` frames for sense tests. Loaded through the existing TL parser by `truth_lexicon_load()` into its own `TlKB`; queried by the Target 5 atom matcher |
 
 ## Docs
 
@@ -103,6 +105,14 @@ gcc -O2 -Wall -Wextra -Iinclude -o bin_sem_synonymy_test.exe src/sem_synonymy_te
 ## Data artifacts (regenerable, not part of the manifest core)
 
 - `evals/truth/` — benchmark corpora, ground-truth labels, result CSVs
+- `evals/truth/words_sample/manifest.tsv` (+ source `claims.json`) — program
+  Target 3 sample manifest for the 12 Target 1 claims: 12 rows with single-word
+  predicates, `arity`, named `slots`, `time`, and `mods` (extended schema, no
+  CamelCase predicate). Regenerate with
+  `python tools/truth_ingest.py --atom-manifest evals/truth/words_sample/claims.json evals/truth/words_sample/manifest.tsv`.
+- `evals/truth/atom_template/homonym_example_{source,filled}.txt` → `homonym_example.tl` — Target 4 worked homonym example of the general `SENSES` mechanism (`WORD | SENSE_ID | GLOSS` for any word; here `Minute` senses `SENSE_MINUTE_01`/`_02`, `Read` senses `SENSE_READ_01`/`_02`). Regenerate with `python tools/truth_extract_validate.py evals/truth/atom_template/homonym_example_filled.txt evals/truth/atom_template/homonym_example.tl`.
+- `evals/truth/fever/manifest_words.tsv` + `verify_results_words.csv` + `verify_summary_words.txt` — Target 6 word-manifest receipts: 12 atom rows from the Target 1 sample (`conversion=converted`), 48 legacy rows (`conversion=not_yet_converted`); word-manifest result 22/60 (legacy baseline 23/60). Regenerate with `python tools/truth_fever.py words-manifest` then `bin_truth_verify.exe evals/truth/fever/manifest_words.tsv evals/truth/fever/verify_results_words.csv evals/truth/fever/verify_summary_words.txt`; report `docs/memory/eval_target14_words_20270101.md`.
+- `evals/truth/hallumix/extracted_claims.json` + `hallumix_template_sources.json` + `template/claim_h00N_{source,filled}.txt` — reproducible 12-claim HalluMix extraction artifacts (2027-01-01). Adapter path: download `hallumix.parquet`, then `python tools/truth_hallumix.py emit --extracted evals/truth/hallumix/extracted_claims.json`; verify with `bin_truth_verify.exe --binary`. Template path: validate each filled template with `python tools/truth_extract_validate.py`.
 - `evals/truth/demo/conventions_demo_template_filled.txt` →
   `conventions_demo_template.tl` (+ `conventions_demo_template_manifest.tsv`)
   — the Phase C2 twin of the conventions demo (Sep 23, 2026): the same corpus

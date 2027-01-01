@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Date: 2026-12-04
 # Created: 2026-12-04
-# Revised: 2026-12-04
+# Revised: 2027-01-01
 """
 truth_fever.py — TruthEngine Target D: FEVER external benchmark adapter.
 
@@ -48,6 +48,7 @@ Stdlib only. Run from the project root (paths relative to CWD).
 """
 
 import argparse
+import csv
 import io
 import json
 import os
@@ -60,6 +61,8 @@ import zipfile
 from truth_ingest import (
     emit_tl, mint_ids, normalize_relation, validate_records,
     load_declarations, resolve_declarations, auto_generate_declarations,
+    validate_atom_record, is_fused_camel, IngestError,
+    normalize_atom_constant,
 )
 from truth_ingest import relation_key, resolve_pair
 
@@ -560,7 +563,10 @@ def cmd_emit(args):
     for ev in subset_ev:
         claim_text_map[str(ev.get("id", ""))] = ev.get("claim", "")
 
-    os.makedirs(KB_DIR, exist_ok=True)
+    kb_dir = getattr(args, "kb_dir", None) or KB_DIR
+    manifest_out = getattr(args, "manifest_out", None) or MANIFEST
+    atom_evidence = bool(getattr(args, "atom_evidence", False))
+    os.makedirs(kb_dir, exist_ok=True)
 
     rows = []
     n_mined_total = 0
@@ -590,15 +596,40 @@ def cmd_emit(args):
         # mentions them (the NEI / partial-evidence cases).
         records = []
         for ev in c.get("evidence", []):
-            records.append({
-                "line": len(records) + 1,
-                "rel_raw": ev["relation"],
-                "mod_raw": ev.get("modifier"),
-                "args": [str(a) for a in ev["args"]],
-                "time": ev.get("time"),
-                "source": ev.get("source"),
-                "neg": bool(ev.get("neg", False)),
-            })
+            atom_src = ev.get("atom") if isinstance(ev.get("atom"), dict) \
+                else ev
+            has_atom = any(atom_src.get(k) not in (None, "")
+                           for k in ("pred", "arity", "slots", "mods"))
+            if "relation" not in ev:
+                # Atom-only evidence record: part of the atom KB only; the
+                # legacy KB keeps the exact legacy evidence list.
+                if not (atom_evidence and has_atom):
+                    continue
+                ev_rec = {
+                    "line": len(records) + 1,
+                    "rel_raw": "",
+                    "mod_raw": ev.get("modifier"),
+                    "args": [],
+                    "time": ev.get("time"),
+                    "source": ev.get("source"),
+                    "neg": bool(ev.get("neg", False)),
+                }
+            else:
+                ev_rec = {
+                    "line": len(records) + 1,
+                    "rel_raw": ev["relation"],
+                    "mod_raw": ev.get("modifier"),
+                    "args": [str(a) for a in ev["args"]],
+                    "time": ev.get("time"),
+                    "source": ev.get("source"),
+                    "neg": bool(ev.get("neg", False)),
+                }
+            if atom_evidence and has_atom:
+                for k in ("pred", "arity", "slots", "time", "mods",
+                          "sense", "context"):
+                    if k in atom_src:
+                        ev_rec[k] = atom_src.get(k)
+            records.append(ev_rec)
 
         # E3: mine negated/contradicting evidence from the raw sentence pool.
         mined = _mine_contradictions(c, subset_ev)
@@ -720,7 +751,7 @@ def cmd_emit(args):
                  "EntityClass(T2018_06, time).\n"
                  "SourceTime(AcqFEVER, T2018_06).\n\n")
 
-        kb_rel = os.path.join(FEVER_DIR, "kb", f"claim_{c['id']}.tl")
+        kb_rel = os.path.join(kb_dir, f"claim_{c['id']}.tl")
         with open(kb_rel, "w", encoding="utf-8") as f:
             f.write(text)
 
@@ -736,14 +767,262 @@ def cmd_emit(args):
                      "1" if q_neg else "0", gold,
                      claim_text])
 
-    with open(MANIFEST, "w", encoding="utf-8", newline="") as f:
+    with open(manifest_out, "w", encoding="utf-8", newline="") as f:
         f.write("claim_id\tkb_path\trel\tmodifier\targ1\targ2\tfunctional\tneg\tgold\tclaim_text\n")
         for r in rows:
             f.write("\t".join(r) + "\n")
-    print(f"emitted {len(rows)} claim KBs -> {KB_DIR}/ and manifest -> {MANIFEST}")
+    print(f"emitted {len(rows)} claim KBs -> {kb_dir}/ and manifest -> {manifest_out}")
     print(f"E3: mined {n_mined_total} negated contradiction(s) from the raw sentence pool")
     print(f"E3.5 scope c part 2: attached {n_mined_times_total} provenance ProvTime "
           f"row(s) (sole-date sentence-pool attribution)")
+    return 0
+
+
+# ------------------------------------------------------------------ #
+# word-level claim manifest (program Target 6)
+# ------------------------------------------------------------------ #
+
+WORDS_SAMPLE = os.path.join("evals", "truth", "words_sample", "claims.json")
+WORDS_TEMPLATE = os.path.join("evals", "truth", "words_sample", "template_48_filled.txt")
+WORDS_EXTRACTED = os.path.join("evals", "truth", "words_sample", "claims_remaining48.json")
+WORDS_MANIFEST = os.path.join(FEVER_DIR, "manifest_words.tsv")
+WORDS_HEADER = ("claim_id\tkb_path\trel\tmodifier\targ1\targ2\tfunctional"
+                "\tneg\tgold\tclaim_text\tpred\tarity\tslots\ttime\tmods"
+                "\tsense\tconversion\n")
+
+
+def claim_word_stats(rows):
+    """Count fused relation keys and multi-word modifiers in manifest rows."""
+    rels = {str(r.get("rel", "")).strip() for r in rows}
+    rels.discard("")
+    fused = sorted(k for k in rels if is_fused_camel(k))
+    mods = {str(r.get("modifier", "")).strip() for r in rows}
+    mods.discard("")
+    multi = sorted(k for k in mods if " " in k)
+    return {"rows": len(rows), "distinct_rel": len(rels),
+            "fused_rel": len(fused), "fused_names": fused,
+            "multi_mod": len(multi), "multi_names": multi}
+
+
+def _atom_manifest_row(base, item):
+    """Build a converted manifest row from the Target 1 atom sample."""
+    atom = dict(item)
+    atom["claim_id"] = str(base["claim_id"])
+    atom["kb_path"] = base["kb_path"]
+    atom["functional"] = base["functional"]
+    atom["neg"] = base["neg"]
+    atom["gold"] = base["gold"]
+    atom["claim_text"] = base["claim_text"]
+    errs = validate_atom_record(atom)
+    if errs:
+        raise SystemExit(f"claim {base['claim_id']}: atom sample invalid: {errs[0]}")
+    slots = atom["slots_parsed"]
+    labels = [lab for lab, _ in slots]
+    noncore = [lab for lab in labels if lab not in ("subject", "object", "time")]
+    rel = atom["pred_norm"]
+    modifier = noncore[0] if noncore else ""
+    arg1 = slots[0][1] if slots else "-"
+    arg2 = slots[1][1] if len(slots) > 1 else "-"
+    slots_s = ";".join(f"{lab}={val}" for lab, val in slots) if slots else "-"
+    mods_s = (";".join(f"{p}@{s}={v}" for p, s, v in atom["mods_parsed"])
+              if atom["mods_parsed"] else "-")
+    return [str(base["claim_id"]), base["kb_path"], rel, modifier,
+            arg1, arg2, str(base["functional"]), str(base["neg"]),
+            str(base["gold"]), base["claim_text"],
+            atom["pred_norm"], str(atom["arity_int"]), slots_s,
+            atom["time_norm"] if atom["time_norm"] is not None else "-",
+            mods_s, str(item.get("sense") or "-"), "converted"]
+
+
+def _coord_split_items(item, split):
+    """Expand a coordinated claim slot into one item per slot value.
+
+    With split=True, the first slot label that carries more than one
+    distinct value (Mary-Kate Olsen and Ashley Olsen -> subject twice) is
+    split into one row per value. Modifier conditions on the split label
+    are kept only for their own value. Output rows share the claim_id.
+    """
+    if not split or not isinstance(item.get("slots"), str):
+        return [item]
+    pairs = []
+    for part in item["slots"].split(";"):
+        if "=" in part:
+            lab, val = part.split("=", 1)
+            pairs.append((lab.strip(), val.strip()))
+    if not pairs:
+        return [item]
+    counts = {}
+    for lab, val in pairs:
+        counts.setdefault(lab, []).append(val)
+    repeated = next((lab for lab, vals in counts.items()
+                     if len(set(vals)) > 1), None)
+    if repeated is None:
+        return [item]
+    out = []
+    for val in dict.fromkeys(counts[repeated]):
+        new_slots = []
+        placed = False
+        for lab, v in pairs:
+            if lab == repeated:
+                if not placed:
+                    new_slots.append((lab, val))
+                    placed = True
+            else:
+                new_slots.append((lab, v))
+        new_item = dict(item)
+        new_item["slots"] = ";".join(f"{l}={v}" for l, v in new_slots)
+        mods = item.get("mods")
+        if isinstance(mods, str) and mods.strip() not in ("-", ""):
+            kept = []
+            for part in mods.split(";"):
+                if not part.strip():
+                    continue
+                key, _, mval = part.partition("=")
+                if "@" in key:
+                    mlab = key.split("@", 1)[1].strip()
+                    if mlab == repeated and mval.strip() != val:
+                        continue
+                kept.append(part)
+            new_item["mods"] = ";".join(kept) if kept else "-"
+        out.append(new_item)
+    return out
+
+
+def cmd_words_template(args):
+    """Validate a filled ATOMS template as claim atoms and write claims JSON.
+
+    Uses the Target 4 lexicographer extraction contract fields and the
+    shared atom validation (fused-name, slot count, lexicon frame checks).
+    Claim atoms are manifest rows, not evidence facts, so no .tl is emitted
+    (the evidence emitter's arity>2 gate stays unchanged). Each ATOMS line
+    starts its CONTEXT with `[claim <id>]` so the row maps to a FEVER claim.
+    """
+    import truth_extract_validate as tev
+    with open(args.template, encoding="utf-8") as f:
+        text = f.read()
+    sections = tev.parse_template(text)
+    errors = []
+    for sec in ("META", "ENTITIES", "TIMES", "SOURCES", "ATOMS"):
+        if sec not in sections:
+            errors.append(f"missing section {sec}:")
+    if errors:
+        raise SystemExit("words-template: " + "; ".join(errors))
+    entities = {}
+    for _, s in tev.section_items(sections["ENTITIES"]):
+        try:
+            entities[normalize_atom_constant(s)] = s.strip()
+        except IngestError:
+            pass
+    if not tev.section_items(sections["SOURCES"]):
+        errors.append("SOURCES: list is empty")
+    items = []
+    seen = set()
+    for ln, s in tev.section_items(sections["ATOMS"]):
+        parts = [p.strip() for p in s.split("|", 9)]
+        if len(parts) != 10:
+            errors.append(f"line {ln}: expected 10 fields, got {len(parts)}")
+            continue
+        (pred_raw, arity_raw, slots_raw, time_raw, mods_raw, sense_raw,
+         sref, neg, conf, context) = parts
+        m = re.match(r"^\[claim (\d+)\]\s*(.+)$", context)
+        if not m:
+            errors.append(f"line {ln}: CONTEXT must start with [claim <id>]")
+            continue
+        cid = m.group(1)
+        if cid in seen:
+            errors.append(f"line {ln}: duplicate claim id {cid}")
+            continue
+        if not context:
+            errors.append(f"line {ln}: context sentence is required")
+        if neg.lower() not in ("y", "n"):
+            errors.append(f"line {ln}: neg field {neg!r} must be y or n")
+        if conf.lower() not in ("high", "medium", "low"):
+            errors.append(f"line {ln}: confidence {conf!r} must be high|medium|low")
+        rec = {"line": ln, "pred": pred_raw, "arity": arity_raw,
+               "slots": slots_raw, "time": time_raw, "mods": mods_raw}
+        for msg in validate_atom_record(rec):
+            errors.append(f"line {ln}: {msg}")
+        if rec.get("slots_parsed") is None:
+            continue
+        for lab, val in rec["slots_parsed"]:
+            if val != "-" and val not in entities:
+                errors.append(f"line {ln}: slot {lab} value {val!r} not in ENTITIES")
+        seen.add(cid)
+        slots_s = ";".join(f"{l}={v}" for l, v in rec["slots_parsed"]) or "-"
+        mods_s = (";".join(f"{p}@{l}={v}" for p, l, v in rec["mods_parsed"])
+                  if rec["mods_parsed"] else "-")
+        items.append({"claim_id": cid, "pred": rec["pred_norm"],
+                      "arity": rec["arity_int"], "slots": slots_s,
+                      "time": rec["time_norm"] if rec["time_norm"] is not None else "-",
+                      "mods": mods_s,
+                      "sense": sense_raw if sense_raw not in ("", "-") else "-",
+                      "context": m.group(2)})
+    if errors:
+        raise SystemExit("words-template: " + "\n".join(errors))
+    with open(args.out, "w", encoding="utf-8") as f:
+        json.dump(items, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    print(f"claim atoms -> {args.out} ({len(items)} rows from {args.template})")
+    return 0
+
+
+def cmd_words_manifest(args):
+    """Emit all FEVER claims: atom rows where the sample supports it.
+
+    Converted rows come from the Target 1 word-level sample and any
+    --extra-sample files (Target 4 template extraction); the rest keep
+    the legacy schema columns and carry conversion=not_yet_converted.
+    With --split-coordination a repeated claim slot is expanded into one
+    atom row per value (atom target only; shared claim_id).
+    """
+    split_coord = bool(getattr(args, "split_coordination", False))
+    sample = {}
+    for spath in [args.sample] + list(getattr(args, "extra_sample", None) or []):
+        with open(spath, encoding="utf-8") as f:
+            for c in json.load(f):
+                cid = str(c["claim_id"])
+                if cid in sample:
+                    raise SystemExit(f"duplicate atom sample for claim {cid}: {spath}")
+                sample[cid] = c
+    with open(args.manifest, encoding="utf-8", newline="") as f:
+        base_rows = list(csv.DictReader(f, delimiter="\t"))
+    out = []
+    converted = 0
+    converted_rows = []
+    for base in base_rows:
+        item = sample.get(str(base["claim_id"]))
+        if item is not None:
+            for one in _coord_split_items(item, split_coord):
+                row = _atom_manifest_row(base, one)
+                converted += 1
+                converted_rows.append(dict(zip(WORDS_HEADER.rstrip("\n").split("\t"), row)))
+                out.append(row)
+        else:
+            row = [base.get("claim_id", ""), base.get("kb_path", "-"),
+                   base.get("rel", ""), base.get("modifier", ""),
+                   base.get("arg1", "-"), base.get("arg2", "-"),
+                   base.get("functional", "0"), base.get("neg", "0"),
+                   base.get("gold", ""), base.get("claim_text", ""),
+                   "-", "-", "-", "-", "-", "-", "not_yet_converted"]
+            out.append(row)
+    with open(args.out, "w", encoding="utf-8", newline="") as f:
+        f.write(WORDS_HEADER)
+        for row in out:
+            f.write("\t".join(row) + "\n")
+    before = claim_word_stats(base_rows)
+    after_rows = [dict(zip(WORDS_HEADER.rstrip("\n").split("\t"), r)) for r in out]
+    after = claim_word_stats(after_rows)
+    conv_stats = claim_word_stats(converted_rows)
+    print(f"word manifest -> {args.out} ({len(out)} rows; {converted} converted, "
+          f"{len(out) - converted} not_yet_converted)")
+    print("before: rows=%d distinct_rel=%d fused_rel=%d multi_mod=%d"
+          % (before["rows"], before["distinct_rel"], before["fused_rel"],
+             before["multi_mod"]))
+    print("after:  rows=%d distinct_rel=%d fused_rel=%d multi_mod=%d"
+          % (after["rows"], after["distinct_rel"], after["fused_rel"],
+             after["multi_mod"]))
+    print("converted only: rows=%d fused_rel=%d multi_mod=%d"
+          % (conv_stats["rows"], conv_stats["fused_rel"], conv_stats["multi_mod"]))
     return 0
 
 
@@ -769,6 +1048,34 @@ def main(argv=None):
     e.add_argument("--extracted", default=os.path.join(FEVER_DIR, "extracted_claims.json"))
     e.add_argument("--declarations", default=None,
                    help="CSV/JSON file of convention declarations")
+    e.add_argument("--kb-dir", default=KB_DIR,
+                   help="output directory for .tl KBs (default: %(default)s)")
+    e.add_argument("--manifest-out", default=MANIFEST,
+                   help="output manifest path (default: %(default)s)")
+    e.add_argument("--atom-evidence", action="store_true",
+                   help="map atom fields on evidence records through the "
+                        "shared atom mapper (default: legacy records only)")
+
+    w = sub.add_parser("words-manifest",
+                       help="emit FEVER manifest with Target 1 atom rows")
+    w.add_argument("--sample", default=WORDS_SAMPLE,
+                   help="Target 1 word-level atom sample JSON")
+    w.add_argument("--extra-sample", action="append", default=[],
+                   help="additional claim-atom JSON (for example from words-template)")
+    w.add_argument("--manifest", default=MANIFEST,
+                   help="legacy FEVER manifest to extend")
+    w.add_argument("--out", default=WORDS_MANIFEST,
+                   help="output extended manifest")
+    w.add_argument("--split-coordination", action="store_true",
+                   help="expand a repeated claim slot (coordination) into one "
+                        "atom row per value (atom target only; shared claim_id)")
+
+    wt = sub.add_parser("words-template",
+                        help="validate a filled ATOMS template as claim atoms -> JSON")
+    wt.add_argument("--template", default=WORDS_TEMPLATE,
+                    help="filled Target 4 ATOMS template for FEVER claims")
+    wt.add_argument("--out", default=WORDS_EXTRACTED,
+                    help="output claim-atom JSON")
 
     args = p.parse_args(argv)
     return {
@@ -776,6 +1083,8 @@ def main(argv=None):
         "sample": cmd_sample,
         "resolve": cmd_resolve,
         "emit": cmd_emit,
+        "words-manifest": cmd_words_manifest,
+        "words-template": cmd_words_template,
     }[args.cmd](args)
 
 

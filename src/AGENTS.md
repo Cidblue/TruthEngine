@@ -10,10 +10,10 @@ Contains the Layer 2 C source files that implement the Truth Engine: outpoint de
 
 ## Ownership
 
-- `truth_engine.c` — TruthEngine Layer 2 implementation (all outpoint detectors, claim-side detectors, pluspoint layer, verdict derivation)
-- `truth_verify.c` — Claim verification runner (Target D): 3-way verdict, E2 semantic fallback, findings-first derivation; `--disable "<outpoint name>"` leave-one-out mask (Target 11)
+- `truth_engine.c` — TruthEngine Layer 2 implementation (all outpoint detectors, claim-side detectors, pluspoint layer, verdict derivation, word-level lexicon loader/lookup, claim atom canonical key `truth_atom_key()` Target 3, atom parser/matcher `truth_atom_parse_fields()`/`truth_atom_match()` Target 5)
+- `truth_verify.c` — Claim verification runner (Target D): 3-way verdict, E2 semantic fallback, findings-first derivation; `--disable "<outpoint name>"` leave-one-out mask (Target 11); relation pair key delegates to `truth_atom_key()` (Target 3); atom manifest columns + lexicon + named decline paths (Target 5)
 - `truth_bench.c` — Outpoint-injection benchmark harness; clean-corpus pluspoint block
-- `truth_engine_test.c` — Truth engine acceptance tests (340 checks)
+- `truth_engine_test.c` — Truth engine acceptance tests (372 checks)
 - `sem_synonymy.c` — Semantic-synonymy service implementation
 - `sem_synonymy_test.c` — Semantic-synonymy standalone tests
 - `tl_lang_test.c` — TL Language acceptance tests (280 checks)
@@ -33,7 +33,7 @@ Contains the Layer 2 C source files that implement the Truth Engine: outpoint de
 ## Verification
 
 - `build.bat` produces all four binaries: `bin_truth_bench.exe`, `bin_truth_engine_test.exe`, `bin_truth_verify.exe`, `bin_sem_synonymy_test.exe`
-- `bin_truth_engine_test.exe` passes 340/340
+- `bin_truth_engine_test.exe` passes 372/372
 - `bin_sem_synonymy_test.exe` passes with 0 failures
 
 ## Child DOX Index

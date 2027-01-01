@@ -32,7 +32,14 @@
           "args": ["Ditko", "Cartoonist and Illustrators School"],
           "time": null,
           "source": "Steve_Ditko",
-          "neg": false
+          "neg": false,
+          "atom": {
+            "pred": "Study",
+            "arity": 3,
+            "slots": "subject=steve_ditko;at=cartoonist_and_illustrators_school",
+            "time": "past",
+            "mods": "-"
+          }
         }
       ],
       "rules": []
@@ -73,7 +80,27 @@
           "args": ["The Sugarland Express", "San Antonio"],
           "time": null,
           "source": "The_Sugarland_Express",
-          "neg": false
+          "neg": false,
+          "atom": {
+            "pred": "Filmed",
+            "arity": 3,
+            "slots": "subject=sugarland_express;in=san_antonio",
+            "time": "past",
+            "mods": "-",
+            "context": "Other scenes were filmed in San Antonio, Live Oak, Floresville, Pleasanton, Converse and Del Rio, Texas."
+          }
+        },
+        {
+          "source": "The_Sugarland_Express",
+          "neg": false,
+          "atom": {
+            "pred": "Film",
+            "arity": 1,
+            "slots": "subject=sugarland_express",
+            "time": "-",
+            "mods": "-",
+            "context": "Other scenes were filmed in San Antonio, Live Oak, Floresville, Pleasanton, Converse and Del Rio, Texas."
+          }
         }
       ],
       "rules": []
@@ -132,7 +159,14 @@
           "args": ["Janet Leigh"],
           "time": null,
           "source": "Janet_Leigh",
-          "neg": false
+          "neg": false,
+          "atom": {
+            "pred": "Actress",
+            "arity": 2,
+            "slots": "subject=janet_leigh",
+            "time": "past",
+            "mods": "-"
+          }
         },
         {
           "relation": "Profession",
@@ -213,6 +247,30 @@
           "time": "1999",
           "source": "Sweet_and_Lowdown",
           "neg": false
+        },
+        {
+          "source": "Sean_Penn",
+          "neg": false,
+          "atom": {
+            "pred": "Actor",
+            "arity": 2,
+            "slots": "subject=sean_penn",
+            "time": "present",
+            "mods": "-",
+            "context": "He is known for his intense leading man roles in film."
+          }
+        },
+        {
+          "source": "Sean_Penn",
+          "neg": false,
+          "atom": {
+            "pred": "Film",
+            "arity": 1,
+            "slots": "subject=sean_penn",
+            "time": "-",
+            "mods": "-",
+            "context": "leading man roles in film"
+          }
         }
       ],
       "rules": []
@@ -261,7 +319,14 @@
           "args": ["Knicks", "Eastern Conference"],
           "time": null,
           "source": "New_York_Knicks",
-          "neg": false
+          "neg": false,
+          "atom": {
+            "pred": "Compete",
+            "arity": 3,
+            "slots": "subject=new_york_knicks;in=eastern_conference",
+            "time": "present",
+            "mods": "-"
+          }
         },
         {
           "relation": "MemberOf",
@@ -287,7 +352,15 @@
           "args": ["Mount Rushmore", "Gutzon Borglum"],
           "time": "1927 to 1941",
           "source": "Mount_Rushmore",
-          "neg": false
+          "neg": false,
+          "atom": {
+            "pred": "Build",
+            "arity": 3,
+            "slots": "subject=mount_rushmore;by=gutzon_borglum",
+            "time": "past",
+            "mods": "-",
+            "context": "The sculptor, Gutzon Borglum, named it the Shrine of Democracy, and oversaw the execution from 1927 to 1941 with the help of his son, Lincoln Borglum."
+          }
         },
         {
           "relation": "HelpedBy",
@@ -377,6 +450,30 @@
           "time": null,
           "source": "Danny_Brown",
           "neg": false
+        },
+        {
+          "source": "Danny_Brown",
+          "neg": false,
+          "atom": {
+            "pred": "Musician",
+            "arity": 2,
+            "slots": "subject=danny_brown",
+            "time": "present",
+            "mods": "-",
+            "context": "Daniel Dewan Sewell (born March 16, 1981), better known by his stage name Danny Brown, is an American rapper, songwriter and actor."
+          }
+        },
+        {
+          "source": "Danny_Brown",
+          "neg": false,
+          "atom": {
+            "pred": "American",
+            "arity": 2,
+            "slots": "subject=danny_brown",
+            "time": "present",
+            "mods": "-",
+            "context": "Daniel Dewan Sewell (born March 16, 1981), better known by his stage name Danny Brown, is an American rapper, songwriter and actor."
+          }
         }
       ],
       "rules": []
@@ -395,7 +492,15 @@
           "args": ["The Adventures of Pluto Nash", "2002"],
           "time": "2002",
           "source": "The_Adventures_of_Pluto_Nash",
-          "neg": false
+          "neg": false,
+          "atom": {
+            "pred": "Release",
+            "arity": 2,
+            "slots": "subject=pluto_nash",
+            "time": "2002",
+            "mods": "-",
+            "context": "The Adventures of Pluto Nash is a 2002 American science fiction action comedy film directed by Ron Underwood and starring Eddie Murphy (in a dual role), Randy Quaid, Rosario Dawson, Joe Pantoliano, Jay Mohr, Luis Guzmán, James Rebhorn, Peter Boyle, Pam Grier, and John Cleese."
+          }
         },
         {
           "relation": "ReleasedOn",
@@ -467,6 +572,30 @@
           "time": null,
           "source": "Vietnam",
           "neg": false
+        },
+        {
+          "source": "Vietnam",
+          "neg": false,
+          "atom": {
+            "pred": "Country",
+            "arity": 2,
+            "slots": "subject=vietnam",
+            "time": "present",
+            "mods": "-",
+            "context": "With an area of about 331,000 square kilometres and a population of over 102 million, it is the world's 16th-most populous country."
+          }
+        },
+        {
+          "source": "Vietnam",
+          "neg": false,
+          "atom": {
+            "pred": "Populous",
+            "arity": 2,
+            "slots": "subject=vietnam",
+            "time": "present",
+            "mods": "-",
+            "context": "With an area of about 331,000 square kilometres and a population of over 102 million, it is the world's 16th-most populous country."
+          }
         }
       ],
       "rules": []
@@ -564,7 +693,15 @@
           "args": ["Francis I of France", "12 September 1494"],
           "time": "12 September 1494",
           "source": "Francis_I_of_France",
-          "neg": false
+          "neg": false,
+          "atom": {
+            "pred": "Born",
+            "arity": 3,
+            "slots": "subject=francis_i;in=-",
+            "time": "1494-09-12",
+            "mods": "-",
+            "context": "Francis I: 12 September 1494 - 31 March 1547"
+          }
         }
       ],
       "rules": []
@@ -621,7 +758,15 @@
           "args": ["Bullitt", "Peter Yates"],
           "time": "1968",
           "source": "Bullitt",
-          "neg": false
+          "neg": false,
+          "atom": {
+            "pred": "Direct",
+            "arity": 4,
+            "slots": "subject=bullitt;by=peter_yates;near=-",
+            "time": "1968",
+            "mods": "-",
+            "context": "Bullitt is a 1968 American crime action thriller film directed by Peter Yates, from a screenplay by Alan R."
+          }
         }
       ],
       "rules": []
@@ -640,7 +785,27 @@
           "args": ["Blue Jasmine", "rich Manhattan socialite who falls on hard times"],
           "time": null,
           "source": "Blue_Jasmine",
-          "neg": false
+          "neg": false,
+          "atom": {
+            "pred": "About",
+            "arity": 3,
+            "slots": "subject=blue_jasmine;object=socialite",
+            "time": "present",
+            "mods": "-",
+            "context": "The film tells the story of a rich Manhattan socialite (Cate Blanchett) who falls on hard times and has to move into her working-class sister's (Sally Hawkins) apartment in San Francisco."
+          }
+        },
+        {
+          "source": "Blue_Jasmine",
+          "neg": false,
+          "atom": {
+            "pred": "Rich",
+            "arity": 2,
+            "slots": "subject=socialite",
+            "time": "present",
+            "mods": "-",
+            "context": "The film tells the story of a rich Manhattan socialite (Cate Blanchett) who falls on hard times and has to move into her working-class sister's (Sally Hawkins) apartment in San Francisco."
+          }
         }
       ],
       "rules": []
@@ -719,6 +884,18 @@
           "time": null,
           "source": "Princess_Mononoke",
           "neg": false
+        },
+        {
+          "source": "Princess_Mononoke",
+          "neg": false,
+          "atom": {
+            "pred": "Film",
+            "arity": 1,
+            "slots": "subject=princess_mononoke",
+            "time": "-",
+            "mods": "-",
+            "context": "Princess Mononoke is a 1997 Japanese animated epic historical fantasy film written and directed by Hayao Miyazaki."
+          }
         }
       ],
       "rules": []
@@ -756,7 +933,15 @@
           "args": ["San Diego Comic-Con", "1970"],
           "time": "1970",
           "source": "San_Diego_Comic-Con",
-          "neg": false
+          "neg": false,
+          "atom": {
+            "pred": "Found",
+            "arity": 2,
+            "slots": "subject=san_diego_comic_con",
+            "time": "1970",
+            "mods": "-",
+            "context": "Founded in 1970, originally showcasing primarily comic books and science fiction/fantasy media, Comic-Con has grown to include a very large range of pop culture and entertainment elements across virtually all genres."
+          }
         }
       ],
       "rules": []

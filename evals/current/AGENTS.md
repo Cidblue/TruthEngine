@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-05  
 **Created:** 2026-12-05  
-**Revised:** 2026-12-05  
+**Revised:** 2027-01-01 (engine test count 370)  
 
 ## Purpose
 
@@ -10,7 +10,7 @@ Holds the single authoritative copy of `TruthEngine_Program.md` — the project'
 
 ## Ownership
 
-- `TruthEngine_Program.md` — Program record: STATUS, targets A–E with completion status, Phase E attainment program, Four Final Targets (DS 31), authoritative engine test count (340/340)
+- `TruthEngine_Program.md` — Program record: STATUS, targets A–E with completion status, Phase E attainment program, Four Final Targets (DS 31), authoritative engine test count (372/372)
 
 ## Local Contracts
 
@@ -26,7 +26,7 @@ Holds the single authoritative copy of `TruthEngine_Program.md` — the project'
 
 ## Verification
 
-- `bin_truth_engine_test.exe` passes 340/340 (recorded in this document)
+- `bin_truth_engine_test.exe` passes 372/372 (recorded in this document)
 - All stat claims must match actual binary output
 
 ## Child DOX Index

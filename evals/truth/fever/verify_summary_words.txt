@@ -1,0 +1,143 @@
+TruthEngine claim verification (Target D)
+manifest: evals/truth/fever/manifest_words.tsv
+
+claims: 60  correct: 20  accuracy: 0.3333
+
+Per gold label (n, correct, accuracy, verdict distribution):
+  SUPPORTS        n= 20 correct=  0 acc=0.0000  [SUPPORTS=0 REFUTES=0 UNKNOWN=20]
+  REFUTES         n= 20 correct=  0 acc=0.0000  [SUPPORTS=0 REFUTES=0 UNKNOWN=20]
+  NOT ENOUGH INFO n= 20 correct= 20 acc=1.0000  [SUPPORTS=0 REFUTES=0 UNKNOWN=20]
+
+Outpoint findings across claim KBs:
+  Omitted Data                 findings=60 claims_with=60
+  Assumed Differences Not Different findings=14 claims_with=12
+  Added Inapplicable Data      findings=9 claims_with=6
+  Provenance Chain             findings=17 claims_with=7
+  Dropped Time                 findings=1 claims_with=1
+
+Findings -> verdict derivation (design doc 4.7):
+  verdicts decided by the findings layer: 5 of 60
+  verdicts resting on evidence geometry (claim-side detectors declined): 55
+  basis distribution:
+    no_record_decides        5
+    structural_absent        55
+  atom matching: 60 row(s), 55 decline(s) (time absent 0, time conflict 3, no sense 0)
+  rule 1 (attested support) demotions: 60
+    DEMOTED 22195: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 179029: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 53675: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 100038: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 203610: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 55444: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 54164: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 192894: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 53320: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 119875: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 122673: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 32958: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 20694: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 9718: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 72578: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 56396: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 37768: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 25458: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 209085: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 4240: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 72654: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 33112: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 149492: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 81499: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 43608: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 43042: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 90589: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 39342: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 92154: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 220296: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 126963: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 183593: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 212317: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 181880: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 185733: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 12691: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 26359: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 104152: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 97418: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 47660: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 100323: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 101359: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 25210: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 116755: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 84542: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 163966: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 180590: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 3584: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 113695: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 32266: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 169010: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 61095: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 196738: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 50061: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 22920: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 165874: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 107265: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 121016: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 152037: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+    DEMOTED 175662: SUPPORT -> UNKNOWN (support tuple flagged Added Inapplicable Data)
+
+E2 semantic fallback (v2):
+  tsyn=0.3000 objw=0.8000 kernel=bigram-Dice+SemSynonymy TlDB3 D=128 seed=20260901
+  semantic-synonymy: 202 terms
+  UNKNOWN claims scored: 0  fallback flips: 0
+
+E5 source track records (per claim KB, label-free):
+  sources: 42  attributed assertions: 69  flagged: 10 (14.5%)
+  sources with >=1 flagged assertion: 6
+  flagged (claim, source, flagged/assessed, types) [cap 16]:
+    203610 S1  1/2  Added Inapplicable Data
+    53320 S1  2/5  Added Inapplicable Data; Added Inapplicable Data
+    20694 S1  1/2  Added Inapplicable Data
+    72578 S1  1/1  Added Inapplicable Data
+    72654 S1  3/3  Added Inapplicable Data; Added Inapplicable Data; Added Inapplicable Data
+    126963 S1  2/3  Dropped Time; Added Inapplicable Data
+
+Calibrated confidence (Skill 12):
+  rubric: LOW = demoted verdict, Contrary Facts finding, or UNKNOWN
+          verdict with zero findings (vacuous), or semantic-fallback flip.
+          MEDIUM = any other evidence-integrity finding (Omitted Data,
+          Added Inapplicable Data, Wrong Source, Incorrectly Included Datum,
+          Altered Sequence, Added Time) with no concrete evidence.
+          HIGH = Falsehood finding (claim found false), attested support
+          (evidence-backed verdict), or clean structural verdict with zero
+          findings, >=2 distinct sources, provenance dating present.
+  tier      n    correct  acc
+  HIGH       0        0  0.0000
+  MEDIUM     0        0  0.0000
+  LOW       60       20  0.3333
+  tier x gold (counts):
+    HIGH   SUPPORTS=0 REFUTES=0 NOT ENOUGH INFO=0
+    MEDIUM SUPPORTS=0 REFUTES=0 NOT ENOUGH INFO=0
+    LOW    SUPPORTS=20 REFUTES=20 NOT ENOUGH INFO=20
+
+Pluspoints (P5 dual-of-decline):
+  judged marks: 718 over 60 claim(s)  satisfied: 625  violated: 93  mean per-claim density: 0.6849  (dropped: 0)
+  pluspoints present: 4 of 14   (judged >= 1 datum, 0 violations, corpus-level)
+  n  pluspoint                         judged   sat   vio  present
+   1 Related Facts Known                  60    60     0  yes
+   2 Adequate Data                        60     0    60  no
+   4 Time Noted                           44    43     1  no
+   5 Data Proven Factual                  66    57     9  no
+   8 Similarities Are Similar             58    58     0  yes
+   9 Differences Are Different           250   236    14  no
+  11 Correct Source                       69    69     0  yes
+  13 Applicable Data                      66    57     9  no
+  14 Data in Same Classification          45    45     0  yes
+  not judged (5) — prerequisite structure absent from this corpus, so NO pluspoint is claimed:
+    - Events in Correct Sequence
+    - Correct Relative Importance
+    - Identities Are Identical
+    - Correct Target
+    - Expected Time Period
+  pluspoint density by confidence tier (calibration context; the tiers above are UNCHANGED by P5):
+    HIGH   claims=0  mean density=0.0000
+    MEDIUM claims=0  mean density=0.0000
+    LOW    claims=60  mean density=0.6849

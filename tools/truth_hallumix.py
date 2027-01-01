@@ -32,6 +32,7 @@ Stdlib only. Run from the project root (paths relative to CWD).
 """
 
 import argparse
+import csv
 import json
 import os
 import random
@@ -41,6 +42,7 @@ import sys
 # Reuse the shared .tl emitter + ID mounter from truth_ingest.py (same package).
 from truth_ingest import (
     emit_tl, mint_ids, normalize_relation, validate_records,
+    validate_atom_record,
     load_declarations, resolve_declarations, auto_generate_declarations,
 )
 from truth_ingest import relation_key, resolve_pair
@@ -53,6 +55,12 @@ SUBSET_PATH = os.path.join(HALLUMIX_DIR, "hallumix_subset.jsonl")
 EXTRACTED_DEFAULT = os.path.join(HALLUMIX_DIR, "extracted_claims.json")
 KB_DIR_DEFAULT = os.path.join(HALLUMIX_DIR, "kb")
 MANIFEST_DEFAULT = os.path.join(HALLUMIX_DIR, "manifest.tsv")
+KB_DIR_ATOMS = os.path.join(HALLUMIX_DIR, "kb_atoms")
+MANIFEST_ATOMS = os.path.join(HALLUMIX_DIR, "manifest_atoms.tsv")
+CLAIMS_ATOMS = os.path.join(HALLUMIX_DIR, "claims_atoms.json")
+ATOMS_HEADER = ("claim_id\tkb_path\trel\tmodifier\targ1\targ2\tfunctional"
+                "\tneg\tgold\tpred\tarity\tslots\ttime\tmods\tsense"
+                "\tconversion\n")
 
 LABELS = ("0", "1")  # 0 = faithful/supported, 1 = hallucinated
 
@@ -163,7 +171,7 @@ def _documents_for_claim(claim_text, doc_index):
     detector honestly declines for that claim).
     """
     q = _norm_for_match(claim_text)
-    if not q:
+    if not q or not doc_index:
         return []
     hits = []
     for ans, docs in doc_index:
@@ -193,7 +201,14 @@ def cmd_emit(args):
 
     # Corpus text layer (E3.5 scope f): fetch each claim's document chunks
     # from the parquet (data content only — labels are never read).
-    doc_index = _load_doc_index(HALLUMIX_PARQUET)
+    # When the parquet is absent locally, emit still works: no DocText, and
+    # the grounding detector declines honestly for every claim.
+    if os.path.exists(HALLUMIX_PARQUET):
+        doc_index = _load_doc_index(HALLUMIX_PARQUET)
+    else:
+        print(f"WARNING: {HALLUMIX_PARQUET} not found — emitting without "
+              "DocText (grounding declines)", file=sys.stderr)
+        doc_index = None
 
     rows = []
     for c in claims:
@@ -215,16 +230,40 @@ def cmd_emit(args):
         # Evidence records (the ONLY assertions) + Mention records that
         # force-mint the query's entities even when no evidence mentions them.
         records = []
+        atom_evidence = bool(getattr(args, "atom_evidence", False))
         for ev in c.get("evidence", []):
-            records.append({
-                "line": len(records) + 1,
-                "rel_raw": ev["relation"],
-                "mod_raw": ev.get("modifier"),
-                "args": [str(a) for a in ev["args"]],
-                "time": ev.get("time"),
-                "source": ev.get("source"),
-                "neg": bool(ev.get("neg", False)),
-            })
+            atom_src = ev.get("atom") if isinstance(ev.get("atom"), dict) \
+                else ev
+            has_atom = any(atom_src.get(k) not in (None, "")
+                           for k in ("pred", "arity", "slots", "mods"))
+            if "relation" not in ev:
+                if not (atom_evidence and has_atom):
+                    continue
+                ev_rec = {
+                    "line": len(records) + 1,
+                    "rel_raw": "",
+                    "mod_raw": ev.get("modifier"),
+                    "args": [],
+                    "time": ev.get("time"),
+                    "source": ev.get("source"),
+                    "neg": bool(ev.get("neg", False)),
+                }
+            else:
+                ev_rec = {
+                    "line": len(records) + 1,
+                    "rel_raw": ev["relation"],
+                    "mod_raw": ev.get("modifier"),
+                    "args": [str(a) for a in ev["args"]],
+                    "time": ev.get("time"),
+                    "source": ev.get("source"),
+                    "neg": bool(ev.get("neg", False)),
+                }
+            if atom_evidence and has_atom:
+                for k in ("pred", "arity", "slots", "time", "mods",
+                          "sense", "context"):
+                    if k in atom_src:
+                        ev_rec[k] = atom_src.get(k)
+            records.append(ev_rec)
         for a in q_args:
             records.append({
                 "line": len(records) + 1,
@@ -325,6 +364,57 @@ def cmd_emit(args):
 
 
 # ------------------------------------------------------------------ #
+# atom manifest (HalluMix atom corpus target)
+# ------------------------------------------------------------------ #
+
+def cmd_atoms_manifest(args):
+    """Join atom claim annotations onto an emitted binary manifest.
+
+    The base manifest is the 9-column binary manifest from `emit
+    --atom-evidence`; each claim row gets the Target 4 atom columns from
+    claims_atoms.json. The legacy baseline manifest is not touched.
+    """
+    with open(args.claims, encoding="utf-8") as f:
+        claims = {str(c["claim_id"]): c for c in json.load(f)}
+    with open(args.manifest, encoding="utf-8", newline="") as f:
+        base_rows = list(csv.DictReader(f, delimiter="\t"))
+    out = []
+    for base in base_rows:
+        cid = str(base["claim_id"])
+        item = claims.get(cid)
+        if item is None:
+            raise SystemExit(f"claim {cid}: no atom claim annotation in "
+                             f"{args.claims}")
+        atom = dict(item)
+        atom["claim_id"] = cid
+        errs = validate_atom_record(atom)
+        if errs:
+            raise SystemExit(f"claim {cid}: atom annotation invalid: {errs[0]}")
+        slots = atom["slots_parsed"]
+        labels = [lab for lab, _ in slots]
+        noncore = [lab for lab in labels if lab not in ("subject", "object", "time")]
+        rel = atom["pred_norm"]
+        modifier = noncore[0] if noncore else ""
+        arg1 = slots[0][1] if slots else "-"
+        arg2 = slots[1][1] if len(slots) > 1 else "-"
+        slots_s = ";".join(f"{lab}={val}" for lab, val in slots) if slots else "-"
+        mods_s = (";".join(f"{p}@{s}={v}" for p, s, v in atom["mods_parsed"])
+                  if atom["mods_parsed"] else "-")
+        out.append([cid, base.get("kb_path", "-"), rel, modifier, arg1, arg2,
+                    base.get("functional", "0"), base.get("neg", "0"),
+                    base.get("gold", ""), atom["pred_norm"],
+                    str(atom["arity_int"]), slots_s,
+                    atom["time_norm"] if atom["time_norm"] is not None else "-",
+                    mods_s, str(item.get("sense") or "-"), "converted"])
+    with open(args.out, "w", encoding="utf-8", newline="") as f:
+        f.write(ATOMS_HEADER)
+        for row in out:
+            f.write("\t".join(row) + "\n")
+    print(f"atom manifest -> {args.out} ({len(out)} rows)")
+    return 0
+
+
+# ------------------------------------------------------------------ #
 # CLI
 # ------------------------------------------------------------------ #
 
@@ -347,6 +437,18 @@ def main(argv):
                    help="output manifest path (default: %(default)s)")
     e.add_argument("--declarations", default=None,
                    help="CSV/JSON file of convention declarations")
+    e.add_argument("--atom-evidence", action="store_true",
+                   help="map atom fields on evidence records through the "
+                        "shared atom mapper (default: legacy records only)")
+
+    a = sub.add_parser("atoms-manifest",
+                       help="join atom claim annotations onto a binary manifest")
+    a.add_argument("--claims", default=CLAIMS_ATOMS,
+                   help="atom claim annotations JSON (default: %(default)s)")
+    a.add_argument("--manifest", default=MANIFEST_ATOMS,
+                   help="base binary manifest to extend (default: %(default)s)")
+    a.add_argument("--out", default=MANIFEST_ATOMS,
+                   help="output atom manifest (default: %(default)s)")
 
     args = p.parse_args(argv)
     if args.cmd == "download":
@@ -355,6 +457,8 @@ def main(argv):
         return cmd_sample(args)
     if args.cmd == "emit":
         return cmd_emit(args)
+    if args.cmd == "atoms-manifest":
+        return cmd_atoms_manifest(args)
     p.print_help()
     return 2
 

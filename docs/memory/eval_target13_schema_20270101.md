@@ -1,6 +1,6 @@
 # Target 13 — Relation + modifier schema restructure (2027-01-01)
 
-**Program:** `docs/memory/program_sonnet_critique_20261214.md`, Target 13.
+**Program:** `archive/programs/program_sonnet_critique_20261214.md`, Target 13.
 **Outpoint case:** OC-ORG-30 (multi-word relation names brittle) — RESOLVED.
 **Status:** COMPLETE.
 

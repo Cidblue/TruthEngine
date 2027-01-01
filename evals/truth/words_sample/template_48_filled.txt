@@ -1,0 +1,157 @@
+META:
+source_file: evals/truth/fever/subset.jsonl (48 claims not yet converted at program Target 8)
+extractor: lexicographer annotation per Target 4 ATOMS contract (2027-01-01)
+date: 2027-01-01
+overall_confidence: medium
+
+ENTITIES:
+birthday_song
+sonny_digital
+sugarland_express
+steven_spielberg
+love_the_way_you_lie
+eminem
+global_warming
+food_security
+mount_rushmore
+gutzon_borglum
+son
+leonard_nimoy
+computer_game
+winters_tale
+danny_brown
+pluto_nash
+john_frusciante
+stadium_arcadium
+microbiologist_research
+information
+vietnam
+meteora
+linkin_park
+poldark
+video_game
+renato_balestra
+naples
+ingushetia
+us_south_peninsula
+first_inauguration_of_bill_clinton
+bill_clinton
+raees
+cast
+bullitt
+phillip_dantoni
+blue_jasmine
+socialite
+finding_dory
+harry_truman
+princess_mononoke
+mani_ratnam
+altering
+san_diego_comic_con
+moonlight
+miami
+new_york
+french_indochina
+dogs
+southeast_asia
+shane_mcmahon
+sleipnir
+arms
+penelope_cruz
+americas_next_top_model
+lithuanians
+nestor_carbonell
+superman
+trollhunters
+dreamworks_animation
+rage_against_the_machine
+award
+veeram
+vijaya_productions
+swordfish
+person
+robert_palmer
+the_illuminati
+human_brain
+conscience
+colin_kaepernick
+starter
+season_49ers_63rd
+republican_party
+manmohan_singh
+ashley_graham
+television_show
+marnie
+the_master_of_suspense
+awkward_black_girl
+nidhi_singh
+battle_of_france
+invasion
+buffy_summers
+sarah_michelle_gellar
+sora
+enemies
+world_of_kingdom_hearts
+the_mod_squad
+five_years
+victoria_palace_theatre
+subsection
+fabian_nicieza
+2015
+
+TIMES:
+
+SOURCES:
+FEVER_claim
+
+SENSES:
+
+ATOMS:
+Produce | 3 | subject=birthday_song;by=sonny_digital | past | - | - | 0 | n | high | [claim 53675] Birthday Song (2 Chainz song) was produced by Sonny Digital.
+Debut | 3 | subject=sugarland_express;of=steven_spielberg | past | Film@subject=sugarland_express | - | 0 | n | high | [claim 203610] The 1974 crime film The Sugarland Express was American auteur Steven Spielberg's directorial debut.
+Single | 3 | subject=love_the_way_you_lie;of=eminem | present | Best@subject=love_the_way_you_lie | - | 0 | n | high | [claim 192894] "Love the Way You Lie" is Eminem's best-selling single.
+Threaten | 3 | subject=global_warming;object=food_security | present | - | - | 0 | n | high | [claim 122673] Global warming threatens food security.
+Build | 3 | subject=mount_rushmore;by=gutzon_borglum;by=son | past | - | - | 0 | n | high | [claim 20694] Mount Rushmore was built by Gutzon Borglum and his son.
+Narrate | 3 | subject=leonard_nimoy;object=computer_game | past | - | - | 0 | n | high | [claim 9718] Leonard Nimoy narrated a computer game.
+Release | 2 | subject=winters_tale | 1983 | - | - | 0 | n | high | [claim 56396] Winter's Tale was released in 1983.
+Musician | 2 | subject=danny_brown | present | American@subject=danny_brown | - | 0 | n | high | [claim 37768] Danny Brown is an American musician.
+Release | 2 | subject=pluto_nash | 2002 | - | - | 0 | n | high | [claim 25458] In 2002, The Adventures of Pluto Nash was released.
+In | 3 | subject=john_frusciante;object=stadium_arcadium | past | - | - | 0 | n | high | [claim 209085] John Frusciante was in Stadium Arcadium.
+Promote | 3 | subject=microbiologist_research;object=information | present | - | - | 0 | n | high | [claim 4240] Microbiologist research promotes information found in other fields.
+Country | 2 | subject=vietnam | present | Populous@subject=vietnam;Asian@subject=vietnam | - | 0 | y | high | [claim 72654] Vietnam is not the ninth most populous Asian country.
+Tour | 3 | subject=meteora;of=linkin_park | present | Second@subject=meteora | - | 0 | n | high | [claim 33112] Meteora is Linkin Park's second tour.
+Commission | 3 | subject=poldark;for=video_game | present_perfect | Third@for=video_game | - | 0 | n | high | [claim 149492] Poldark has been commissioned for a third video game.
+Born | 3 | subject=renato_balestra;in=naples | past | - | - | 0 | n | high | [claim 81499] Renato Balestra was born in Naples.
+Establish | 3 | subject=ingushetia;in=us_south_peninsula | past | - | - | 0 | n | high | [claim 43042] Ingushetia was established in the U.S South Peninsula.
+Make | 3 | subject=first_inauguration_of_bill_clinton;object=bill_clinton | past | Player@object=bill_clinton | - | 0 | n | high | [claim 39342] The first inauguration of Bill Clinton made him the 22nd Super Bowl Most Valuable Player.
+Have | 4 | subject=raees;object=cast;in=- | present | Male@object=cast | - | 0 | n | high | [claim 92154] Raees (film) has an all-male cast.
+Direct | 4 | subject=bullitt;by=phillip_dantoni;near=- | present | - | - | 0 | n | high | [claim 220296] Bullitt is a movie directed by Phillip D'Antoni.
+About | 3 | subject=blue_jasmine;object=socialite | present | Rich@object=socialite;Bostonian@object=socialite | - | 0 | n | high | [claim 126963] Blue Jasmine is about a rich Bostonian socialite who falls on hard times.
+Write | 4 | subject=finding_dory;by=harry_truman;for=- | past | - | - | 0 | n | high | [claim 183593] Finding Dory was written by Harry S. Truman.
+Ghibli | 3 | subject=princess_mononoke;from=2015 | present | Film@subject=princess_mononoke | - | 0 | n | high | [claim 181880] Princess Mononoke is a Ghibli film from 2015.
+Credit | 3 | subject=mani_ratnam;with=altering | present | - | - | 0 | n | high | [claim 185733] Mani Ratnam is widely credited with altering the profile of Indian cuisine.
+Found | 2 | subject=san_diego_comic_con | 1970 | - | - | 0 | y | high | [claim 12691] San Diego Comic-Con was not founded in 1970.
+Filmed | 3 | subject=moonlight;in=miami;in=new_york | past | - | - | 0 | n | high | [claim 26359] Moonlight was filmed in Miami, New York.
+Grouping | 4 | subject=french_indochina;of=dogs;in=southeast_asia | past | French@of=dogs;Colonial@of=dogs | - | 0 | n | high | [claim 104152] French Indochina was a grouping of French colonial dogs in Southeast Asia.
+Balloon | 2 | subject=shane_mcmahon | present | - | - | 0 | n | high | [claim 97418] Shane McMahon is a balloon.
+Have | 4 | subject=sleipnir;object=arms;in=- | present | Eight@object=arms | - | 0 | n | high | [claim 47660] Sleipnir has eight arms.
+Model | 3 | subject=penelope_cruz;in=americas_next_top_model | present_perfect | - | - | 0 | n | high | [claim 100323] Penélope Cruz has modeled in America's Next Top Model.
+Group | 2 | subject=lithuanians | present | Sports@subject=lithuanians | - | 0 | n | high | [claim 101359] Lithuanians are a sports group.
+Play | 3 | subject=nestor_carbonell;object=superman | past | In@in=the_dark_knight | - | 0 | n | high | [claim 25210] Nestor Carbonell played Superman in The Dark Knight and The Dark Knight Rises.
+Direct | 4 | subject=trollhunters;by=dreamworks_animation;near=- | past | - | - | 0 | n | high | [claim 116755] Trollhunters was directed by DreamWorks Animation.
+Win | 3 | subject=rage_against_the_machine;object=award | past | - | - | 0 | n | high | [claim 84542] Rage Against the Machine won an award.
+Produce | 3 | subject=veeram;by=vijaya_productions | 2014 | - | - | 0 | n | high | [claim 163966] Veeram was produced by Vijaya Productions in 2014.
+About | 3 | subject=swordfish;object=person | present | - | - | 0 | n | high | [claim 180590] Swordfish (film) is a film that is about a person who is targeted for a bank robbery conspiracy in the U.S.
+Write | 4 | subject=robert_palmer;by=-;for=the_illuminati | present_perfect | - | - | 0 | n | high | [claim 3584] Robert Palmer (writer) has written for the Illuminati.
+Home | 3 | subject=human_brain;to=conscience | present | - | - | 0 | n | high | [claim 113695] The human brain is home to the conscience.
+Become | 5 | subject=colin_kaepernick;object=starter;during=season_49ers_63rd;in=republican_party | past | - | - | 0 | n | high | [claim 32266] Colin Kaepernick became a starter during the 49ers 63rd season in the Republican Party.
+Minister | 2 | subject=manmohan_singh | past | Prime@subject=manmohan_singh | - | 0 | n | high | [claim 169010] After the first Prime Minister of India, Manmohan Singh was a prime minister.
+On | 3 | subject=ashley_graham;object=television_show | 2017 | - | - | 0 | n | high | [claim 61095] Ashley Graham was on a television show in 2017.
+Direct | 4 | subject=marnie;by=-;near=the_master_of_suspense | past | - | - | 0 | n | high | [claim 196738] Marnie was directed near "The Master of Suspense"
+Star | 3 | subject=awkward_black_girl;object=nidhi_singh | present | - | - | 0 | n | high | [claim 50061] Awkward Black Girl stars Nidhi Singh.
+When | 3 | subject=battle_of_france;object=invasion | past | Invade@object=invasion | - | 0 | n | high | [claim 22920] The Battle of France was when Germany invaded France.
+Write | 4 | subject=buffy_summers;by=sarah_michelle_gellar;for=- | present_perfect | - | - | 0 | n | high | [claim 165874] Buffy Summers has been written by Sarah Michelle Gellar.
+Search | 4 | subject=sora;for=enemies;in=world_of_kingdom_hearts | present | - | - | 0 | n | high | [claim 107265] Sora (Kingdom Hearts) searches for his enemies in the world of Kingdom Hearts.
+Run | 3 | subject=the_mod_squad;for=five_years | past | On@in=fox | - | 0 | n | high | [claim 121016] The Mod Squad ran on FOX for five years.
+In | 3 | subject=victoria_palace_theatre;object=subsection | present | Located@object=subsection | - | 0 | n | high | [claim 152037] Victoria Palace Theatre is in a subsection located close to the center of London.
+Doctor | 2 | subject=fabian_nicieza | present | - | - | 0 | n | high | [claim 175662] Fabian Nicieza is a doctor.

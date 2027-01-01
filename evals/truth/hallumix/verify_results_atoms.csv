@@ -1,0 +1,13 @@
+claim_id,gold,verdict,correct,n_findings,findings,fallback,sim,tlq,matched_rel,demoted,confidence,basis
+h001,0,UNKNOWN,0,2,"Assumed Differences Not Different; Omitted Data",0,0.0000,0.0000,-,1,LOW,no_record_decides
+h002,0,UNKNOWN,0,3,"Assumed Differences Not Different; Assumed Differences Not Different; Omitted Data",0,0.0000,0.0000,-,1,LOW,no_record_decides
+h003,0,UNKNOWN,0,3,"Assumed Differences Not Different; Assumed Differences Not Different; Omitted Data",0,0.0000,0.0000,-,1,LOW,no_record_decides
+h004,0,UNKNOWN,0,2,"Assumed Differences Not Different; Omitted Data",0,0.0000,0.0000,-,1,LOW,no_record_decides
+h005,0,UNKNOWN,0,3,"Assumed Differences Not Different; Assumed Differences Not Different; Omitted Data",0,0.0000,0.0000,-,1,LOW,no_record_decides
+h006,0,UNKNOWN,0,1,"Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+h007,1,UNKNOWN,1,2,"Assumed Differences Not Different; Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+h008,1,UNKNOWN,1,1,"Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+h009,1,UNKNOWN,1,1,"Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+h010,1,UNKNOWN,1,2,"Assumed Differences Not Different; Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+h011,1,UNKNOWN,1,2,"Assumed Differences Not Different; Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent
+h012,1,UNKNOWN,1,2,"Assumed Differences Not Different; Omitted Data",0,0.0000,0.0000,-,1,LOW,structural_absent

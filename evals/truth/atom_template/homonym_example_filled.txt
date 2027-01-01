@@ -1,0 +1,27 @@
+META:
+source_file: evals/truth/atom_template/homonym_example_source.txt
+extractor: worked example (LLM lexicographer)
+date: 2027-01-01
+overall_confidence: high
+
+ENTITIES:
+wait
+detail
+she
+
+TIMES:
+
+SOURCES:
+ExampleCorpus
+
+SENSES:
+minute | SENSE_MINUTE_01 | unit_of_time
+minute | SENSE_MINUTE_02 | very_small
+read | SENSE_READ_01 | present_tense
+read | SENSE_READ_02 | past_tense
+
+ATOMS:
+Minute | 2 | subject=wait | past | - | SENSE_MINUTE_01 | 0 | n | high | The wait lasted one minute.
+Minute | 2 | subject=detail | past | - | SENSE_MINUTE_02 | 0 | n | high | The tiny detail was minute.
+Read | 2 | subject=she | present | - | SENSE_READ_01 | 0 | n | high | She likes to read.
+Read | 2 | subject=she | past | - | SENSE_READ_02 | 0 | n | high | She read the letter yesterday.

@@ -10,7 +10,7 @@ Contains evaluation corpora, program records, benchmark results, and training da
 
 ## Ownership
 
-- `evals/current/TruthEngine_Program.md` — Canonical program record: targets, status, authoritative stats (340/340 engine tests)
+- `evals/current/TruthEngine_Program.md` — Canonical program record: targets, status, authoritative stats (372/372 engine tests)
 - `evals/truth/` — Benchmark corpora, ground-truth labels, result CSVs, sem_synonymy_data.tsv training data
   - 10 `.tl` corpora (clean, wrong_source, contrary_facts, omitted_data, dropped_time, added_time, altered_sequence, altered_importance, falsehood, incorrectly_included_datum)
   - Label CSVs per corpus
@@ -30,13 +30,13 @@ Contains evaluation corpora, program records, benchmark results, and training da
 
 ## Work Guidance
 
-- When updating bench results, verify against `bin_truth_engine_test.exe` output (340/340 target)
+- When updating bench results, verify against `bin_truth_engine_test.exe` output (372/372 target)
 - When adding new corpora, ensure convention declarations (SourceRank, RelReq, Target, ExpectedWindow) are present where needed
 - The sem_synonymy_data.tsv is the corpus of record; the generator is `tools/gen_sem_synonymy_data.py`
 
 ## Verification
 
-- `bin_truth_engine_test.exe` passes 340/340 (authoritative count in evals/current/TruthEngine_Program.md)
+- `bin_truth_engine_test.exe` passes 372/372 (authoritative count in evals/current/TruthEngine_Program.md)
 - `bin_sem_synonymy_test.exe` passes with 0 failures (202 terms)
 
 ## Child DOX Index

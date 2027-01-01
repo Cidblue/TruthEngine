@@ -53,7 +53,7 @@ Validation performed:
       CLASSES      "name | class" — EntityClass membership for a name in
                    ENTITIES (a name no claim used is minted an id here) or
                    for a minted E-id
-  - claim field count 7, 8, 9 or 10:
+  - legacy CLAIMS field count 7, 8, 9 or 10:
         RELATION | arg1 | arg2 | TIME_REF | SOURCE_REF | negated | confidence
                  [| END_REF [| time_prov_only [| modifier]]]
     arg2 optional for unary relations; END_REF is a TIMES index closing the
@@ -61,10 +61,23 @@ Validation performed:
     Before-chain steps against a declared ExpectedWindow); time_prov_only=y
     dates the RECORD, not the relation's arguments (the natural fact keeps
     its extraction arity, so 2-arg claims keep matching it)
-  - RELATION: identifier after normalization; not reserved
+  - optional SENSES section (word meanings): `WORD | SENSE_ID | GLOSS`.
+    Any word can declare one or more senses; sense ids are unique and each
+    belongs to one word. When SENSES is present, an atom SENSE must name a
+    declared sense for that PRED, and a word with multiple declared senses
+    must choose one. Without SENSES, SENSE stays a free-form identifier.
+  - optional ATOMS section (v2 word-level claim atoms), 10 fields:
+        PRED | ARITY | SLOTS | TIME | MODS | SENSE | SOURCE_REF | NEGATED | CONFIDENCE | CONTEXT
+    PRED is one word (fused CamelCase rejected), SLOTS is non-time
+    `label=value;...` with one-word values, TIME is the time-slot value,
+    MODS is `PRED@slot=value;...`, SENSE is optional, and CONTEXT is the
+    source sentence kept with the record. ATOMS uses the shared Target 3
+    atom checks (slot count vs arity, lexicon time frames, fused names,
+    multi-word slot values). CLAIMS and ATOMS can be mixed.
+  - RELATION / PRED: identifier after normalization; not reserved
     (Prov/Before/... machinery)
-  - arg1/arg2 must appear in the ENTITIES list (unknown-entity rejection;
-    catch entity-name drift between sections)
+  - arg1/arg2 and atom slot values must appear in the ENTITIES list
+    (unknown-entity rejection; catch entity-name drift between sections)
   - TIME_REF / SOURCE_REF / END_REF: "-" or a valid 0-based index into
     TIMES/SOURCES
   - neg / time_prov_only fields: y/n; confidence: high/medium/low
@@ -80,8 +93,10 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from truth_ingest import (IngestError, emit_tl, mint_ids, normalize_class,
-                          parse_iso, resolve_declarations, resolve_ordering,
+from truth_ingest import (ATOM_CORE_SLOTS, IngestError, emit_tl, map_atom_record,
+                          mint_ids, normalize_atom_constant, normalize_class,
+                          parse_iso, parse_sense_entry, resolve_declarations,
+                          resolve_ordering, validate_atom_record,
                           validate_records, validate_namespace)
 
 MAX_CLAIMS = 100
@@ -89,8 +104,10 @@ MAX_CLAIMS = 100
 # Phase C2): parsed when present, never required. All other sections are
 # mandatory.
 SECTIONS = ("META", "ENTITIES", "TIMES", "SOURCES", "ORDERING",
-            "DECLARATIONS", "CLASSES", "CLAIMS")
-REQUIRED_SECTIONS = ("META", "ENTITIES", "TIMES", "SOURCES", "CLAIMS")
+            "DECLARATIONS", "CLASSES", "SENSES", "CLAIMS", "ATOMS")
+REQUIRED_SECTIONS = ("META", "ENTITIES", "TIMES", "SOURCES")
+# At least one of CLAIMS (legacy) or ATOMS (v2) must be present; checked
+# after parse_template so an ATOMS-only template is valid.
 CONFIDENCES = {"high", "medium", "low"}
 # time_prov_only is a y/n flag like neg; "-" and empty mean "absent/false".
 PROV_ONLY_VALUES = {"y": True, "n": False, "-": False, "": False}
@@ -158,6 +175,8 @@ def validate_template(text, namespace=None):
     for sec in REQUIRED_SECTIONS:
         if sec not in sections:
             errors.append((0, f"missing section {sec}:"))
+    if "CLAIMS" not in sections and "ATOMS" not in sections:
+        errors.append((0, "missing section CLAIMS:"))
 
     if errors:
         return {"records": [], "errors": errors, "meta_notes": [],
@@ -241,11 +260,22 @@ def validate_template(text, namespace=None):
             continue
         class_lines.append((ln, parts[0], parts[1]))
 
-    claims = section_items(sections["CLAIMS"])
-    if not claims:
+    claims = section_items(sections.get("CLAIMS", []))
+    atom_claims = section_items(sections.get("ATOMS", []))
+    if not claims and not atom_claims:
         errors.append((0, "CLAIMS: no claims found"))
-    if len(claims) > MAX_CLAIMS:
-        errors.append((0, f"CLAIMS: {len(claims)} claims exceeds max {MAX_CLAIMS}"))
+    if len(claims) + len(atom_claims) > MAX_CLAIMS:
+        errors.append((0, f"CLAIMS/ATOMS: {len(claims) + len(atom_claims)} claims exceeds max {MAX_CLAIMS}"))
+
+    # Normalized single-word entity lookup for atom slot constants. Legacy
+    # multi-word entity names stay valid for legacy CLAIMS; atom slot values
+    # must be one-word constants listed in ENTITIES.
+    ent_lookup = {}
+    for e in entities:
+        try:
+            ent_lookup[normalize_atom_constant(e)] = e
+        except IngestError:
+            pass
 
     records = []
     for ln, s in claims:
@@ -343,6 +373,142 @@ def validate_template(text, namespace=None):
             "time_prov_only": prov_only,
             "conf": conf.lower(),
         })
+
+    # SENSES (Target 4): a data-driven registry for any word with one or
+    # more meanings. No fixed homonym list: the extractor declares each
+    # sense, and ATOMS must reference a matching declared sense when a word
+    # has multiple meanings. Without a SENSES section, SENSE stays free-form.
+    has_senses = "SENSES" in sections
+    sense_by_id, sense_words = {}, {}
+    for ln, s in section_items(sections.get("SENSES", [])):
+        try:
+            ent = parse_sense_entry(s)
+        except IngestError as e:
+            errors.append((ln, str(e)))
+            continue
+        key = ent["sense_id"].lower()
+        if key in sense_by_id:
+            errors.append((ln, f"sense id {ent['sense_id']!r} already declared "
+                               f"on line {sense_by_id[key]['line']}"))
+            continue
+        ent["line"] = ln
+        sense_by_id[key] = ent
+        sense_words.setdefault(ent["word"], []).append(ent["sense_id"])
+
+    # ATOMS (Target 4 v2): validate the word-level atom fields with the shared
+    # Target 3 checks, then build the same emitter record shape as legacy
+    # claims so the template path still emits one .tl corpus.
+    for ln, s in atom_claims:
+        parts = [p.strip() for p in s.split("|", 9)]
+        if len(parts) != 10:
+            errors.append((ln, "atom line expected 10 ' | '-separated fields "
+                               "(PRED | ARITY | SLOTS | TIME | MODS | SENSE | "
+                               "SOURCE_REF | NEGATED | CONFIDENCE | CONTEXT), "
+                               f"got {len(parts)}: {s!r}"))
+            continue
+        (pred_raw, arity_raw, slots_raw, time_raw, mods_raw, sense_raw,
+         sref, neg, conf, context) = parts
+        atom_errs = []
+        if not context:
+            atom_errs.append("atom context sentence is required (last field)")
+        sense = None if sense_raw in ("", "-") else sense_raw
+        sense_entry = None
+        if sense is not None and not re.match(r"^[A-Za-z][A-Za-z0-9_]*$", sense):
+            atom_errs.append(f"atom sense {sense!r} must be an identifier or '-'")
+
+        src = None
+        if sref not in ("", "-"):
+            try:
+                si = int(sref)
+                if not (0 <= si < len(sources)):
+                    raise ValueError
+                src = sources[si]
+            except ValueError:
+                atom_errs.append(f"SOURCE_REF {sref!r} is not a valid 0-based SOURCES index")
+
+        neg_l = neg.lower()
+        if neg_l not in ("y", "n"):
+            atom_errs.append(f"neg field {neg!r} must be y or n")
+        conf_l = conf.lower()
+        if conf_l not in CONFIDENCES:
+            atom_errs.append(f"confidence {conf!r} must be high|medium|low")
+
+        atom_rec = {
+            "line": ln, "pred": pred_raw, "arity": arity_raw,
+            "slots": slots_raw, "time": time_raw, "mods": mods_raw,
+            "rel_raw": pred_raw, "mod_raw": None, "args": [],
+            "end": None, "source": src, "neg": neg_l == "y",
+            "time_prov_only": False,
+        }
+        for msg in validate_atom_record(atom_rec):
+            atom_errs.append(msg)
+
+        if not atom_errs:
+            pred_word = atom_rec["pred_norm"].lower()
+            if has_senses:
+                if sense is not None:
+                    ent = sense_by_id.get(sense.lower())
+                    if ent is None:
+                        atom_errs.append(
+                            f"atom sense {sense!r} is not declared in SENSES "
+                            "(WORD | SENSE_ID | GLOSS)")
+                    elif ent["word"] != pred_word:
+                        atom_errs.append(
+                            f"atom sense {sense!r} belongs to word "
+                            f"{ent['word']!r}, not predicate "
+                            f"{atom_rec['pred_norm']!r}")
+                    else:
+                        sense_entry = ent
+                        sense = ent["sense_id"]
+                else:
+                    choices = sense_words.get(pred_word, [])
+                    if len(choices) > 1:
+                        atom_errs.append(
+                            f"predicate {atom_rec['pred_norm']!r} has "
+                            f"{len(choices)} declared senses "
+                            f"({', '.join(choices)}); choose one in SENSE")
+
+            def _resolve_slot(lab, val):
+                raw = ent_lookup.get(val)
+                if raw is None:
+                    raise IngestError(
+                        f"slot {lab} value {val!r} not in ENTITIES list "
+                        "(atom slot values are one-word constants; spell them as listed)")
+                return raw
+
+            # Shared atom-to-record mapper (one contract for every intake):
+            # frame order, slot checks, args, relation key, atom_record flag.
+            try:
+                map_atom_record(atom_rec, value_resolver=_resolve_slot)
+            except IngestError as e:
+                atom_errs.append(str(e))
+            if not atom_errs and not atom_rec["args"]:
+                atom_errs.append("atom record needs at least one non-time slot value")
+
+        if atom_errs:
+            for msg in atom_errs:
+                errors.append((ln, msg))
+            continue
+
+        slots_fmt = ";".join(f"{lab}={val}" for lab, val in atom_rec["slots_parsed"]) or "-"
+        mods_fmt = ";".join(f"{p}@{sl}={v}" for p, sl, v in atom_rec["mods_parsed"]) or "-"
+        atom_rec["slots"] = slots_fmt
+        atom_rec["mods"] = mods_fmt
+        atom_rec["source"] = src
+        atom_rec["conf"] = conf_l
+        atom_rec["sense"] = sense
+        atom_rec["sense_gloss"] = sense_entry["gloss"] if sense_entry else None
+        atom_rec["context"] = context
+        sense_meta = f"sense={sense or '-'}"
+        if sense_entry:
+            sense_meta += f" gloss={sense_entry['gloss']}"
+        atom_rec["comment"] = (
+            f"atom {atom_rec['atom_key']}: pred={atom_rec['pred_norm']} "
+            f"arity={atom_rec['arity_int']} slots={slots_fmt} "
+            f"time={atom_rec['time_norm'] or '-'} mods={mods_fmt} "
+            f"{sense_meta} context={context!r} "
+            f"source={src or '-'} neg={neg_l} conf={conf_l}")
+        records.append(atom_rec)
 
     if not errors:
         # Structural validation (arity, relation name) — the same per-record

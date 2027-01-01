@@ -1,7 +1,8 @@
 # TruthEngine Program — Address Sonnet 5.5 Architecture Critique (2026-12-14)
 
 **Date:** 2026-12-14  
-**Status:** PRODUCTION TARGETS COMPLETE — Targets 1-13 complete (Target 13: relation + modifier schema restructure, done 2027-01-01)  
+**Status:** CLOSED — all 13 targets complete; DS 31 Four Final Targets applied and recorded (2027-01-01); archived  **
+**Archived:** 2027-01-01 → archive/programs/program_sonnet_critique_20261214.md  
 **Parent:** Conversation with Sonnet 5.5 (architecture critique of TruthEngine)  
 **Related program:** docs/memory/program_truth_engine_upgrade_20261214.md (PARKED — Targets 1-2 complete, Targets 3-4 pending; will resume after this program)
 
@@ -291,6 +292,13 @@ Sonnet reviewed the system architecture and identified critical validity threats
 3. **Look again at the IDEAL SCENE** — see if it has been more closely approached or attained.
 4. **(A)** If not: gather new data, investigate further, re-evaluate. **(B)** If yes: assign commendations.
 
+### DS 31 Result (2027-01-01) — Target 7 of program_predicate_calculus_claims_20270101.md
+
+1. **Personal inspection — MET.** All 13 targets were checked against artifacts on disk: `evals/truth/fever/verify_summary.txt` (23/60, blind extraction), `evals/truth/hallumix/verify_summary.txt` (11/12, fresh run 2027-01-01), `evals/truth/fever/baseline/` (FREEZE.json, dev60 and held-out receipts), `evals/truth/detector_marginal/` (per-detector CSVs, summary), `evals/truth/fever/complementary/` (summary, per-system metrics), and reports `docs/memory/eval_target10_baseline_20270101.md` through `eval_target13_schema_20270101.md` plus `eval_target14_words_20270101.md`. Engine tests pass 372/372 (run 2027-01-01; the count rose from 340/340 after the later atom work); sem_synonymy 0 failures, 202 terms. No omission, alteration, or falsehood was found. Two dated intermediate numbers are history, not errors: Target 1 measured 26/60 before the Target 4 NEI retrieval change gave 23/60, and the Verification section cites 340/340 at program close. Acceptance amendments made by user directive are recorded (Target 9 stats, Target 11 park-not-cut).
+2. **Statistics vs SITUATION — validity threats closed.** Label leakage fixed (Target 1); RNG fixed (2); synonym leakage removed (3); NEI retrieval added (4; NEI stays 20/20 because retrieved evidence does not decide); Wrong Target artifact removed (5; 50 → 0 findings); confidence tiers recalibrated (6; HIGH n=3 at 100%); verdict derivation confidence-weighted and buffers widened (7); header bug fixed (8); docs drift fixed (9); baseline comparison and held-out split built (10; NLI 39/60 vs symbolic 23/60); detector marginal measured (11; 5 of 14 active, 9 parked with reason and path); complementary layer decided KEEP as audit layer (12); relation + modifier schema restructured (13). The headline number is now honest and reproducible, but low: symbolic 23/60 on dev60; no symbolic held-out score yet (no extraction backend, OC-ORG-35).
+3. **Ideal Scene — approached more closely, not attained.** Points 1–12 are attained or have honest-decline paths. Point 13 (word-level claim structure) is NOT ATTAINED: 13 of 60 FEVER claims are atom rows after the evidence-atom plan; 48 claims remain not yet converted. The predicate-calculus program (`docs/memory/program_predicate_calculus_claims_20270101.md`) carries the continuation (Targets 1–7 complete, Target 8 pending).
+4. **Result — more closely approached.** (B) The Ideal Scene was more closely approached: the evaluation is now blinded, baselined, and reproducible. Commendation is assigned to the Sonnet critique response program (Targets 1–13) for closing every validity threat with measured receipts. Point 13 stays open; continue with program Target 8.
+
 ---
 
 ## Parking Note
@@ -320,6 +328,7 @@ This program **parks** `docs/memory/program_truth_engine_upgrade_20261214.md` (t
 | 2027-01-01 | Target 12 complete — symbolic layer as complementary layer: LLM raw-evidence baseline (Qwen2.5-0.5B-Instruct) 29/60 (48.33%), NLI baseline 39/60 (65.00%), symbolic 23/60 (38.33%); complement rules +0.00 / +1.67 pp; audit/provenance value documented; decision KEEP as complementary audit layer, not accuracy driver; report `docs/memory/eval_target12_complementary_20270101.md`; tool `tools/complementary_eval.py`; OC-ORG-37 captured; production targets 1-12 complete |
 | 2027-01-01 | Target 13 UNDEFERRED per user directive (relation + modifier schema restructure now pending); Target 12 declared the standing repeatable complementary-layer benchmark to re-run when detectors improve |
 | 2027-01-01 | Target 13 complete — relation + modifier schema restructure: extraction JSON optional `modifier`; emit splits legacy names at first preposition (BornIn→Born+in, BornAt→Born+at) and emits predicate key Base__modifier; manifest carries rel + modifier columns; truth_verify matches base AND modifier pair; E2 compares modifier structurally and runs synonymy on base relation only; FEVER re-emitted 23/60 with identical verdicts (3 UNKNOWN candidate scores → 0); HalluMix legacy 11/12; engine 340/340; report `docs/memory/eval_target13_schema_20270101.md`; OC-ORG-30 resolved; production targets 1-13 complete |
+| 2027-01-01 | Program CLOSED — DS 31 Four Final Targets applied and result recorded; commendation assigned; archived to `archive/programs/program_sonnet_critique_20261214.md`; OC-ORG-41 resolved (Target 7 of program_predicate_calculus_claims_20270101.md) |
 
 ---
 

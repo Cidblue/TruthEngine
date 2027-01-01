@@ -2,7 +2,8 @@
 # (docs/TruthEngine_Design.md section 4). Do not edit by hand; regenerate.
 # HalluMix claim h001 (gold: 0)
 # claim text: Some people are drinking.
-# query: Drinking(OlderMen) functional=False
+# query: Drinking(Older men) functional=False
+# declarations: 8 from auto-generated
 
 # Assertions (natural fact + provenance rows)
 Drinking(E00).
@@ -16,28 +17,10 @@ ProvSrc(P0002, S1).
 ProvRel(P0002, At).
 ProvArg1(P0002, E00).
 ProvArg2(P0002, E01).
-Playing(E02, E03).
-Prov(P0003).
-ProvSrc(P0003, S2).
-ProvRel(P0003, Playing).
-ProvArg1(P0003, E02).
-ProvArg2(P0003, E03).
-AcceptedBy(E04, E05).
-Prov(P0004).
-ProvSrc(P0004, S3).
-ProvRel(P0004, AcceptedBy).
-ProvArg1(P0004, E04).
-ProvArg2(P0004, E05).
-IsA(E06, E07).
-Prov(P0005).
-ProvSrc(P0005, S4).
-ProvRel(P0005, IsA).
-ProvArg1(P0005, E06).
-ProvArg2(P0005, E07).
 Mention(E00).
-Prov(P0006).
-ProvRel(P0006, Mention).
-ProvArg1(P0006, E00).
+Prov(P0003).
+ProvRel(P0003, Mention).
+ProvArg1(P0003, E00).
 
 # Corpus text (E3.5 scope f) — declarations, not assertions
 DocText(D00, a_woman_is_standing_behind_a_table).
@@ -48,59 +31,25 @@ DocText(D04, older_men_at_bar_drinking_alcohol).
 DocText(D05, a_woman_in_a_fancy_skirt_belly_dancing).
 MentionText(E00, older_men).
 MentionText(E01, bar).
-MentionText(E02, girl).
-MentionText(E03, guitar).
-MentionText(E04, pope).
-MentionText(E05, thing).
-MentionText(E06, plant).
-MentionText(E07, flowering_plant).
 
 # Schema conventions (E3.5 scope c) — declarations, not assertions
-SchemaArg2(AcceptedBy).
 SchemaArg2(At).
-SchemaArg2(IsA).
-SchemaArg2(Playing).
 EntityClass(E00, entity).
 EntityClass(E01, entity).
-EntityClass(E02, entity).
-EntityClass(E03, entity).
-EntityClass(E04, entity).
-EntityClass(E05, entity).
-EntityClass(E06, entity).
-EntityClass(E07, entity).
 EntityClass(S1, source).
-EntityClass(S2, source).
-EntityClass(S3, source).
-EntityClass(S4, source).
-
 
 # Declared conventions (Phase 2 intake) — declarations, not assertions
 SourceRank(S1, L3).
-SourceRank(S2, L3).
-SourceRank(S3, L3).
-SourceRank(S4, L3).
-RelReq(AcceptedBy, L3).
 RelReq(At, L3).
 RelReq(Drinking, L3).
-RelReq(IsA, L3).
-RelReq(Playing, L3).
-Target(AcceptedBy, E01).
-Target(At, E01).
-Target(IsA, E01).
-Target(Playing, E01).
-Target(Drinking, E00).
-
-# SlotClass declarations (design 4.18) - declarations, not assertions
-SlotClass(AcceptedBy, Arg1, entity).
-SlotClass(AcceptedBy, Arg2, entity).
+RelReq(Mention, L3).
 SlotClass(At, Arg1, entity).
 SlotClass(At, Arg2, entity).
 SlotClass(Drinking, Arg1, entity).
-SlotClass(IsA, Arg1, entity).
-SlotClass(IsA, Arg2, entity).
-SlotClass(Playing, Arg1, entity).
-SlotClass(Playing, Arg2, entity).
+SlotClass(Mention, Arg1, entity).
+
 # Acquisition floor (design 4.1a, memo section 2, Oct 6 2026)
 EntityClass(AcqHalluMix, source).
 EntityClass(T2025_05, time).
 SourceTime(AcqHalluMix, T2025_05).
+
