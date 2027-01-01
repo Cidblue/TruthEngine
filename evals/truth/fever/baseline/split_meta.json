@@ -1,0 +1,24 @@
+{
+ "seed": 20270101,
+ "n_per_label": 194,
+ "total": 512,
+ "counts": {
+  "SUPPORTS": {
+   "available": 175,
+   "taken": 175
+  },
+  "REFUTES": {
+   "available": 143,
+   "taken": 143
+  },
+  "NOT ENOUGH INFO": {
+   "available": 420,
+   "taken": 194
+  }
+ },
+ "excluded": "subset.jsonl (60 dev claim ids)",
+ "wiki_zip_sha256": "sha256:f3a9abaeddfd15274688adbc07f00f6224d36ccd43bcaa44692c7ad4a742c7a8",
+ "paper_dev_sha256": "sha256:41158707810008747946bf23471e82df53e77a513524b9e3ec1c2e674ef5ef8c",
+ "nei_retrieval": "entity title match on local wiki pages; first 2 sentences per page, max 3 pages",
+ "gold_evidence": "all gold evidence pages present in local wiki dump; page=None rows skipped"
+}

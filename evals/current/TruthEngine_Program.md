@@ -1,6 +1,8 @@
 # TruthEngine Program — Data Series Engine
 
 > **Current stats (2027-01-01):** engine tests 340/340 (run 2026-12-31); sem_synonymy 0 failures (202 terms); FEVER 23/60 (38.33%, blind extraction, run 2026-12-31); HalluMix 11/12 (91.67%). Numbers in the log below are dated historical receipts; FEVER 58/60 was the label-aware baseline, superseded by Targets 1 and 4 of `docs/memory/program_sonnet_critique_20261214.md`.
+>
+> **Target 10 baseline (2027-01-01):** off-the-shelf NLI baseline on dev60 39/60 (65.00%, Wilson [52.4, 75.8]) vs symbolic 23/60 (38.33%, [27.1, 51.0]); held-out 512-claim split 291/512 (56.84%, [52.5, 61.1]); report `docs/memory/eval_target10_baseline_20270101.md`.
 
 **STATUS: ACTIVE (opened Aug 28, 2026).** Phase 0 COMPLETE. Targets A, B1, B2,
 B3, C, D all COMPLETE — `src/truth_engine_test.c`: 340/340 PASS (authoritative run 2026-11-30 per docs/memory/TruthEngine_Meta_Evaluation.md STATS; supersedes 326/326 Oct 13, 2026 and 293/293 Oct 11, 2026 records),
@@ -594,6 +596,7 @@ zero legitimate real-data findings"). When unblocked:
    publication-ready output (tools/pub_output.py pattern) for the TruthEngine.
 
 ## Log
+- 2027-01-01 — **Target 10 complete (baseline comparison).** Off-the-shelf NLI baseline (`MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli`) on dev60 39/60 (65.00%, Wilson [52.4, 75.8]) vs symbolic 23/60 (38.33%, [27.1, 51.0]); gap +26.7 pp (95% CI [8.8, 42.3]). Held-out 512-claim split (seed 20270101; 175 SUPPORTS, 143 REFUTES, 194 NEI; dev 60 excluded): baseline 291/512 (56.84%, [52.5, 61.1]), ECE 0.37; NEI abstention 146/194 (75.3%); wrong abstention on gold SUPPORTS/REFUTES 163/318 (51.3%). Symbolic engine has no held-out score: extracted facts exist for the 60 dev claims only (not yet producible; OC-ORG-29, OC-ORG-35). Report: `docs/memory/eval_target10_baseline_20270101.md`; receipts: `evals/truth/fever/baseline/`; tool: `tools/fever_baseline.py`.
 - 2027-01-01 — **Target 9 complete (docs drift reconciled).** Current-state docs now cite engine tests 340/340, sem_synonymy 0 failures (202 terms), FEVER 23/60 (38.33%, blind extraction) and HalluMix 11/12. FEVER 58/60 is kept only as the dated superseded label-aware baseline. Synonymy description aligned to `max(bigram-Dice, learned SemSynonymy)`. Receipts: `bin_truth_engine_test.exe` run 2026-12-31 (340 passed, 0 failed), `bin_sem_synonymy_test.exe` run 2027-01-01 (0 failures, 202 terms), `evals/truth/fever/verify_summary.txt` (claims 60, correct 23). OC-ORG-34 captured.
 - Oct 14, 2026 — **§13 OPEN ITEM 2 SHIPPED: startup KB pre-pass — structural
   refusals no longer destroy receipts; shared-KB corpora parse each distinct

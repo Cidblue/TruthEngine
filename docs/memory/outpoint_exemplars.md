@@ -777,5 +777,25 @@ This allows:
 
 ---
 
-**End of corpus — 44 outpoint cases captured (OC-ME-001 through OC-ME-013, OC-ORG-01 through OC-ORG-34). All cases are re-derivable: each cites a specific quoted claim, specific evidence of absence, and a specific correction path.**
+## OC-ORG-35 — Target 10 asked for a held-out symbolic score with no held-out extracted records to score (#1 Omitted Data)
+
+**Scene:** `docs/memory/program_sonnet_critique_20261214.md` Target 10 acceptance and fix list, written 2026-12-14.
+
+**Claim made (quoted):** Target 10 Fix: "Compare symbolic engine vs baseline on the same extracted records" and "Score baseline on a held-out FEVER split (hundreds of claims, new seed)"; Acceptance: "Baseline results documented; symbolic engine results compared against baseline".
+
+**Evidence available but unweighed:** `evals/truth/fever/extracted_claims.json` holds 60 claims only — the dev subset. Extraction is manual/LLM (OC-027/OC-ORG-29); no extraction backend exists for new claims. So a held-out split can score a raw-text baseline, but there are no extracted records on which to run the symbolic engine for held-out claims. The acceptance wording implies both systems get a held-out comparison; the artifacts support that comparison only on the 60 dev claims.
+
+**Outpoint:** #1 Omitted Data — the data the acceptance requires (held-out extracted records) does not exist; the criterion did not account for the extraction dependency.
+
+**Correction:** Target 10 compares baseline vs symbolic on the same 60 dev claims and same blind evidence (dev60), and scores the baseline alone on a 512-claim held-out split (seed 20270101). The symbolic held-out score is reported as "not yet producible" pending an extraction backend (OC-ORG-29), not as a gap in the baseline experiment. Report: `docs/memory/eval_target10_baseline_20270101.md`.
+
+**Detector label:** Omitted Data — an acceptance target whose required input artifact does not exist in the repo; detectable by checking every named comparison against available extracted records.
+
+**KU if partial:** none.
+
+**Resolution status:** RESOLVED 2027-01-01 (Target 10, limitation documented).
+
+---
+
+**End of corpus — 45 outpoint cases captured (OC-ME-001 through OC-ME-013, OC-ORG-01 through OC-ORG-35). All cases are re-derivable: each cites a specific quoted claim, specific evidence of absence, and a specific correction path.**
 

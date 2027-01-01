@@ -1,7 +1,7 @@
 # TruthEngine Program — Address Sonnet 5.5 Architecture Critique (2026-12-14)
 
 **Date:** 2026-12-14  
-**Status:** OPEN — Targets 1-9 complete (Target 9: docs drift, done 2027-01-01), Targets 10-12 pending, Target 13 deferred  
+**Status:** OPEN — Targets 1-10 complete (Target 10: baseline comparison, done 2027-01-01), Targets 11-12 pending, Target 13 deferred  
 **Parent:** Conversation with Sonnet 5.5 (architecture critique of TruthEngine)  
 **Related program:** docs/memory/program_truth_engine_upgrade_20261214.md (PARKED — Targets 1-2 complete, Targets 3-4 pending; will resume after this program)
 
@@ -202,19 +202,24 @@ Sonnet reviewed the system architecture and identified critical validity threats
 
 **Result (2027-01-01):** Engine tests 340/340; sem_synonymy 0 failures, 202 terms; FEVER receipt 23/60 unchanged; current-state docs reconciled; historical eval reports and archive left as dated records; docs mention of 1871/1869 terms replaced with 202 in current-state docs. Receipts: `bin_truth_engine_test.exe` run 2026-12-31, `bin_sem_synonymy_test.exe` run 2027-01-01, `evals/truth/fever/verify_summary.txt`.
 
-### Target 10 — Baseline comparison experiment — PRODUCTION
+### Target 10 — Baseline comparison experiment — PRODUCTION — COMPLETE
 
 **Root cause:** Claimed 96.7% may be uninformative due to label-aware extraction, empty NEI KBs, and tuning on the same 60 claims.
 
-**Fix:**
-- [ ] Freeze code, thresholds, and synonym data (git tag / snapshot)
-- [ ] Build dumbest strong baseline: retrieve evidence, run off-the-shelf NLI or LLM verdict, calibrate it
-- [ ] Score baseline on a held-out FEVER split (hundreds of claims, new seed)
-- [ ] Compare symbolic engine vs baseline on the same extracted records
-- [ ] Report calibration and abstention rate on NEI claims
-- [ ] Report confidence intervals (small-sample gains are often noise)
+**Fix (all done):**
+- [x] Freeze code, thresholds, and synonym data: `evals/truth/fever/baseline/FREEZE.json` (SHA-256 snapshot of code, threshold-bearing sources, synonym TSV, dev subset, data files, git HEAD)
+- [x] Build dumbest strong baseline: off-the-shelf NLI `MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli` on claim + raw evidence text; argmax map entailment/contradiction/neutral; threshold calibrated on dev60 only (t=0.55)
+- [x] Score baseline on a held-out FEVER split: 512 claims (175 SUPPORTS, 143 REFUTES, 194 NEI), seed 20270101, dev 60 excluded, built from `paper_dev.jsonl` + local wiki excerpt; split files reproduce byte-identically
+- [x] Compare symbolic engine vs baseline on the same 60 claims and same blind evidence: baseline 39/60 (65.00%, Wilson [52.4, 75.8]) vs symbolic 23/60 (38.33%, [27.1, 51.0]); gap +26.7 pp, 95% CI [8.8, 42.3] (Newcombe)
+- [x] Report calibration and abstention: held-out baseline 291/512 (56.84%, [52.5, 61.1]); ECE 0.37 (overconfident); NEI abstention 146/194 (75.3%), wrong abstention on gold SUPPORTS/REFUTES 163/318 (51.3%); symbolic 20/20 NEI abstain, 36/40 gold SUPPORTS/REFUTES abstain
+- [x] Report confidence intervals: Wilson 95% per accuracy; Newcombe 95% for the baseline-minus-symbolic gap
+- [x] Document experiment: `docs/memory/eval_target10_baseline_20270101.md`; tool `tools/fever_baseline.py` (`split`, `freeze`, `run`); receipts in `evals/truth/fever/baseline/`
 
 **Acceptance:** Baseline results documented; symbolic engine results compared against baseline; confidence intervals reported; experiment reproducible.
+
+**Result (2027-01-01):** Off-the-shelf NLI baseline beats the symbolic engine on the same 60 dev claims (39/60 vs 23/60; gap CI excludes 0). Held-out baseline 291/512 = 56.84% (CI [52.5, 61.1]), below dev60-tuned 65.0%, so dev tuning inflates the dev figure. Raw NLI confidence is badly calibrated (ECE 0.37). Abstention: 75.3% on gold NEI, but 51.3% wrong abstention on gold SUPPORTS/REFUTES. Reproducible via `python tools/fever_baseline.py split|freeze|run`.
+
+**Limit:** The symbolic engine has no held-out score: extracted facts exist only for the 60 dev claims (manual/LLM extraction), so the engine-vs-baseline comparison on held-out records is not yet producible (OC-ORG-29, OC-ORG-35). Local wiki dump is a 51-page excerpt, so the held-out split is a filtered census; NEI evidence there is retrieved, not gold. Baseline uses a FEVER-ANLI-trained model (strong but standard off-the-shelf).
 
 ### Target 11 — Marginal contribution per detector — PRODUCTION
 
@@ -300,6 +305,7 @@ This program **parks** `docs/memory/program_truth_engine_upgrade_20261214.md` (t
 | 2026-12-14 | Created — 12 targets derived from Sonnet 5.5 architecture critique; parks program_truth_engine_upgrade_20261214.md (Targets 3-4 pending) |
 | 2026-12-31 | Target 7 complete — confidence-weighted Pass 1, entity-name buffers widened 24→64; FEVER 23/60 unchanged; OC-ORG-33 captured; committed faa9a5f |
 | 2027-01-01 | Target 9 complete — docs drift reconciled to current receipts (340/340 engine tests, 202 terms, FEVER 23/60 blind); synonymy layer description unified; OC-ORG-34 captured |
+| 2027-01-01 | Target 10 complete — baseline comparison experiment: off-the-shelf NLI baseline (DeBERTa-v3-mnli-fever-anli) vs symbolic on dev60 (39/60 vs 23/60); held-out 512-claim split baseline 291/512 (56.84%, CI [52.5, 61.1]); CIs, calibration (ECE 0.37), abstention reported; receipts `evals/truth/fever/baseline/`; report `docs/memory/eval_target10_baseline_20270101.md`; tool `tools/fever_baseline.py`; OC-ORG-35 captured |
 
 ---
 

@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-05  
 **Created:** 2026-12-05  
-**Revised:** 2026-12-05  
+**Revised:** 2027-01-01  
 
 ## Purpose
 
@@ -23,6 +23,8 @@ Contains Layer 3 Python tools that communicate with Layer 2 ONLY via `.tl` / CSV
 - `pub_output.py` — Publication-ready output generator
 - `prep_notmnist.py` — Convert notMNIST PNG folders into TL tensor files
 - `_scale_up.py` — WordNet/PPDB scale-up for gen_sem_synonymy_data.py
+- `doc_check.py` — Doc-stat drift checker: reads the real sources (engine test binary, sem_synonymy TSV/test, FEVER + HalluMix receipts) and prints only current-state doc lines whose numbers disagree; exit 0 = clean
+- `fever_baseline.py` — Target 10 baseline comparison experiment: builds the held-out FEVER split from `paper_dev.jsonl` + local `wiki-pages.zip`, writes the freeze snapshot, and scores an off-the-shelf NLI model on dev60 + held-out with Wilson CIs, calibration, and abstention stats. `run` imports torch + transformers (installed locally); other tools stay stdlib-only. Receipts in `evals/truth/fever/baseline/`
 
 ## Local Contracts
 
@@ -40,6 +42,8 @@ Contains Layer 3 Python tools that communicate with Layer 2 ONLY via `.tl` / CSV
 
 - Tool output .tl files must parse without errors via `tl_kb_load`
 - `bin_truth_engine_test.exe` must pass 340/340 after tool changes that affect emitted corpora
+- `python tools/doc_check.py` exits 0 after doc-stat changes (use `--no-engine` for a fast check)
+- `python tools/fever_baseline.py split` then `run` regenerates the Target 10 receipts in `evals/truth/fever/baseline/`
 
 ## Child DOX Index
 

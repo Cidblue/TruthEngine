@@ -1,0 +1,32 @@
+Target 10 - NLI baseline on FEVER dev60
+model: MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli
+Dev60 (dev set used to tune threshold)
+threshold: max_prob < 0.55 -> NOT ENOUGH INFO
+
+claims: 60  correct: 39  accuracy: 0.6500  Wilson95: [0.5236, 0.7583]
+
+Per gold label:
+  SUPPORTS        n= 20 correct=  8 acc=0.4000 CI=[0.2188, 0.6134]  [SUPPORTS=8 REFUTES=0 NEI=12]
+  REFUTES         n= 20 correct= 12 acc=0.6000 CI=[0.3866, 0.7812]  [SUPPORTS=1 REFUTES=12 NEI=7]
+  NOT ENOUGH INFO n= 20 correct= 19 acc=0.9500 CI=[0.7639, 0.9911]  [SUPPORTS=1 REFUTES=0 NEI=19]
+
+Abstention (verdict NOT ENOUGH INFO):
+  overall: 38/60 = 63.33%
+  gold NEI abstention rate: 19/20 = 95.00%
+  gold SUPPORTS/REFUTES wrongly abstained: 19/40 = 47.50%
+
+Confidence calibration (max prob bins):
+  bin            n    mean_conf  accuracy
+  [0.0,0.4)     0       -         -
+  [0.4,0.6)     3      0.5706    0.6667
+  [0.6,0.8)     5      0.6741    0.6000
+  [0.8,1.0)    52      0.9892    0.6538
+  expected calibration error (ECE): 0.3016
+
+Symbolic engine on the same 60 dev claims (evals/truth/fever/verify_results.csv):
+  claims: 60  correct: 23  accuracy: 0.3833  Wilson95: [0.2709, 0.5098]
+  baseline minus symbolic: 0.2667  95% CI [0.0879, 0.4228] (Newcombe)
+  symbolic abstention (UNKNOWN) on gold NEI: 20/20 = 100.00%
+  symbolic abstention (UNKNOWN) on gold SUPPORTS/REFUTES: 36/40 = 90.00%
+  same records: both read evals/truth/fever/subset_evidence_blind.json evidence text
+  note: symbolic verdicts come from LLM-extracted facts; baseline reads raw evidence text

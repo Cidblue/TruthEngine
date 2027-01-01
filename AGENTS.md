@@ -128,6 +128,7 @@ All four compile commands are in `build.bat`.
 - `bin_truth_engine_test.exe` — engine acceptance tests (target: 340/340; current run 2026-12-31; see `evals/current/TruthEngine_Program.md` for authoritative stats)
 - `bin_truth_verify.exe` — claim verification runner (Target D); FEVER accuracy authoritative source: `evals/current/TruthEngine_Program.md` (single authoritative stats source; current receipt: FEVER 23/60 (38.33%), blind extraction, run 2026-12-31; 58/60 was the superseded label-aware baseline)
 - `bin_sem_synonymy_test.exe` — semantic-synonymy service tests
+- `python tools/doc_check.py` — doc-stat drift check: prints only current-state doc lines whose numbers disagree with the real sources; exit 0 = clean (use `--no-engine` to skip the slow engine test run)
 
 ## Session Start Requirements
 

@@ -349,6 +349,15 @@ extraction (Targets 1 and 4 of `docs/memory/program_sonnet_critique_20261214.md`
 extraction never sees gold labels, and NEI claims get entity-based evidence
 retrieval.
 
+**Baseline comparison (Target 10, 2027-01-01).** Full report:
+`docs/memory/eval_target10_baseline_20270101.md`. On the same 60 dev claims an
+off-the-shelf NLI baseline scores 39/60 (65.00%, Wilson [52.4, 75.8]) vs the
+symbolic engine's 23/60 (38.33%, [27.1, 51.0]) — gap +26.7 pp, 95% CI
+[8.8, 42.3]. On a held-out 512-claim split (seed 20270101, dev 60 excluded)
+the baseline scores 291/512 (56.84%, [52.5, 61.1]) with ECE 0.37 and 75.3%
+abstention on gold NEI. The symbolic engine has no held-out score yet:
+extracted facts exist only for the 60 dev claims.
+
 **Known limitations / future work:**
 - **Extraction is manual/LLM-dependent** — no automated extraction backend.
   The 60-claim subset was hand-extracted; scaling to 185k requires automation.

@@ -1,0 +1,75 @@
+{
+ "date": "2027-01-01",
+ "files": {
+  "evals/truth/fever/extracted_claims.json": {
+   "bytes": 27122,
+   "sha256": "sha256:7269bc6ae83b2f9569b186acf148fb21fe6ca7da3c04b952ddc188ca1f754aad"
+  },
+  "evals/truth/fever/manifest.tsv": {
+   "bytes": 7850,
+   "sha256": "sha256:df1718105ed8c9a3b172a220c27265337bd5d88fa413c3ee2d98df7f27e0ecc1"
+  },
+  "evals/truth/fever/paper_dev.jsonl": {
+   "bytes": 2168767,
+   "sha256": "sha256:41158707810008747946bf23471e82df53e77a513524b9e3ec1c2e674ef5ef8c"
+  },
+  "evals/truth/fever/subset.jsonl": {
+   "bytes": 14004,
+   "sha256": "sha256:d1989c634c7bdf6daa5b0cec9cbf9cddb4289f7ec0df640fe04944a7c2058b86"
+  },
+  "evals/truth/fever/subset_evidence_blind.json": {
+   "bytes": 34178,
+   "sha256": "sha256:daea7021c451cc197930faba3c08737c83d139be2c948939deb3dd1175e7e92e"
+  },
+  "evals/truth/fever/subset_gold.json": {
+   "bytes": 3028,
+   "sha256": "sha256:f59406e2e3c8e15b5ad7fdac0c529d63175df8c3edf3e1b7c6a987d07b2be4ff"
+  },
+  "evals/truth/fever/verify_results.csv": {
+   "bytes": 5972,
+   "sha256": "sha256:ca9373feffdc45143ff94832371b475f31188f13d219664ad40edbc5c7b46d0a"
+  },
+  "evals/truth/fever/verify_summary.txt": {
+   "bytes": 7049,
+   "sha256": "sha256:f3bc3ab4417640ade53d16c9e4ad6bd087405f76e7391a58c602218028848b5c"
+  },
+  "evals/truth/fever/wiki-pages.zip": {
+   "bytes": 521110,
+   "sha256": "sha256:f3a9abaeddfd15274688adbc07f00f6224d36ccd43bcaa44692c7ad4a742c7a8"
+  },
+  "evals/truth/sem_synonymy_data.tsv": {
+   "bytes": 6149,
+   "sha256": "sha256:cb6ddef6441c9836fe4f1b201eee8f22b53783db2b8d85b57e0c160504e6e68c"
+  },
+  "include/truth_engine.h": {
+   "bytes": 6514,
+   "sha256": "sha256:132090e2f18907cbd7e5f20e178b07de0000a882a3dffbddc2d8a6d3004b5799"
+  },
+  "src/sem_synonymy.c": {
+   "bytes": 11208,
+   "sha256": "sha256:5a7fbcd90d1880167b33099246c408b59b87a8fcd8e24c650851531189baebc5"
+  },
+  "src/truth_engine.c": {
+   "bytes": 170623,
+   "sha256": "sha256:4817af58ab8b0138b4efa18565371c6dc5acadd66e8846a94414b4223bc8db8f"
+  },
+  "src/truth_verify.c": {
+   "bytes": 144671,
+   "sha256": "sha256:289224f14c869d7975bbc87ad9aa946702696d45e2c631201f288cd1adedefa2"
+  },
+  "tools/fever_baseline.py": {
+   "bytes": 22598,
+   "sha256": "sha256:230e7abd257c59aa25e93b338a1429fb107ff3b2d1c528bb1cd66ab81c8a05d5"
+  },
+  "tools/truth_fever.py": {
+   "bytes": 32233,
+   "sha256": "sha256:4eb3f5473237cf02c09d08241b207fd6dbc224a287be483871e47accfd61335e"
+  },
+  "tools/truth_verify_chain.py": {
+   "bytes": 10864,
+   "sha256": "sha256:9db071ffecbffc7186bfbfe96a6be10285cf8ee0a503915bbd2cbdaf8d34c154"
+  }
+ },
+ "git_head": "75d99005637e360f20d36cb1cc4b62b14e9dfc83",
+ "note": "Thresholds are constants inside the hashed source files (e.g. tsyn in src/truth_verify.c)."
+}
