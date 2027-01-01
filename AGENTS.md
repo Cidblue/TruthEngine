@@ -98,7 +98,7 @@ src/        Layer 2 C sources (truth_engine.c, truth_verify.c, truth_engine_test
 tools/      Layer 3 Python tooling (truth_ingest.py, truth_extract_*.py, truth_fever.py, truth_hallumix.py, truth_grade_check.py, etc.)
 docs/       Design docs (TruthEngine_Design.md, Truth_Algorithm_Feasibility.md, TruthEngine_Pipelines.md, TruthEngine_Outpoint_Pluspoint_Nuance.md, TruthEngine_Manifest.md)
 evals/truth/ Program record + sem_synonymy_data.tsv training data
-skills/     Data Series evaluation skills + ai_hero_skills C adaptations
+skills/     Project-only skills (ask-advisor.md); shared skills live in the Freebuff global skills list
 resources/data/ Runtime assets — DataSeries(mostly cleaned).txt (canonical source document, never altered), lexicon.tl (word-level lexicon)
 build.bat   Direct gcc build script (no premake needed)
 ```
@@ -135,9 +135,9 @@ All four compile commands are in `build.bat`.
 
 Before starting any work in a new session, the agent MUST:
 
-1. **Activate Skill 9** — Read and apply `skills/09_self_audit_and_known_unknowns.md` as a continuous background process during all work.
+1. **Activate Skill 9** — Read and apply the global skill `09-self-audit-and-known-unknowns` as a continuous background process during all work.
 
-2. **Activate Skill 14** — Read and apply `skills/14_token-saver-SKILL.md` as a continuous background process during all work.
+2. **Activate Skill 14** — Read and apply the global skill `14-token-saver` as a continuous background process during all work.
 
 3. **Activate Skill 19 (adversarial re-derivation)** — Before building on the previous session’s conclusions, re-derive the 1-2 most load-bearing claims from their artifacts in fresh context.
 
@@ -158,7 +158,7 @@ Before starting any work in a new session, the agent MUST:
 Data Series Skill 9 is active during all sessions as a continuous background process.
 
 ## Skills
-The `skills/` folder contains the Data Series evaluation skills (01–23) plus the `ai_hero_skills/` C adaptations (27 skills from https://www.aihero.dev/skills, organized into six groups). See `skills/AGENTS.md` and `skills/ai_hero_skills/AGENTS.md`.
+All shared skills live in the Freebuff global skills list: the Data Series evaluation skills (01–23) and the language-agnostic engineering skills from https://www.aihero.dev/skills, organized into six groups with group-prefixed names (each detects the project language and applies its idioms). The local `skills/` folder holds only project-only skills — currently `ask-advisor.md`. Any new skill added to `skills/` is project-only by default. See `skills/AGENTS.md`.
 
 ## Original Location
 Source of this copy: `d:\C++\Dev\HoloVecSumMem` (files copied, not moved — originals remain in place).
@@ -175,8 +175,7 @@ Source of this copy: `d:\C++\Dev\HoloVecSumMem` (files copied, not moved — ori
 | `docs/AGENTS.md` | Design documentation | TruthEngine_Design.md, pipelines, manifest, nuance docs; architectural decisions |
 | `evals/AGENTS.md` | Evaluation data and program record | TruthEngine_Program.md, bench results, sem_synonymy_data.tsv, label CSVs |
 | `resources/data/AGENTS.md` | Runtime assets | DataSeries(mostly cleaned).txt (canonical, never altered); Harness-Loop-Graph-Essay.md; lexicon.tl (word-level lexicon, Target 2) |
-| `skills/AGENTS.md` | Data Series evaluation skills | skills/01_ through skills/23_; evaluation methodology |
-| `skills/ai_hero_skills/AGENTS.md` | AI Hero skill adaptations | 27 skills in six groups (01-getting-started through 06-reference) |
+| `skills/AGENTS.md` | Project-only skills folder | `ask-advisor.md`; states which skills are global and the project-only rule for new skills |
 | `docs/memory/AGENTS.md` | Project memory manager | CURRENT_STATUS.md, Ideal_Scene.md, outpoint_exemplars.md, TruthEngine_Meta_Evaluation.md |
 | `docs/agents/data-series-evaluator-agent/AGENTS.md` | Data Series Evaluator Agent operational home | agent.md, trigger.md, connections.md, instructions/, memory/, output/, skills/ |
 | `archive/AGENTS.md` | Receipt storage | build-artifacts/, programs/ — superseded generated files and completed program checklists |

@@ -1321,3 +1321,9 @@ This allows:
 **KU if partial:** Not yet fixed; path named.
 
 **Resolution status:** OPEN 2027-01-01 — measured in `docs/memory/eval_target16_evidence_atoms_20270101.md`.
+
+---
+
+## Note — Skill location update (2027-01-01, appended; earlier entries unchanged)
+
+All earlier cases in this file refer to local files under `skills/` (for example `skills/01_` through `skills/23_` and `skills/ai_hero_skills/`). Those local copies were removed on 2027-01-01. All shared skills now live in the Freebuff global skills list; see `skills/AGENTS.md`. The old paths in earlier entries are historical records only.

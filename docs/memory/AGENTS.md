@@ -36,7 +36,7 @@ This directory is the TruthEngine project's **memory manager**. It holds the liv
 
 Based on existing usage in this project, an `AGENTS.md` file goes in a directory when:
 
-- The directory serves as a **hub or collection point** for multiple related artifacts (e.g., project root, `skills/`, `skills/ai_hero_skills/`, `docs/memory/`).
+- The directory serves as a **hub or collection point** for multiple related artifacts (e.g., project root, `skills/`, `docs/memory/`).
 - New agents or sessions need **orientation** on what's in the directory and how to use it.
 - The directory contains **living documents that are actively maintained** (not just static reference or code).
 

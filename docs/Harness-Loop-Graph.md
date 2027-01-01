@@ -38,8 +38,8 @@ A loop is a repeating operational cycle with defined entry/exit conditions.
 
 **Entry:** New chat session begins.
 
-1. Activate Skill 9 — Read `skills/09_self_audit_and_known_unknowns.md` as continuous background process.
-2. Activate Skill 14 — Read `skills/14_token-saver-SKILL.md` as continuous background process.
+1. Activate Skill 9 — Read global skill `09-self-audit-and-known-unknowns` as continuous background process.
+2. Activate Skill 14 — Read global skill `14-token-saver` as continuous background process.
 3. Activate Skill 19 — Re-derive the 1-2 most load-bearing claims from their artifacts in fresh context.
 4. Activate Skill 20 — Sweep session work for uncaptured outpoints; append to `docs/memory/outpoint_exemplars.md`.
 5. Verify build: `build.bat` produces all four binaries without errors.

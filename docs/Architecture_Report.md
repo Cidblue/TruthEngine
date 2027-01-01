@@ -2,7 +2,7 @@
 
 **Generated:** Nov 21, 2026  
 **Scope:** Layer 1 (TL Framework) + Layer 2 (Truth Engine) + Layer 3 (Python tools)  
-**Method:** `skills/ai_hero_skills/04-engineering/04.1-improve-codebase-architecture.md` scan
+**Method:** global skill `engineering-01-improve-codebase-architecture` scan (old local path `skills/ai_hero_skills/04-engineering/04.1-improve-codebase-architecture.md`, removed 2027-01-01)
 
 ---
 

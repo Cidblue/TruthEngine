@@ -84,10 +84,10 @@ These items remain from the reorganization checklist but are **not blocking** an
 | 3 | hallumix/verify_results.csv + summary | Addressed | Program Target 2 (resolve HalluMix benchmark gap) |
 | 4 | Update docs/TruthEngine_Manifest.md to reference evals/current | Open | Manifest already references evals/current as canonical |
 | 5 | Verify Pipelines.md quick-reference | Open | CLAUDE.md already has pipeline quick-reference |
-| 6 | Create skills/22_skill_system_map.md | Addressed | Program Target 5 (deferrable) |
+| 6 | Create skills/22_skill_system_map.md | Addressed | Local file removed 2027-01-01; `skills/AGENTS.md` lists the global skills |
 | 7 | Reorganize Skill 9 into core + modules | Open | Skill 9 functions as continuous background process |
 | 8 | Add ai_hero-style Ideal Scene skill | Open | Ideal Scene exists as standalone doc |
-| 9 | Merge Skill 17 into Skill 5 | Open | Both skills exist independently; no conflict |
+| 9 | Merge Skill 17 into Skill 5 | Addressed | 2027-01-01: Pull the Thread merged into global `05-investigation-and-string-pulling`; global `17-pull-the-thread` removed |
 | 10 | Consider merging Skills 14+15, 18+19, 20+21 | Open | Label-only consideration, no content loss risk |
 | 11 | Run truth_verify on FEVER + HalluMix | Addressed | Program Targets 1–2 (reconcile FEVER stat + resolve HalluMix gap) |
 | 12 | Four Final Targets (DS 31) | Addressed | Program Target 4 (apply DS 31 to this evaluation) |
@@ -125,7 +125,7 @@ These items remain from the reorganization checklist but are **not blocking** an
 | Program record | `evals/current/TruthEngine_Program.md` | Authoritative targets, status, stats |
 | Operator map | `docs/OPERATIONS.md` | Harnesses, loops, graphs, pipelines, quick reference |
 | Session quick-start | `CLAUDE.md` | One-page build + session start + which pipeline when |
-| Session-start skills | `skills/09_*.md`, `skills/14_*.md` | Self-audit + token saver |
+| Session-start skills | global `09-self-audit-and-known-unknowns`, `14-token-saver` | Self-audit + token saver (local `skills/` copies removed 2027-01-01) |
 | Reorganized program (archived) | `archive/programs/Program_Reorganization.md` | Completed reorganization checklist |
 | Ideal Scene Advancement program (archived) | `archive/programs/program_ideal_scene_advancement_20261206.md` | Closed program — 5 targets (4 production complete, 1 deferrable) |
 

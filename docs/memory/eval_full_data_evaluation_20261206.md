@@ -45,8 +45,8 @@ The TruthEngine project is a structural truth auditor built on the Tensor Logic 
 - 4 header files: tensor_logic.h, tl_lang.h, truth_engine.h, sem_synonymy.h
 - 14 Python tools in tools/
 - 8 design docs in docs/
-- 23 Data Series skills (skills/01_ through skills/23_)
-- 27 ai_hero_skills in skills/ai_hero_skills/
+- 23 Data Series skills (then local `skills/01_` through `skills/23_`; now global skills, local copies removed 2027-01-01)
+- 27 ai_hero_skills (then local `skills/ai_hero_skills/`; now global skills, local copies removed 2027-01-01)
 - Bench corpora and results in evals/truth/
 - Canonical source: resources/data/DataSeries(mostly cleaned).txt (8998 lines, never altered)
 
@@ -217,7 +217,7 @@ The project's Ideal Scene is maintained at docs/memory/Ideal_Scene.md (12 points
 | 8 | Emit convention declarations for project corpora | Partial — bench corpus yes; FEVER yes (SourceRank, RelReq, Target, ExpectedWindow, SlotClass emitted; Wrong Target #9 fires); HalluMix no |
 | 9 | Have Harness-Loop-Graph.md | Attained — document exists |
 | 10 | Apply Four Final Targets (DS 31) to every evaluation | **NOT DONE** — this evaluation is the first application |
-| 11 | Single skill-system map | Attained — skills/22_skill_system_map.md exists |
+| 11 | Single skill-system map | Attained — `skills/22_skill_system_map.md` existed then (removed 2027-01-01; now `skills/AGENTS.md`) |
 | 12 | Root free of stray artifacts | Attained — root clean |
 
 **Primary statistic:** "Outpoint cases captured per session" — should trend toward 0 as the project approaches Ideal Scene. This session: 3 new cases.
@@ -259,7 +259,7 @@ Per Skill 7 (DS 23/DS 24/DS 31/DS 43/DS 48), here is the program with terminable
 - [ ] Target 4: (A) If not approached: gather new data, investigate further, REEVALUATE. (B) If approached/attained: commend — record the milestone
 - **Acceptance:** This evaluation is closed with either commendation or a new reevaluation cycle
 
-**Target 5 — Create skills/22_skill_system_map.md — DEFERRABLE**
+**Target 5 — Create skills/22_skill_system_map.md — DEFERRABLE** (file removed 2027-01-01; now `skills/AGENTS.md` lists the global skills)
 - [ ] Map Data Series skills 1–23 to ai_hero_skills groups and to project functions
 - [ ] Ensure no contradictory skill counts between docs (root says 27, skills docs say 27 — already resolved)
 - **Acceptance:** Single authoritative skill-system map exists; no contradictory counts

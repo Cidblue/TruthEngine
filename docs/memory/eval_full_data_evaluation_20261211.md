@@ -50,8 +50,8 @@ The TruthEngine project is a structural truth auditor built on the Tensor Logic 
 | Header files | 4 | tensor_logic.h, tl_lang.h, truth_engine.h, sem_synonymy.h |
 | Python tools | 14 | truth_ingest.py, truth_extract_template.py, truth_extract_validate.py, truth_fever.py, truth_hallumix.py, truth_grade_check.py, truth_crossdoc.py, truth_fever_mine_pairs.py, gen_sem_synonymy_data.py, chat_survey.py, pub_output.py, prep_notmnist.py, _scale_up.py |
 | Design docs | 8 | TruthEngine_Design.md, TruthEngine_Manifest.md, TruthEngine_Pipelines.md, TruthEngine_Outpoint_Pluspoint_Nuance.md, Truth_Algorithm_Feasibility.md, Architecture_Report.md, Harness-Loop-Graph.md, OPERATIONS.md |
-| Data Series skills | 23 | skills/01_ through skills/23_ |
-| ai_hero_skills | 27 | skills/ai_hero_skills/ (six groups) |
+| Data Series skills | 23 | then local `skills/01_` through `skills/23_`; now global skills, local copies removed 2027-01-01 |
+| ai_hero_skills | 27 | then local `skills/ai_hero_skills/` (six groups); now global skills with group prefixes, local copies removed 2027-01-01 |
 | Canonical source | 1 | resources/data/DataSeries(mostly cleaned).txt (8998 lines, never altered) |
 
 **Verification results (run 2026-12-11):**
@@ -267,7 +267,7 @@ The project's Ideal Scene is maintained at docs/memory/Ideal_Scene.md (12 points
 | 8 | Emit convention declarations for project corpora | **Partial** — bench corpus yes; FEVER yes (SourceRank, RelReq, Target, ExpectedWindow, SlotClass emitted; Wrong Target #9 fires); HalluMix NO declarations emitted; SameAs and ExpectedWindow absent from all production corpora |
 | 9 | Have Harness-Loop-Graph.md | Attained — document exists |
 | 10 | Apply Four Final Targets (DS 31) to every evaluation | Attained — this evaluation applies them as Target 4 |
-| 11 | Single skill-system map | Attained — skills/22_skill_system_map.md exists |
+| 11 | Single skill-system map | Attained — `skills/22_skill_system_map.md` existed then (removed 2027-01-01; now `skills/AGENTS.md`) |
 | 12 | Root free of stray artifacts | Attained — root clean |
 
 **Primary statistic:** "Outpoint cases captured per session" — should trend toward 0 as the project approaches Ideal Scene. This session: 1 new case (OC-ORG-18).

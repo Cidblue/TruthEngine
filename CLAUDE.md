@@ -22,8 +22,8 @@ gcc -O2 -Wall -Wextra -Iinclude -o bin_sem_synonymy_test.exe src\sem_synonymy_te
 
 Before starting work:
 
-1. **Activate Skill 9** — Read `skills/09_self_audit_and_known_unknowns.md` as continuous background process.
-2. **Activate Skill 14** — Read `skills/14_token-saver-SKILL.md` as continuous background process.
+1. **Activate Skill 9** — Read the global skill `09-self-audit-and-known-unknowns` as continuous background process.
+2. **Activate Skill 14** — Read the global skill `14-token-saver` as continuous background process.
 3. **Activate Skill 19** — Re-derive 1-2 most load-bearing claims from their artifacts (not handoff summary).
 4. **Activate Skill 20** — Sweep session work for uncaptured outpoints; append to `docs/memory/outpoint_exemplars.md`.
 5. **Verify build** — `build.bat` produces all four binaries without errors.
@@ -49,8 +49,7 @@ Before starting work:
 | `docs/memory/outpoint_exemplars.md` | Append-only outpoint case corpus (Skill 20); re-derivable wrongness for each case |
 | `docs/OPERATIONS.md` | Single operator map: all harnesses, loops, graphs, pipelines |
 | `evals/current/TruthEngine_Program.md` | Canonical program record: targets, status, authoritative stats |
-| `skills/AGENTS.md` | Data Series skills 01–23 index |
-| `skills/23_checklist_program.md` | Skill 23: turn approved plans into updated checklists |
+| `skills/AGENTS.md` | Project-only skills folder (`ask-advisor.md`); shared skills live in the Freebuff global skills list |
 | `resources/data/DataSeries(mostly cleaned).txt` | Canonical Data Series source — never altered |
 | `resources/data/lexicon.tl` | Word-level lexicon (lemmas, classes, frames, slots, prepositions, hypernyms) |
 

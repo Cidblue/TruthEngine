@@ -27,8 +27,8 @@ This is a major departure from the Ideal Scene because a truth-engine that does 
 - 4 header files: tensor_logic.h, tl_lang.h, truth_engine.h, sem_synonymy.h
 - 12 Python tools in tools/
 - 6 design docs in docs/
-- 21 Data Series skills (skills/01_ through skills/21_)
-- 21 AI Hero skills (skills/ai_hero_skills/)
+- 21 Data Series skills (then local `skills/01_` through `skills/21_`; now global skills, local copies removed 2027-01-01)
+- 21 AI Hero skills (then local `skills/ai_hero_skills/`; now global skills, local copies removed 2027-01-01)
 - Bench corpora and results in evals/truth/
 - Canonical source: resources/data/DataSeries(mostly cleaned).txt (8998 lines)
 

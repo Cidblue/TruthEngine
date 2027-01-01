@@ -6,7 +6,7 @@
 
 ## Purpose
 
-Operational home for the Data Series Evaluator Agent, referenced in skills/AGENTS.md line 44. This agent performs full-cycle Data Series evaluations using Skills 1–8 on any subject presented.
+Operational home for the Data Series Evaluator Agent. This agent performs full-cycle Data Series evaluations using Skills 1–8 on any subject presented; those skills live in the Freebuff global skills list (01-outpoint-recognition through 08-evaluation-review-and-correction).
 
 ## Ownership
 
@@ -21,7 +21,7 @@ Operational home for the Data Series Evaluator Agent, referenced in skills/AGENT
 
 ## Local Contracts
 
-- Skills are used by the Data Series Evaluator Agent at this path (per skills/AGENTS.md line 52)
+- Skills are used by the Data Series Evaluator Agent from the Freebuff global skills list (`01-outpoint-recognition` through `08-evaluation-review-and-correction`)
 - The agent applies Skills 1–8 in sequence: Outpoint Recognition → Pluspoint Recognition → Ideal Scene Formulation → Data/Situation Analysis → Investigation → The Why → Programming → Review/Correction
 - Evaluation output format: SITUATION, DATA, STATS, WHY, IDEAL SCENE, HANDLING (with Four Final Targets and dated completion status)
 

@@ -37,7 +37,7 @@ The TruthEngine project should be a self-auditing structural truth auditor that:
 
 10. **Applies the four final targets (DS 31) to every project evaluation** — verify dones, check situation, check Ideal Scene, reevaluate or commend.
 
-11. **Maintains a single skill-system map** — `skills/AGENTS.md` (or `skills/22_skill_system_map.md`) maps Data Series skills 1–21 to ai_hero_skills groups and to project functions, with no contradictory skill counts between docs.
+11. **Maintains a single skill-system map** — `skills/AGENTS.md` lists the global skills and the project-only skills (local `skills/22_skill_system_map.md` and local skill copies removed 2027-01-01), with no contradictory skill counts between docs.
 
 12. **Keeps the project root free of stray artifacts** — build logs, test outputs, debug scripts, and one-off migrations live in `archive/build-artifacts/` or are deleted; no duplicated directory taxonomies at root.
 

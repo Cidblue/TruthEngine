@@ -9,15 +9,14 @@ _Aug 29, 2026. Comprehensive reference for all 14 Data Series outpoints and 14
 pluspoints as computable checks over a structured fact KB. Purpose: guide rule
 development, ingestion design, and confidence calibration for real-world data._
 
-**Source:** skills/01 (Outpoint Recognition) · skills/02 (Pluspoint Recognition) ·
-skills/03-08 (Evaluation Methodology) · Data Series 1R, 2, 2-1, 4, 5, 6, 7, 8,
+**Source:** global skills `01-outpoint-recognition` · `02-pluspoint-recognition` ·
+`03-ideal-scene-formulation` through `08-evaluation-review-and-correction` · Data Series 1R, 2, 2-1, 4, 5, 6, 7, 8,
 9, 10, 11, 12, 13, 15, 18, 19, 20, 22, 23, 25, 29, 30, 34, 36, 37, 38, 39,
 40, 41, 42, 44, 45, 46, 50
 
 **Related:** [TruthEngine_Design.md](TruthEngine_Design.md) ·
 [../evals/current/TruthEngine_Program.md](../evals/current/TruthEngine_Program.md) ·
-[skills/01_outpoint_recognition.md](../skills/01_outpoint_recognition.md) ·
-[skills/02_pluspoint_recognition.md](../skills/02_pluspoint_recognition.md)
+global skills `01-outpoint-recognition` · `02-pluspoint-recognition` (local copies removed 2027-01-01)
 
 ---
 
