@@ -757,5 +757,25 @@ This allows:
 
 ---
 
-**End of corpus — 43 outpoint cases captured (OC-ME-001 through OC-ME-013, OC-ORG-01 through OC-ORG-33). All cases are re-derivable: each cites a specific quoted claim, specific evidence of absence, and a specific correction path.**
+## OC-ORG-34 — Target 9 acceptance criterion written against a superseded baseline (#11 Contrary Facts)
+
+**Scene:** `docs/memory/program_sonnet_critique_20261214.md` Target 9 (accepted 2026-12-14) and current-state docs citing FEVER stats.
+
+**Claim made (quoted):** Target 9 Acceptance: "All docs cite 340/340 engine tests and 58/60 FEVER accuracy; synonymy layer description is consistent." Root cause: "FEVER stats (59/60 vs 58/60)".
+
+**Evidence available but unweighed:** Targets 1 and 4 of the same program replaced label-aware extraction with blind extraction and re-verified FEVER at 23/60 (38.33%). `evals/truth/fever/verify_summary.txt` (run 2026-12-31) reports `claims: 60  correct: 23  accuracy: 0.3833`. Current-state docs still cited 58/60 as current (AGENTS.md, evals/truth/fever/AGENTS.md, docs/TruthEngine_Pipelines.md, docs/memory/CURRENT_STATUS.md), docs cited sem_synonymy as 1871 terms while `bin_sem_synonymy_test.exe` reports 202 terms, and Pipelines described E2 relation similarity as lexical only.
+
+**Outpoint:** #11 Contrary Facts — the acceptance criterion named a stale number (58/60) that contradicted the program's own newer receipt (23/60).
+
+**Correction:** Target 9 set current-state docs to 340/340 engine tests, 0 failures / 202 terms sem_synonymy, and FEVER 23/60 (blind extraction); 58/60 is kept only as a dated superseded label-aware baseline, and historical eval reports are left as dated records. Synonymy description aligned to `max(bigram-Dice, learned SemSynonymy)`.
+
+**Detector label:** Contrary Facts — a current-state claim that disagrees with a newer receipt in the same repo; detectable by comparing stated stats against the latest summary output.
+
+**KU if partial:** none.
+
+**Resolution status:** RESOLVED 2027-01-01 (Target 9).
+
+---
+
+**End of corpus — 44 outpoint cases captured (OC-ME-001 through OC-ME-013, OC-ORG-01 through OC-ORG-34). All cases are re-derivable: each cites a specific quoted claim, specific evidence of absence, and a specific correction path.**
 

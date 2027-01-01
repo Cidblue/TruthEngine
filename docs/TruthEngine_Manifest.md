@@ -14,6 +14,8 @@ _Last updated: Oct 13, 2026 (**MEMO §4 PATH 5 SHIPPED: Altered Importance on th
 
 ---
 
+**Current stats (2027-01-01):** engine tests 340/340; sem_synonymy 0 failures (202 terms); FEVER 23/60 (38.33%, blind extraction — 58/60 was the superseded label-aware baseline); HalluMix 11/12.
+
 ## Core files (Layer 1 — TL Framework)
 
 _The standalone manifest for this layer — the complete Tensor Logic language
@@ -31,8 +33,10 @@ file set, build recipe, and dependency contract — lives in
 | ------------------------------------- | ---------------------------------------------------- | ---------------------------- |
 | `include/truth_engine.h`              | Outpoint rule library, audit API, audit-time per-finding confidence; **#9 judging logic (Sep 18, 2026)**; **pluspoint layer (P5): scope marks + `truth_engine_set_scope_mark`, `TruthPluspointId`, `TruthScopeLog`, `truth_scope_*` queries; mark-log cap 512→2048 (B2, Sep 19, 2026)**; **findings-first derivation v2: `TruthVerdictDerivation` + `truth_engine_derive_verdict_ex()` + polarity-gated claim-side Falsehood (Sep 20–21, 2026)** | Phase B2 — DONE Aug 29, 2026; **all 14 detectors implemented (P2/P3, Sep 14–15, 2026); pluspoint layer P5, Sep 17, 2026; #9 semantics Sep 18, 2026; cap raise B2 Sep 19, 2026; findings-first v2 Sep 20–21, 2026** |
 | `include/sem_synonymy.h`              | Semantic-synonymy service                          | E2 v2 — DONE Sep 8, 2026     |
+| `src/truth_engine.c`                  | TruthEngine Layer 2 implementation (outpoint detectors, claim-side detectors, pluspoint layer, verdict derivation) | Split from header per `docs/Architecture_Report.md`; current |
 | `src/truth_bench.c`                   | Outpoint-injection benchmark harness; clean-corpus pluspoint block (P5); declaration conventions `EntityClass`/`SchemaArg1` (B1) + `MentionText` (B2) | Phase A — DONE Aug 28, 2026; **9 injector scenes (P3, Sep 15, 2026); clean-corpus pluspoints (P5, Sep 17, 2026); B1 Sep 18 / B2 Sep 19, 2026** |
-| `src/truth_engine_test.c`             | Truth engine acceptance tests                        | Phase B3 — DONE Aug 29, 2026; **293/293 checks (Oct 11, 2026 run — incl. 10 named-tier #10 Wrong Source checks)** — the count is the RUN's, not a frozen total: per-section breakdown in `include/AGENTS.md` + the program record's Log |
+| `src/truth_engine_test.c`             | Truth engine acceptance tests                        | Phase B3 — DONE Aug 29, 2026; **340/340 checks (current run 2026-12-31; earlier 293/293 Oct 11, 2026, 313/313, 326/326)** — the count is the RUN's, not a frozen total: per-section breakdown in `include/AGENTS.md` + the program record's Log |
+| `src/tl_lang_test.c`                  | TL Language acceptance tests (280 checks) | Complete |
 | `src/truth_verify.c`                  | Claim-verification runner (Target D): 3-way verdict, E2 semantic fallback, **findings-first verdict derivation v2 (per-claim `basis`; fallback gated so it cannot undo a findings-decided verdict)**, E5 track records + Skill-12 tiers, pluspoint pass + density-by-tier (P5) | Target D — DONE Sep 6, 2026; **P4 Sep 15 / P5 Sep 17, 2026; findings-first v2 Sep 20–21, 2026** |
 | `src/sem_synonymy.c`                  | Semantic-synonymy service implementation             | E2 v2 — DONE Sep 8, 2026     |
 | `src/sem_synonymy_test.c`          | Semantic-synonymy standalone tests                   | E2 v2 — DONE Sep 8, 2026     |
@@ -82,9 +86,9 @@ folder/
 Direct compile (no premake needed):
 
 ```bat
-gcc -O2 -Wall -Wextra -Iinclude -o bin_truth_bench.exe src/truth_bench.c -lm
-gcc -O2 -Wall -Wextra -Iinclude -o bin_truth_engine_test.exe src/truth_engine_test.c src/sem_synonymy.c -lm
-gcc -O2 -Wall -Wextra -Iinclude -o bin_truth_verify.exe src/truth_verify.c src/sem_synonymy.c -lm
+gcc -O2 -Wall -Wextra -Iinclude -o bin_truth_bench.exe src/truth_bench.c src/truth_engine.c -lm
+gcc -O2 -Wall -Wextra -Iinclude -o bin_truth_engine_test.exe src/truth_engine_test.c src/truth_engine.c src/sem_synonymy.c -lm
+gcc -O2 -Wall -Wextra -Iinclude -o bin_truth_verify.exe src/truth_verify.c src/truth_engine.c src/sem_synonymy.c -lm
 gcc -O2 -Wall -Wextra -Iinclude -o bin_sem_synonymy_test.exe src/sem_synonymy_test.c src/sem_synonymy.c -lm
 ```
 

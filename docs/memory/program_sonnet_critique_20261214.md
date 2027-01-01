@@ -1,7 +1,7 @@
 # TruthEngine Program — Address Sonnet 5.5 Architecture Critique (2026-12-14)
 
 **Date:** 2026-12-14  
-**Status:** OPEN — Targets 1-8 complete (Target 7: verdict derivation + buffers, done 2026-12-31), Targets 9-12 pending, Target 13 deferred  
+**Status:** OPEN — Targets 1-9 complete (Target 9: docs drift, done 2027-01-01), Targets 10-12 pending, Target 13 deferred  
 **Parent:** Conversation with Sonnet 5.5 (architecture critique of TruthEngine)  
 **Related program:** docs/memory/program_truth_engine_upgrade_20261214.md (PARKED — Targets 1-2 complete, Targets 3-4 pending; will resume after this program)
 
@@ -187,16 +187,20 @@ Sonnet reviewed the system architecture and identified critical validity threats
 
 **Result:** `gen_sem_synonymy_data.py` writes `term_a\tterm_b\tlabel\n` as line 1; `parse_line` now skips it via `strncmp` check.
 
-### Target 9 — Fix docs drift — PRODUCTION
+### Target 9 — Fix docs drift — PRODUCTION — COMPLETE
 
 **Root cause:** Contradictory test counts (282 vs 326), FEVER stats (59/60 vs 58/60), synonymy layer described as lexical in one place and learned in another.
 
-**Fix:**
-- [ ] Reconcile all test counts to actual binary output (340/340 engine tests)
-- [ ] Reconcile FEVER stats to 58/60 across all docs
-- [ ] Fix synonymy layer description consistency
+**Fix (all done):**
+- [x] Reconcile test counts to actual binary output: engine 340/340 (run 2026-12-31); sem_synonymy 0 failures, 202 terms
+- [x] Reconcile FEVER stats to the current receipt: 23/60 (38.33%), blind extraction. The acceptance text was written 2026-12-14 against 58/60, which Targets 1 and 4 had already replaced with blind extraction; 58/60 is now marked as the superseded label-aware baseline
+- [x] Fix synonymy layer description consistency: relation similarity is `max(bigram-Dice, learned SemSynonymy)` (202 terms); updated in `docs/TruthEngine_Pipelines.md`, `AGENTS.md`, `docs/memory/CURRENT_STATUS.md`, `docs/TruthEngine_Manifest.md`
+- [x] Current-state docs aligned (`AGENTS.md`, `evals/AGENTS.md`, `evals/truth/fever/AGENTS.md`, `docs/OPERATIONS.md`, `docs/Harness-Loop-Graph.md`, `evals/current/TruthEngine_Program.md`); fixed stale build/layout lists and manifest build recipe; historical dated records left intact
+- [x] OC-ORG-34 captured for the stale acceptance criterion
 
-**Acceptance:** All docs cite 340/340 engine tests and 58/60 FEVER accuracy; synonymy layer description is consistent.
+**Acceptance (amended 2027-01-01):** All current-state docs cite 340/340 engine tests, 202-term sem_synonymy (0 failures), and FEVER 23/60 (38.33%, blind extraction); 58/60 appears only as a dated, superseded label-aware baseline; synonymy layer description is consistent.
+
+**Result (2027-01-01):** Engine tests 340/340; sem_synonymy 0 failures, 202 terms; FEVER receipt 23/60 unchanged; current-state docs reconciled; historical eval reports and archive left as dated records; docs mention of 1871/1869 terms replaced with 202 in current-state docs. Receipts: `bin_truth_engine_test.exe` run 2026-12-31, `bin_sem_synonymy_test.exe` run 2027-01-01, `evals/truth/fever/verify_summary.txt`.
 
 ### Target 10 — Baseline comparison experiment — PRODUCTION
 
@@ -294,6 +298,8 @@ This program **parks** `docs/memory/program_truth_engine_upgrade_20261214.md` (t
 | Date | Change |
 |------|--------|
 | 2026-12-14 | Created — 12 targets derived from Sonnet 5.5 architecture critique; parks program_truth_engine_upgrade_20261214.md (Targets 3-4 pending) |
+| 2026-12-31 | Target 7 complete — confidence-weighted Pass 1, entity-name buffers widened 24→64; FEVER 23/60 unchanged; OC-ORG-33 captured; committed faa9a5f |
+| 2027-01-01 | Target 9 complete — docs drift reconciled to current receipts (340/340 engine tests, 202 terms, FEVER 23/60 blind); synonymy layer description unified; OC-ORG-34 captured |
 
 ---
 

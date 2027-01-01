@@ -94,7 +94,7 @@ This folder is the standalone, minimized copy of the Truth Engine from `d:\C++\D
 ## Folder Layout
 ```
 include/    Layer 1 + Layer 2 headers (tensor_logic.h, tl_lang.h, truth_engine.h, sem_synonymy.h)
-src/        Layer 2 C sources (truth_verify.c, truth_engine_test.c, truth_bench.c, sem_synonymy.c, sem_synonymy_test.c)
+src/        Layer 2 C sources (truth_engine.c, truth_verify.c, truth_engine_test.c, truth_bench.c, sem_synonymy.c, sem_synonymy_test.c, tl_lang_test.c)
 tools/      Layer 3 Python tooling (truth_ingest.py, truth_extract_*.py, truth_fever.py, truth_hallumix.py, truth_grade_check.py, etc.)
 docs/       Design docs (TruthEngine_Design.md, Truth_Algorithm_Feasibility.md, TruthEngine_Pipelines.md, TruthEngine_Outpoint_Pluspoint_Nuance.md, TruthEngine_Manifest.md)
 evals/truth/ Program record + sem_synonymy_data.tsv training data
@@ -112,7 +112,10 @@ Produces: `bin_truth_bench.exe`, `bin_truth_engine_test.exe`, `bin_truth_verify.
 
 Or compile individually:
 ```
-gcc -O2 -Wall -Wextra -Iinclude -o bin_truth_verify.exe src\truth_verify.c src\sem_synonymy.c -lm
+gcc -O2 -Wall -Wextra -Iinclude -o bin_truth_verify.exe src\truth_verify.c src\truth_engine.c src\sem_synonymy.c -lm
+```
+All four compile commands are in `build.bat`.
+```bat
 ```
 
 ## Dependency Contract
@@ -122,8 +125,8 @@ gcc -O2 -Wall -Wextra -Iinclude -o bin_truth_verify.exe src\truth_verify.c src\s
 - Layer 1 includes nothing from Layers 2–3.
 
 ## Verification
-- `bin_truth_engine_test.exe` — engine acceptance tests (target: 340/340; authoritative run 2026-11-30 per docs/memory/TruthEngine_Meta_Evaluation.md STATS)
-- `bin_truth_verify.exe` — claim verification runner (Target D); FEVER accuracy authoritative source: `evals/current/TruthEngine_Program.md` (single authoritative stats source; current receipt: FEVER 58/60)
+- `bin_truth_engine_test.exe` — engine acceptance tests (target: 340/340; current run 2026-12-31; see `evals/current/TruthEngine_Program.md` for authoritative stats)
+- `bin_truth_verify.exe` — claim verification runner (Target D); FEVER accuracy authoritative source: `evals/current/TruthEngine_Program.md` (single authoritative stats source; current receipt: FEVER 23/60 (38.33%), blind extraction, run 2026-12-31; 58/60 was the superseded label-aware baseline)
 - `bin_sem_synonymy_test.exe` — semantic-synonymy service tests
 
 ## Session Start Requirements

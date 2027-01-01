@@ -653,7 +653,7 @@ trains term embeddings from labeled synonym pairs via contrastive loss
 gradient descent on the unit sphere. Similarity = cosine of trained embeddings.
 
 - **General by construction:** training data is a TSV dataset
-  (`evals/truth/sem_synonymy_data.tsv`: 199 positive + 184 negative pairs),
+  (`evals/truth/sem_synonymy_data.tsv`: 146 positive + 179 negative pairs, 202 terms),
   not hardcoded pairs. Adding synonyms = appending rows. The examples
   (person/man, tool/sledgehammer, Holding/Using) are training instances,
   not the whole set.

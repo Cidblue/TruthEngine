@@ -1,5 +1,7 @@
 # TruthEngine Program — Data Series Engine
 
+> **Current stats (2027-01-01):** engine tests 340/340 (run 2026-12-31); sem_synonymy 0 failures (202 terms); FEVER 23/60 (38.33%, blind extraction, run 2026-12-31); HalluMix 11/12 (91.67%). Numbers in the log below are dated historical receipts; FEVER 58/60 was the label-aware baseline, superseded by Targets 1 and 4 of `docs/memory/program_sonnet_critique_20261214.md`.
+
 **STATUS: ACTIVE (opened Aug 28, 2026).** Phase 0 COMPLETE. Targets A, B1, B2,
 B3, C, D all COMPLETE — `src/truth_engine_test.c`: 340/340 PASS (authoritative run 2026-11-30 per docs/memory/TruthEngine_Meta_Evaluation.md STATS; supersedes 326/326 Oct 13, 2026 and 293/293 Oct 11, 2026 records),
 `src/tl_lang_test.c`: 280/280 PASS; both external benchmarks run end-to-end
@@ -592,6 +594,7 @@ zero legitimate real-data findings"). When unblocked:
    publication-ready output (tools/pub_output.py pattern) for the TruthEngine.
 
 ## Log
+- 2027-01-01 — **Target 9 complete (docs drift reconciled).** Current-state docs now cite engine tests 340/340, sem_synonymy 0 failures (202 terms), FEVER 23/60 (38.33%, blind extraction) and HalluMix 11/12. FEVER 58/60 is kept only as the dated superseded label-aware baseline. Synonymy description aligned to `max(bigram-Dice, learned SemSynonymy)`. Receipts: `bin_truth_engine_test.exe` run 2026-12-31 (340 passed, 0 failed), `bin_sem_synonymy_test.exe` run 2027-01-01 (0 failures, 202 terms), `evals/truth/fever/verify_summary.txt` (claims 60, correct 23). OC-ORG-34 captured.
 - Oct 14, 2026 — **§13 OPEN ITEM 2 SHIPPED: startup KB pre-pass — structural
   refusals no longer destroy receipts; shared-KB corpora parse each distinct
   file once per run.** `src/truth_verify.c`: `KbCache` (`kb_cache_get` /

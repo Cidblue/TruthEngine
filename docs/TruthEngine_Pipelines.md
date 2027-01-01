@@ -330,9 +330,11 @@ claim_id  kb_path  rel  arg1  arg2  functional  neg  gold
 - `neg` = "1" if the claim asserts a negation (!P)
 - `gold` = SUPPORTS / REFUTES / NOT ENOUGH INFO
 
-**Results (60-claim subset, current — 58/60 per binary receipt run 2026-12-06):** 96.67%
-accuracy (58/60).
-SUPPORTS 20/20, NOT ENOUGH INFO 20/20, REFUTES **18/20**. Gains came from
+**Results (60-claim subset, current — 23/60 per blind-extraction binary receipt run 2026-12-31):** 38.33%
+accuracy (23/60).
+SUPPORTS 1/20, NOT ENOUGH INFO 20/20, REFUTES **2/20**. This supersedes the
+58/60 (96.67%) label-aware baseline, which had SUPPORTS 20/20, NOT ENOUGH INFO 20/20,
+REFUTES 18/20. The historical baseline gains came from
 (1) a dead-code fix — the functional-conflict path never matched because it
 passed a 1-arg pattern to `tl_kb_match_neg` (pattern-arity == fact-arity
 required); now `{arg1, NULL}` n_args=2, which alone lifted REFUTES 3/20 →
@@ -341,10 +343,11 @@ functional claims (43042 `EstablishedIn` vs `EstablishedOn`, sim 0.9969); and
 (3) E3 contradiction-aware extraction (Sep 1, 2026) — a deterministic tier-2
 value-contrast rule mining `!P(...)`/`ProvNeg` from the raw sentence pool,
 which flipped 149492/43608/183593 (the former non-functional value-mismatch
-errors). The single remaining error is **212317** — the known gold-error case
-(OC-013: the extraction reflects "formerly" temporality and the claim tuple is
-in the KB itself). In the P4 calibrated-confidence table it is the **only
-MEDIUM-tier error** (no HIGH-tier errors).
+errors). In that historical baseline the single remaining error was **212317** — the
+known gold-error case (OC-013). The current 23/60 receipt comes from blind
+extraction (Targets 1 and 4 of `docs/memory/program_sonnet_critique_20261214.md`):
+extraction never sees gold labels, and NEI claims get entity-based evidence
+retrieval.
 
 **Known limitations / future work:**
 - **Extraction is manual/LLM-dependent** — no automated extraction backend.
@@ -357,10 +360,12 @@ MEDIUM-tier error** (no HIGH-tier errors).
 - **Temporal predicates** — `FormerX`/`Exhausted`-style gold labels encode
   time ("formerly") the extraction fights; negated-evidence mining (E3) and
   timeline conventions (D3) apply.
-- **Semantic fallback is lexical (bigram-Dice), not learned** — E2's relation
-  similarity is a lexical kernel; learned embeddings (E5, Gram-bias analogical
-  training) will replace it. The threshold (tsyn=0.30) is calibrated on n=12
-  HalluMix; E4 must re-validate at ≥200 claims.
+- **Semantic fallback mixes lexical and learned similarity** — E2 v2 scores
+  relations with `max(bigram-Dice, SemSynonymy)`: bigram-Dice is the lexical
+  part, and `SemSynonymy` is a learned contrastive embedding service trained
+  in-process on `evals/truth/sem_synonymy_data.tsv` (202 terms since Target 3).
+  The threshold (tsyn=0.30) is calibrated on n=12 HalluMix; E4 must re-validate
+  at ≥200 claims.
 - **Single-source evidence** — each claim's evidence comes from listed
   Wikipedia pages only. Multi-document grounding not exercised.
 
@@ -528,19 +533,21 @@ highest-leverage improvement for scaling Pipelines 4-5 to full size.
 ### Semantic Matching Gap
 
 The verifier's primary path is **exact structural matching**. Since Phase E2 a
-v1 semantic fallback closes the synonymy gap: when the structural verdict is
+semantic fallback closes the synonymy gap; since E2 v2 its relation similarity
+is `max(bigram-Dice, SemSynonymy)` — a lexical kernel combined with the learned
+`SemSynonymy` service (202 terms). When the structural verdict is
 UNKNOWN, subject-anchored, arity-matched positive KB domain facts are scored by
-a **bigram-Dice relation-similarity kernel** × a **TlDB3 bilinear object test**
+that relation similarity × a **TlDB3 bilinear object test**
 (`tl_db_query` > 0.5), score = sim × (match ? 1 : 0.80), flipping to SUPPORTS
 at tsyn=0.30 (or REFUTES for a functional value-mismatch). This resolved the
 HalluMix h006 `Holding`/`Using` FN and the FEVER 43042 `EstablishedIn`/
 `EstablishedOn` value-mismatch.
 
 **Remaining gaps / future work:**
-- **Lexical, not learned** — bigram-Dice is a lexical kernel; it has no real
-  synonym knowledge beyond shared substrings. E5 (learned Gram-bias analogical
-  embeddings via `tl_train_program`) replaces it as the relation
-  representation.
+- **Mixed lexical + learned similarity** — relation similarity is
+  `max(bigram-Dice, SemSynonymy)`: bigram-Dice is lexical, while the learned
+  `SemSynonymy` service (202 terms) supplies trained synonym equivalents.
+  Scaling the synonym vocabulary beyond 202 terms remains optional future work.
 - **De-facto-functional relations** — FEVER marks `Occupation`, `WrittenBy`,
   `CommissionedWork` as non-functional, so an identical-relation different-arg2
   case stays UNKNOWN (the v1 decision correctly refuses to treat it as a

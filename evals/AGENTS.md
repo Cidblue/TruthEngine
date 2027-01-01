@@ -34,7 +34,7 @@ Contains evaluation corpora, program records, benchmark results, and training da
 ## Verification
 
 - `bin_truth_engine_test.exe` passes 340/340 (authoritative count in evals/current/TruthEngine_Program.md)
-- `bin_sem_synonymy_test.exe` passes with 0 failures (1871 terms)
+- `bin_sem_synonymy_test.exe` passes with 0 failures (202 terms)
 
 ## Child DOX Index
 

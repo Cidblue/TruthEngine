@@ -66,7 +66,7 @@
 ---How to Use This Document---
 
 1. **Start a session**: Run Loop A — activate Skills 9, 14, 19, 20 per Harness-Loop-Graph.md
-2. **Make code changes**: Run Loop B — build + test + verify per the checklist above. **Never run `build.bat` while any `bin_*.exe` is running** — Windows file locking will cause `ld.exe: Permission denied` (OC-ORG-12). Sequence: build → verify → test. The engine test (`bin_truth_engine_test.exe`) takes longer than 30s due to in-process sem_synonymy training on 1871 terms; it cannot be verified in a single bounded command. Use background execution + polling, or accept that verification exceeds the tool timeout (OC-ORG-13).
+2. **Make code changes**: Run Loop B — build + test + verify per the checklist above. **Never run `build.bat` while any `bin_*.exe` is running** — Windows file locking will cause `ld.exe: Permission denied` (OC-ORG-12). Sequence: build → verify → test. The engine test (`bin_truth_engine_test.exe`) takes longer than 30s due to in-process sem_synonymy training on 202 terms; it cannot be verified in a single bounded command. Use background execution + polling, or accept that verification exceeds the tool timeout (OC-ORG-13).
 3. **Do evaluation work**: Use the pipeline that matches your data type (Quick Reference table)
 4. **Capture outpoints**: When you find an outpoint in the project's own work, run Loop D — append to `docs/memory/outpoint_exemplars.md` per Skill 20
 5. **Close out**: Session closeout (Skill 15) archives superseded generated files into `archive/` subfolders. Build logs, test outputs, debug scripts, and one-off verification scripts live in `archive/build-artifacts/` or are deleted — never left at project root (OC-ORG-11).
@@ -82,6 +82,7 @@
 |------|--------|
 | 2026-12-03 | Created as part of TruthEngine reorganization; consolidates Harness-Loop-Graph.md §1–3, Pipelines.md §Overview, and Manifest §Tooling into a single operator map. |
 | 2026-12-04 | Added session verification notes: concurrency rule (never build while bin_*.exe running; OC-ORG-12), engine test runtime >30s requiring background+polling (OC-ORG-13), archive/build-artifacts/ as home for stray artifacts (OC-ORG-11). |
+| 2027-01-01 | Corrected sem_synonymy term count in engine-test runtime note (202 terms, Target 9 docs reconciliation). |
 
 - `resources/data/DataSeries(mostly cleaned).txt` is never altered.
 - Outpoints/pluspoints #1–#14 are never merged — each pair is its own scale.

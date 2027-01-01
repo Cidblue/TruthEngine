@@ -43,7 +43,7 @@ A loop is a repeating operational cycle with defined entry/exit conditions.
 3. Activate Skill 19 — Re-derive the 1-2 most load-bearing claims from their artifacts in fresh context.
 4. Activate Skill 20 — Sweep session work for uncaptured outpoints; append to `docs/memory/outpoint_exemplars.md`.
 5. Verify build: `build.bat` produces all four binaries without errors.
-6. Verify engine tests: `bin_truth_engine_test.exe` passes (target: 340/340; authoritative run 2026-11-30 per Meta Evaluation STATS).
+6. Verify engine tests: `bin_truth_engine_test.exe` passes (target: 340/340; current run 2026-12-31; authoritative stats in `evals/current/TruthEngine_Program.md`).
 
 **Exit:** Session context is established; work can proceed.
 
