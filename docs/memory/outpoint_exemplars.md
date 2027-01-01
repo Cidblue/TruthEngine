@@ -817,5 +817,25 @@ This allows:
 
 ---
 
-**End of corpus — 46 outpoint cases captured (OC-ME-001 through OC-ME-013, OC-ORG-01 through OC-ORG-36). All cases are re-derivable: each cites a specific quoted claim, specific evidence of absence, and a specific correction path.**
+## OC-ORG-37 — Target 12 named an LLM baseline with no LLM backend in the project (#1 Omitted Data)
+
+**Scene:** `docs/memory/program_sonnet_critique_20261214.md` Target 12 (written 2026-12-14) and the project environment on 2027-01-01.
+
+**Claim made (quoted):** Target 12 Fix: "Define baseline: LLM verdict on raw evidence text (no symbolic layer)"; Acceptance: "Clear statement of what symbolic layer adds beyond LLM baseline; quantified added value (precision/recall delta)".
+
+**Evidence available but unweighed:** The project has no LLM backend (no API keys, no ollama models, no local instruct model cached before this session), and the extraction LLM is absent too (OC-ORG-29). The acceptance text did not record which LLM would produce the baseline or that none was available.
+
+**Outpoint:** #1 Omitted Data — the required baseline artifact (an LLM verdict run) did not exist and had no provider in the project.
+
+**Correction:** Defined the baseline explicitly: off-the-shelf `Qwen/Qwen2.5-0.5B-Instruct` (downloaded to the local HF cache) on raw evidence text, plus the Target 10 NLI baseline as a second raw-evidence reference. Scored on dev60; limitation documented (small 0.5B model is a weak stand-in; a larger LLM would likely score higher). Report: `docs/memory/eval_target12_complementary_20270101.md`.
+
+**Detector label:** Omitted Data — an acceptance target whose required input/provider does not exist in the repo; detectable by checking every named baseline against available backends.
+
+**KU if partial:** none.
+
+**Resolution status:** RESOLVED 2027-01-01 (Target 12, limitation documented).
+
+---
+
+**End of corpus — 47 outpoint cases captured (OC-ME-001 through OC-ME-013, OC-ORG-01 through OC-ORG-37). All cases are re-derivable: each cites a specific quoted claim, specific evidence of absence, and a specific correction path.**
 

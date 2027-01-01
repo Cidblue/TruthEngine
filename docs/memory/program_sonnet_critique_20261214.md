@@ -1,7 +1,7 @@
 # TruthEngine Program — Address Sonnet 5.5 Architecture Critique (2026-12-14)
 
 **Date:** 2026-12-14  
-**Status:** OPEN — Targets 1-11 complete (Target 11: detector marginal contribution, done 2027-01-01), Target 12 pending, Target 13 deferred  
+**Status:** OPEN — Targets 1-12 complete (Target 12: complementary layer evaluation, done 2027-01-01); Target 13 (relation + modifier schema restructure) UNDEFERRED 2027-01-01 — PENDING  
 **Parent:** Conversation with Sonnet 5.5 (architecture critique of TruthEngine)  
 **Related program:** docs/memory/program_truth_engine_upgrade_20261214.md (PARKED — Targets 1-2 complete, Targets 3-4 pending; will resume after this program)
 
@@ -239,21 +239,25 @@ Sonnet reviewed the system architecture and identified critical validity threats
 
 **Result (2027-01-01):** Active outpoints on FEVER + HalluMix: 5 of 14 — #1 Omitted Data (57/57 FEVER, 4/4 HalluMix), #4 Falsehood (2/2, 2/2), #8 Assumed Differences (1/1, 1/1), #9 Wrong Target (0 FEVER — honest decline after Target 5; 37/11 HalluMix), #13 Added Inapplicable Data (3/3 FEVER, 6/4 HalluMix). Aux Provenance Chain active on FEVER (16/6). Only #13 changes accuracy (HalluMix +8.33 pp: disabling changes h009 UNKNOWN → SUPPORTS, wrong). 9 outpoints parked with reason and path; no detector cut. Receipts: `evals/truth/detector_marginal/`.
 
-### Target 12 — Evaluate symbolic layer as complementary layer — PRODUCTION
+### Target 12 — Evaluate symbolic layer as complementary layer — PRODUCTION — COMPLETE
 
 **Root cause:** Once extraction is LLM-automated, LLM could emit verdict directly. Need to know what symbolic layer adds.
 
-**Fix:**
-- [ ] Define baseline: LLM verdict on raw evidence text (no symbolic layer)
-- [ ] Measure symbolic layer's added precision/recall on top of baseline
-- [ ] Evaluate auditability, provenance, temporal/numeric consistency as complementary value
-- [ ] Document when symbolic layer is worth the complexity
+**Fix (all done):**
+- [x] Defined raw-evidence baseline: off-the-shelf instruct LLM `Qwen/Qwen2.5-0.5B-Instruct` reads claim + raw evidence sentences (no symbolic layer); scored on dev60 via `tools/complementary_eval.py llm` (29/60 = 48.33%, Wilson [36.18, 60.69], abstain 78.33%), alongside the Target 10 NLI baseline (39/60 = 65.00%)
+- [x] Measured symbolic layer's added precision/recall on top of baseline: per-class P/R/F1 + macro F1 for LLM, NLI, symbolic (23/60 = 38.33%, macro F1 0.2663), LLM+symbolic veto (R1, +0.00 pp, fixed 0 broken 0), LLM+veto+attested support (R2, +1.67 pp, fixed 1 broken 0); deltas with paired bootstrap 95% CI; overlap both correct 21, LLM only 8, symbolic only 2, neither 29
+- [x] Evaluated auditability, provenance, temporal/numeric consistency as complementary value: every symbolic verdict carries basis + findings (basis: claim_falsehood 2, attested_support 1, no_record_decides 56, semantic_fallback 1; findings: Omitted Data 57, Provenance Chain 16/6 claims, Added Inapplicable Data 3, Falsehood 2, Assumed Differences 1); temporal/numeric detectors 0 findings on FEVER (parked, declaration backlog); deterministic replay
+- [x] Documented when symbolic layer is worth the complexity and the keep decision: report `docs/memory/eval_target12_complementary_20270101.md`; receipts `evals/truth/fever/complementary/`
 
 **Acceptance:** Clear statement of what symbolic layer adds beyond LLM baseline; quantified added value (precision/recall delta); decision documented on whether to keep symbolic layer.
 
+**Result (2027-01-01):** Decision: KEEP the symbolic layer as a complementary audit layer, not as the accuracy driver. Raw-evidence baselines outscore it on accuracy (NLI 65.00%, LLM 48.33% vs symbolic 38.33%); accuracy complement is small (best rule +1.67 pp, CI touches 0; error-flag strict recall 12.9% with 34.5% false-flag rate); audit/provenance value is real and deterministic (per-claim findings/basis/confidence, chain verifier). No measured temporal/numeric signal yet on FEVER (#12/#3/#5/#7/#14 parked per Target 11). Worth the complexity when auditable provenance is needed and extraction emits the declaration backlog; not worth it for a bare verdict label. Limit: offline LLM is a 0.5B model (weak stand-in); n=60 dev claims only (no symbolic held-out score, OC-ORG-35). OC-ORG-37 captured (no LLM backend existed; small offline LLM + NLI used).
+
+**Repeatable benchmark (user directive, 2027-01-01):** This Target 12 comparison is the standing complementary-layer test. It is a baseline only: the detectors will be made more capable and more accurate over time, and this test will be run again with those versions (same tool: `python tools/complementary_eval.py llm` then `analyze`).
+
 ---
 
-### Target 13 — Restructure relation schema: relation + modifier — IDEAL SCENE (DEFERRED)
+### Target 13 — Restructure relation schema: relation + modifier — PRODUCTION (UNDEFERRED 2027-01-01)
 
 **Root cause:** Multi-word relation names ("BornIn", "CompetesInConference") fuse verb + preposition + object type into one brittle identifier. Preposition nuance ("in" vs "at" vs "on") has no structural home.
 
@@ -266,7 +270,7 @@ Sonnet reviewed the system architecture and identified critical validity threats
 }
 ```
 
-**Fix (deferred):**
+**Fix (undeferred 2027-01-01 — pending):**
 - [ ] Redesign extraction JSON schema to include optional `modifier` field
 - [ ] Update `emit` to handle `relation` + `modifier` instead of fused relation names
 - [ ] Update `truth_verify.c` to match on `relation` + `modifier` pair
@@ -276,7 +280,7 @@ Sonnet reviewed the system architecture and identified critical validity threats
 
 **Acceptance:** Relation names are single words; prepositions/modifiers carried in separate field; "BornIn" and "BornAt" both map to relation="Born" with different modifiers.
 
-**Blocked on:** This is a schema change affecting extraction, emit, verify, and synonymy. Deferred until after current targets complete.
+**Status (2027-01-01):** Undeferred per user directive; this is the next target. It is a schema change affecting extraction, emit, verify, and synonymy.
 
 ---
 
@@ -313,6 +317,8 @@ This program **parks** `docs/memory/program_truth_engine_upgrade_20261214.md` (t
 | 2027-01-01 | Target 9 complete — docs drift reconciled to current receipts (340/340 engine tests, 202 terms, FEVER 23/60 blind); synonymy layer description unified; OC-ORG-34 captured |
 | 2027-01-01 | Target 10 complete — baseline comparison experiment: off-the-shelf NLI baseline (DeBERTa-v3-mnli-fever-anli) vs symbolic on dev60 (39/60 vs 23/60); held-out 512-claim split baseline 291/512 (56.84%, CI [52.5, 61.1]); CIs, calibration (ECE 0.37), abstention reported; receipts `evals/truth/fever/baseline/`; report `docs/memory/eval_target10_baseline_20270101.md`; tool `tools/fever_baseline.py`; OC-ORG-35 captured |
 | 2027-01-01 | Target 11 complete — detector marginal contribution on FEVER + HalluMix via `--disable` leave-one-out mask; 5 of 14 outpoints active; 9 parked (not cut) with reason and path; only #13 Added Inapplicable Data changes accuracy (HalluMix +8.33 pp); acceptance amended (parked, not cut); report `docs/memory/eval_target11_detectors_20270101.md`; tool `tools/detector_marginal.py`; OC-ORG-36 captured |
+| 2027-01-01 | Target 12 complete — symbolic layer as complementary layer: LLM raw-evidence baseline (Qwen2.5-0.5B-Instruct) 29/60 (48.33%), NLI baseline 39/60 (65.00%), symbolic 23/60 (38.33%); complement rules +0.00 / +1.67 pp; audit/provenance value documented; decision KEEP as complementary audit layer, not accuracy driver; report `docs/memory/eval_target12_complementary_20270101.md`; tool `tools/complementary_eval.py`; OC-ORG-37 captured; production targets 1-12 complete |
+| 2027-01-01 | Target 13 UNDEFERRED per user directive (relation + modifier schema restructure now pending); Target 12 declared the standing repeatable complementary-layer benchmark to re-run when detectors improve |
 
 ---
 

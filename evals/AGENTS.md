@@ -18,6 +18,7 @@ Contains evaluation corpora, program records, benchmark results, and training da
   - FEVER and HalluMix subdirectories with KB files, manifests, results, summaries
   - `fever/baseline/` — Target 10 held-out split + NLI baseline receipts (report: `docs/memory/eval_target10_baseline_20270101.md`)
   - `detector_marginal/` — Target 11 per-detector marginal contribution receipts for FEVER + HalluMix (report: `docs/memory/eval_target11_detectors_20270101.md`)
+  - `fever/complementary/` — Target 12 LLM raw-evidence baseline results + per-system metrics + summary (report: `docs/memory/eval_target12_complementary_20270101.md`)
   - `sem_synonymy_data.tsv` — Semantic-synonymy training pairs (trained in-process by bin_truth_verify.exe and bin_sem_synonymy_test.exe)
   - `sem_synonymy_model.bin` / `sem_synonymy_model_test.bin` — Trained model files
 

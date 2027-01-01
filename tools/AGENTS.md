@@ -26,6 +26,7 @@ Contains Layer 3 Python tools that communicate with Layer 2 ONLY via `.tl` / CSV
 - `doc_check.py` — Doc-stat drift checker: reads the real sources (engine test binary, sem_synonymy TSV/test, FEVER + HalluMix receipts) and prints only current-state doc lines whose numbers disagree; exit 0 = clean
 - `fever_baseline.py` — Target 10 baseline comparison experiment: builds the held-out FEVER split from `paper_dev.jsonl` + local `wiki-pages.zip`, writes the freeze snapshot, and scores an off-the-shelf NLI model on dev60 + held-out with Wilson CIs, calibration, and abstention stats. `run` imports torch + transformers (installed locally); other tools stay stdlib-only. Receipts in `evals/truth/fever/baseline/`
 - `detector_marginal.py` — Target 11 leave-one-out detector measurement: runs `bin_truth_verify.exe` on FEVER and HalluMix with each detector disabled via `--disable "<outpoint name>"`, writes marginal CSVs + summary to `evals/truth/detector_marginal/`
+- `complementary_eval.py` — Target 12 complementary-layer evaluation: `llm` runs an off-the-shelf instruct LLM on raw evidence (dev60) and writes `evals/truth/fever/complementary/llm_baseline_dev60.csv`; `analyze` (stdlib) computes per-system precision/recall/F1, bootstrap deltas, error-flag coverage, and audit counts. `llm` imports torch + transformers; receipts in `evals/truth/fever/complementary/`
 
 ## Local Contracts
 
@@ -46,6 +47,7 @@ Contains Layer 3 Python tools that communicate with Layer 2 ONLY via `.tl` / CSV
 - `python tools/doc_check.py` exits 0 after doc-stat changes (use `--no-engine` for a fast check)
 - `python tools/fever_baseline.py split` then `run` regenerates the Target 10 receipts in `evals/truth/fever/baseline/`
 - `python tools/detector_marginal.py` regenerates the Target 11 receipts in `evals/truth/detector_marginal/`
+- `python tools/complementary_eval.py llm` then `analyze` regenerates the Target 12 receipts in `evals/truth/fever/complementary/`
 
 ## Child DOX Index
 

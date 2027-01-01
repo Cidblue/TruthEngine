@@ -1,8 +1,8 @@
 # TruthEngine — Current Status (Single Source of Truth)
 
 **Date:** 2027-01-01  
-**Status:** Program OPEN — Address Sonnet 5.5 Architecture Critique (docs/memory/program_sonnet_critique_20261214.md): Targets 1-11 complete, Target 12 pending, Target 13 deferred  
-**Ready for new evaluation/program/checklist:** NO — active program in progress (Sonnet critique response)
+**Status:** Program OPEN — Address Sonnet 5.5 Architecture Critique (docs/memory/program_sonnet_critique_20261214.md): Targets 1-12 complete, Target 13 undeferred (pending)  
+**Ready for new evaluation/program/checklist:** NO — active program in progress (Sonnet critique Target 13 pending); parked upgrade program still has Targets 3-4 pending
 
 **Current stats (verified 2026-12-31):**
 - Engine acceptance tests: **340/340** (`bin_truth_engine_test.exe`, run 2026-12-31)
@@ -15,17 +15,17 @@
 
 **Latest evaluation (2026-12-14):** Full Data Series re-evaluation of Sophontic vs TruthEngine completed. Stats at that time: FEVER 58/60 (label-aware baseline, since superseded), HalluMix 11/12, engine tests 340/340. Upgrade program created with 4 terminable targets (Target 1 = end-to-end SHA-256 verification script; Target 2 = convention declarations auto-generation in pipeline). Targets 1-2 COMPLETE. Targets 3-4 PARKED pending Sonnet critique response.
 
-**Active program (docs/memory/program_sonnet_critique_20261214.md):** 13 targets: Targets 1-11 COMPLETE (extraction blindness, RNG bug, synonym leakage, NEI vacuum, Wrong Target artifact, confidence tier calibration, verdict derivation + buffers, header bug, docs drift, baseline comparison, detector marginal contribution); Target 12 PENDING; Target 13 (relation+modifier schema restructure) DEFERRED as ideal scene. Open ingestion issues tracked as OC-ORG-28 (manual patch invalidates reproducibility), OC-ORG-29 (LLM extraction vs deterministic parsing), OC-ORG-30 (multi-word relation names brittle).
+**Active program (docs/memory/program_sonnet_critique_20261214.md):** 13 targets: Targets 1-12 COMPLETE (extraction blindness, RNG bug, synonym leakage, NEI vacuum, Wrong Target artifact, confidence tier calibration, verdict derivation + buffers, header bug, docs drift, baseline comparison, detector marginal contribution, complementary layer evaluation); Target 13 (relation+modifier schema restructure) UNDEFERRED 2027-01-01 — PENDING (next target). Open ingestion issues tracked as OC-ORG-28 (manual patch invalidates reproducibility), OC-ORG-29 (LLM extraction vs deterministic parsing), OC-ORG-30 (multi-word relation names brittle).
 
 **Parked program (docs/memory/program_truth_engine_upgrade_20261214.md):** Sophontic-inspired upgrade program. Targets 1-2 COMPLETE. Targets 3-4 (negative control backends, constructive impostor separation) PENDING — will resume after Sonnet critique program completes.
 
-**Outpoint corpus:** 46 cases (OC-ME-001–013, OC-ORG-01–36) in docs/memory/outpoint_exemplars.md. OC-ORG-21 through OC-ORG-27 from Sonnet critique findings; OC-ORG-31 through OC-ORG-33 from Target 6/7 work; OC-ORG-34 from Target 9 docs drift work; OC-ORG-35 from Target 10 baseline comparison (no held-out symbolic score yet); OC-ORG-36 from Target 11 acceptance rule (no detector cut; parked only).
+**Outpoint corpus:** 47 cases (OC-ME-001–013, OC-ORG-01–37) in docs/memory/outpoint_exemplars.md. OC-ORG-21 through OC-ORG-27 from Sonnet critique findings; OC-ORG-31 through OC-ORG-33 from Target 6/7 work; OC-ORG-34 from Target 9 docs drift work; OC-ORG-35 from Target 10 baseline comparison (no held-out symbolic score yet); OC-ORG-36 from Target 11 acceptance rule (no detector cut; parked only); OC-ORG-37 from Target 12 LLM baseline dependency.
 
 ---
 
 ## Executive Summary
 
-The TruthEngine project is in a **stable, self-auditing state**. The build is green, engine tests pass 340/340 (verified 2026-12-31), sem_synonymy tests pass 0 failures (202 terms), FEVER is 23/60 (38.33%) under blind extraction, HalluMix is 11/12 (91.67%), and the bench detects all 9 injection types with clean corpus 0 FP. The Sonnet critique response program is open: Targets 1-11 are complete and Target 12 remains. The reorganization program (Program_Reorganization.md) is complete. 44 outpoint cases are captured in docs/memory/outpoint_exemplars.md.
+The TruthEngine project is in a **stable, self-auditing state**. The build is green, engine tests pass 340/340 (verified 2026-12-31), sem_synonymy tests pass 0 failures (202 terms), FEVER is 23/60 (38.33%) under blind extraction, HalluMix is 11/12 (91.67%), and the bench detects all 9 injection types with clean corpus 0 FP. The Sonnet critique response program: targets 1-12 are complete; Target 13 (relation + modifier schema restructure) is undeferred and pending. The reorganization program (Program_Reorganization.md) is complete. 47 outpoint cases are captured in docs/memory/outpoint_exemplars.md.
 
 **Upgrade program targets (docs/memory/program_truth_engine_upgrade_20261214.md):**
 - Target 1 — End-to-end SHA-256 verification script: COMPLETE (`tools/truth_verify_chain.py`, verified on FEVER + HalluMix)
@@ -51,6 +51,7 @@ The TruthEngine project is in a **stable, self-auditing state**. The build is gr
 | docs/OPERATIONS.md | ✅ | Single operator map; updated with concurrency rule + runtime warning |
 | Outpoint corpus | ✅ | 46 cases (OC-ME-001–013, OC-ORG-01–36) in docs/memory/outpoint_exemplars.md |
 | Detector marginal contribution (Target 11) | ✅ | 5 of 14 outpoints active on FEVER + HalluMix; 9 parked (not cut) with reason and path; report `docs/memory/eval_target11_detectors_20270101.md` |
+| Complementary layer evaluation (Target 12) | ✅ | LLM baseline 29/60, NLI 39/60, symbolic 23/60; decision KEEP as complementary audit layer; report `docs/memory/eval_target12_complementary_20270101.md` |
 | Baseline comparison (Target 10) | ✅ | NLI baseline dev60 39/60 vs symbolic 23/60; held-out 291/512; report `docs/memory/eval_target10_baseline_20270101.md` |
 | Ideal Scene (12 pts) | ✅ | All points attained or have honest-decline paths |
 | docs/Harness-Loop-Graph.md | ✅ | Harnesses, loops, graphs documented |
@@ -83,9 +84,9 @@ These items remain from the reorganization checklist but are **not blocking** an
 
 ## Can We Start a New Program/Checklist?
 
-**NO.** The Sonnet critique response program is still active: Targets 10-12 are pending. Finish them (or park them) before starting a new program.
+**NO.** The Sonnet critique program is open again: Target 13 (relation + modifier schema restructure) was undeferred on 2027-01-01 and is pending. The parked upgrade program (`program_truth_engine_upgrade_20261214.md`) still has Targets 3-4 pending.
 
-**Next step:** start Target 12 (symbolic layer as complementary layer) in `docs/memory/program_sonnet_critique_20261214.md`.
+**Next step:** start Target 13 (relation + modifier schema restructure) in `docs/memory/program_sonnet_critique_20261214.md`.
 
 **When the program is complete:** move it to `archive/programs/` per DS 31.
 
@@ -96,7 +97,8 @@ These items remain from the reorganization checklist but are **not blocking** an
 | Document | Location | Purpose |
 |----------|----------|---------|
 | Current status (this file) | `docs/memory/CURRENT_STATUS.md` | Single source of truth for session starts |
-| Outpoint corpus | `docs/memory/outpoint_exemplars.md` | 46 re-derivable outpoint cases (append-only) |
+| Outpoint corpus | `docs/memory/outpoint_exemplars.md` | 47 re-derivable outpoint cases (append-only) |
+| Target 12 complementary evaluation | `docs/memory/eval_target12_complementary_20270101.md` | LLM baseline vs symbolic layer; precision/recall deltas; keep decision |
 | Target 11 detector evaluation | `docs/memory/eval_target11_detectors_20270101.md` | Per-detector real-data findings, leave-one-out accuracy delta, parked reasons/paths |
 | Target 10 baseline evaluation | `docs/memory/eval_target10_baseline_20270101.md` | NLI baseline vs symbolic engine; held-out split; CIs, calibration, abstention |
 | Full data evaluation | `docs/memory/eval_full_data_evaluation_20261211.md` | Loop C self-evaluation report (SITUATION, DATA, STATS, WHY, IDEAL SCENE, HANDLING) |
@@ -126,5 +128,7 @@ These items remain from the reorganization checklist but are **not blocking** an
 | 2026-12-14 | Sonnet 5.5 architecture critique received and analyzed; 12-target response program created (docs/memory/program_sonnet_critique_20261214.md); upgrade program (docs/memory/program_truth_engine_upgrade_20261214.md) PARKED with Targets 1-2 complete, Targets 3-4 pending; 7 new outpoint cases captured (OC-ORG-21 through OC-ORG-27, corpus now 40 cases); pipeline root-cause fix: auto_generate_declarations() added to truth_ingest.py, applied to truth_fever.py and truth_hallumix.py |
 | 2026-12-31 | Target 7 complete — confidence-weighted Pass 1 in truth_engine_derive_verdict_ex() (rule order is tiebreak only); entity-name buffers widened 24→64 across truth_engine.h, truth_engine.c, truth_verify.c; documented in TruthEngine_Design.md §4.9a; engine tests 340/340, sem_synonymy 0 failures, FEVER 23/60 unchanged (claim 126963 gains one genuine Assumed Differences finding); OC-ORG-33 captured; committed faa9a5f |
 | 2027-01-01 | Target 9 complete — docs drift fixed: current-state docs cite 340/340 engine tests, 202-term sem_synonymy, FEVER 23/60 (38.33%, blind extraction; 58/60 marked as superseded label-aware baseline), HalluMix 11/12; synonymy layer described as max(bigram-Dice, learned SemSynonymy); root AGENTS.md build/layout and manifest build recipe fixed; OC-ORG-34 captured; changes uncommitted pending user review |
-| 2027-01-01 | Target 10 complete — baseline comparison experiment: off-the-shelf NLI baseline (DeBERTa-v3-mnli-fever-anli) vs symbolic on dev60 (39/60 vs 23/60, gap +26.7 pp, 95% CI [8.8, 42.3]); held-out 512-claim split (seed 20270101, dev 60 excluded) baseline 291/512 (56.84%, CI [52.5, 61.1]); ECE 0.37; abstention reported; receipts `evals/truth/fever/baseline/`; report `docs/memory/eval_target10_baseline_20270101.md`; tool `tools/fever_baseline.py`; OC-ORG-35 captured; docs check `tools/doc_check.py` added |
+| 2027-01-01 | Target 10 complete — baseline comparison experiment: off-the-shelf NLI baseline (DeBERTa-v3-mnli-fever-anli) vs symbolic on dev60 (39/60 vs 23/60, gap +26.7 pp, 95% CI [8.8, 42.3]); held-out 512-claim split (seed 20270101, dev 60 excluded) baseline 291/512 (56.84%, CI [52.5, 61.1]); ECE 0.37; abstention reported; receipts `evals/truth/fever/baseline/`; report `docs/memory/eval_target10_baseline_20270101.md`; tool `tools/fever_baseline.py`; OC-ORG-35 captured; docs check `tools/doc_check.py` added |
 | 2027-01-01 | Target 11 complete — detector marginal contribution via `--disable` leave-one-out mask on FEVER + HalluMix; 5 of 14 outpoints active, 9 parked (not cut) with reason and path; only #13 Added Inapplicable Data changes accuracy (HalluMix +8.33 pp); acceptance amended (parked, not cut); receipts `evals/truth/detector_marginal/`; report `docs/memory/eval_target11_detectors_20270101.md`; tool `tools/detector_marginal.py`; OC-ORG-36 captured |
+| 2027-01-01 | Target 12 complete — symbolic layer as complementary layer: LLM raw-evidence baseline (Qwen2.5-0.5B-Instruct) 29/60 (48.33%, CI [36.18, 60.69]), NLI baseline 39/60 (65.00%), symbolic 23/60 (38.33%); complement rules +0.00 / +1.67 pp; audit/provenance value documented; decision KEEP symbolic layer as complementary audit layer, not accuracy driver; receipts `evals/truth/fever/complementary/`; report `docs/memory/eval_target12_complementary_20270101.md`; tool `tools/complementary_eval.py`; OC-ORG-37 captured; production targets 1-12 complete |
+| 2027-01-01 | Target 13 undeferred (relation + modifier schema restructure now pending); Target 12 declared the standing repeatable complementary-layer benchmark to re-run when detectors improve |
